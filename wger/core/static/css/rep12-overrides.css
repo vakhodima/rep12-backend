@@ -1,0 +1,7 @@
+/* Rep12 Overrides — hide unnecessary wger elements */
+
+/* Hide exercise language selector button and dropdown */
+[class*="_languages_l288f"],
+[class*="_language_l288f"] {
+    display: none !important;
+}
