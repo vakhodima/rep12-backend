@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+  <g id="logo">
+
+    <!-- === REP === graphite, y: 10..140, h=130 -->
+
+    <!-- R -->
+    <path fill="#2D2D2D" fill-rule="evenodd" d="
+      M0 10 H80 Q120 10 120 50 Q120 78 94 88 L130 140 H88 L58 94 H42 V140 H0 Z
+      M42 46 V64 H72 Q84 64 84 54 Q84 46 72 46 Z
+    "/>
+
+    <!-- E -->
+    <path fill="#2D2D2D" d="
+      M146 10 H270 V46 H188 V58 H260 V90 H188 V104 H272 V140 H146 Z
+    "/>
+
+    <!-- P -->
+    <path fill="#2D2D2D" fill-rule="evenodd" d="
+      M290 10 H370 Q410 10 410 50 Q410 90 370 90 H332 V140 H290 Z
+      M332 46 V60 H362 Q376 60 376 52 Q376 46 362 46 Z
+    "/>
+
+    <!-- === Accent dot === -->
+    <circle cx="210" cy="162" r="6" fill="#D4694A"/>
+
+    <!-- === 12 === terracotta, y: 184..384, h=200, same width as REP block -->
+
+    <!-- 1: flag stem base -->
+    <rect x="60" y="184" width="50" height="200" fill="#D4694A"/>
+    <polygon fill="#D4694A" points="60,184 60,220 24,220"/>
+    <rect x="0" y="344" width="170" height="40" fill="#D4694A"/>
+
+    <!-- 2: top bar, right side, diagonal, bottom bar -->
+    <rect x="200" y="184" width="210" height="42" rx="4" fill="#D4694A"/>
+    <rect x="366" y="184" width="44" height="100" fill="#D4694A"/>
+    <polygon fill="#D4694A" points="200,344 410,284 410,326 200,384"/>
+    <rect x="200" y="344" width="210" height="40" fill="#D4694A"/>
+
+  </g>
+</svg>

@@ -1,0 +1,299 @@
+{% extends "template_features.html" %}
+{% load i18n static wger_extras crispy_forms_tags %}
+
+{% block opengraph %}
+    {{ block.super }}
+    <meta property="og:title" content="Rep12 — 12 повторений до формы">
+    <meta property="og:description" content="Rep12 — платформа для фитнес-тренеров и их клиентов. Тренировки, питание, прогресс.">
+{% endblock %}
+
+{% block opengraphimages %}
+    <meta property="og:image" content="{% static 'images/logos/logo-font.svg' %}">
+{% endblock %}
+
+{% block template %}
+
+    <header>
+        <nav class="navbar navbar-expand-lg px-4">
+            <div class="container-xl">
+                <a class="navbar-brand" href="{% url 'core:index' %}">
+                    <img src="{% static 'images/logos/logo-font.svg' %}" alt="Rep12"/>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item mx-2 my-1">
+                            <a class="nav-link fw-semibold" href="{% url 'software:about-us' %}">О проекте</a>
+                        </li>
+                        <li class="nav-item mx-2 my-1">
+                            <a class="nav-link fw-semibold" href="{% url 'exercise:exercise:overview' %}">Упражнения</a>
+                        </li>
+                        <li class="nav-item mx-2 my-1">
+                            <a class="nav-link fw-semibold" href="{% url 'software:api' %}">API</a>
+                        </li>
+                    </ul>
+                    {% if not user.is_authenticated %}
+                        <div class="d-flex gap-2 my-2 my-lg-0">
+                            <a role="button" class="btn btn-transparent" href="{% url 'core:user:login' %}">Войти</a>
+                            {% if allow_registration %}
+                                <a role="button" class="btn btn-primary rounded-1 bg-dark-blue px-4"
+                                   href="{% url 'core:user:registration' %}">Регистрация</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-xl">
+            <section class="row px-3 mb-5 d-flex align-items-center justify-content-center gap-2 flex-row-reverse">
+                <div class="col-lg-7 col-sm-6 col-12 d-flex px-5 flex-column align-items-center">
+                    <img src="{% static 'images/hero.png' %}" alt="тренировка" class="header-hero-image">
+                </div>
+                <div class="col-lg-3 col-sm-5 col-11 d-flex py-3 flex-column align-items-start">
+                    <h1 class="font-bebas-neue display-3 uppercase">
+                        12 повторений<br>до идеальной<br>формы
+                    </h1>
+                    <p>
+                        <b>Rep12</b> — платформа для тренеров и их клиентов.
+                        Тренировки, питание, прогресс — всё в одном месте.
+                    </p>
+                    <a role="button" class="btn btn-primary rounded-1 bg-dark-blue py-2 px-5"
+                       href="{% if user.is_authenticated %}{% url 'core:index' %}{% else %}{% url 'core:user:registration' %}{% endif %}">
+                        Начать бесплатно
+                    </a>
+                </div>
+            </section>
+
+            <section class="row">
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center">
+                    <h2 class="display-3 font-bebas-neue text-dark-blue mb-0">{{ nr_users }}+</h2>
+                    <p class="text-center">пользователей</p>
+                </div>
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center">
+                    <h2 class="display-3 font-bebas-neue text-dark-blue mb-0">{{ nr_exercises }}+</h2>
+                    <p class="text-center">упражнений</p>
+                </div>
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center">
+                    <h2 class="display-3 font-bebas-neue text-dark-blue mb-0">{{ nr_ingredients }}+</h2>
+                    <p class="text-center">продуктов</p>
+                </div>
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center">
+                    <h2 class="display-3 font-bebas-neue text-dark-blue mb-0">24/7</h2>
+                    <p class="text-center">доступ к платформе</p>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <main>
+        <div class="container-xl">
+
+            <!-- Тренировки -->
+            <section class="main-section">
+                <div class="row row-cols row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center flex-reverse gy-3">
+                    <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center position-relative">
+                        <img src="{% static 'images/screens-1.png' %}" alt="тренировки" class="img-fluid" loading="lazy">
+                    </div>
+                    <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center py-2">
+                        <h2 class="w-100 font-bebas-neue display-4 uppercase header-workout">
+                            Создавайте <span>программы тренировок</span>
+                        </h2>
+                        <ul class="hex-bullet bullet-red">
+                            <li>Составляйте недельные планы из сотен упражнений</li>
+                            <li>Задавайте подходы, повторения, длительность и дистанцию</li>
+                            <li>Следуйте пошаговому руководству во время тренировки</li>
+                            <li>Записывайте результаты и ощущения после каждой тренировки</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Питание -->
+            <section class="main-section">
+                <div class="row row-cols row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center gy-3">
+                    <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center position-relative" style="overflow: hidden;">
+                        <img src="{% static 'images/screens-2.png' %}" alt="питание" class="img-fluid" loading="lazy">
+                    </div>
+                    <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center">
+                        <h2 class="w-100 font-bebas-neue display-4 uppercase header-meals">
+                            Планируйте <span>ежедневное питание</span>
+                        </h2>
+                        <ul class="gap-1 hex-bullet bullet-dark-yellow">
+                            <li>Наполните неделю питательными блюдами для лучших результатов</li>
+                            <li>Составляйте рацион из базы более 2 миллионов продуктов</li>
+                            <li>Получайте автоматический расчёт КБЖУ для каждого приёма пищи и всего плана</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Прогресс -->
+            <section class="main-section">
+                <div class="row row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center flex-reverse gy-3">
+                    <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center position-relative" style="overflow: hidden;">
+                        <img src="{% static 'images/screens-3.png' %}" alt="прогресс" class="img-fluid" loading="lazy">
+                    </div>
+                    <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center py-2">
+                        <h2 class="w-100 font-bebas-neue display-4 uppercase w-100 header-progress">
+                            Отслеживайте <span>свой прогресс</span>
+                        </h2>
+                        <ul class="hex-bullet bullet-green">
+                            <li>Фиксируйте всё о питании и тренировках</li>
+                            <li>Добавляйте заметки</li>
+                            <li>Записывайте вес</li>
+                            <li>Ведите фотодневник прогресса</li>
+                            <li>Просматривайте историю в календаре</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="row w-100 p-5 d-flex justify-content-center">
+            <a role="button" class="btn btn-primary rounded-1 bg-dark-blue w-auto px-5"
+               href="{% if allow_guest_users and not user.is_authenticated %}{% url 'core:user:demo-entries' %}{% else %}{% url 'core:index' %}{% endif %}">
+                Попробовать Rep12
+            </a>
+        </div>
+
+        <!-- Регистрация -->
+        {% if allow_registration %}
+            <section class="main-section">
+                <div class="container d-flex align-items-center justify-content-center sign-up-bg">
+                    <form method="post" action="{% url 'core:user:registration' %}" class="row justify-content-center">
+                        {% csrf_token %}
+                        <h3 class="col-12 text-center fs-1 uppercase font-bebas-neue">
+                            Зарегистрируйтесь бесплатно
+                        </h3>
+                        <div class="col-lg-5 col-sm-10 col-12">
+                            {% crispy form %}
+                        </div>
+                    </form>
+                </div>
+            </section>
+        {% endif %}
+
+        <!-- Для тренеров -->
+        <section class="bg-bottom-menu p-5">
+            <div class="container-xl">
+                <h1 class="w-100 display-4 text-white text-center text-uppercase heading-h6 py-4">
+                    Возможности для тренеров
+                </h1>
+                <div class="row py-4">
+                    <div class="col-lg-4 col-sm-12 d-flex flex-column align-items-center justify-content-start gap-2">
+                        <img src="{% static 'images/dumbbell.svg' %}" height="96" width="96" alt="" class="mb-4">
+                        <h6 class="text-white fw-bold text-center">Управляйте клиентами</h6>
+                        <p class="text-light fw-lighter text-center">
+                            Создавайте программы тренировок для каждого клиента, отслеживайте их прогресс и корректируйте нагрузку.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 col-sm-12 d-flex flex-column align-items-center justify-content-start gap-2">
+                        <svg height="96" width="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-4">
+                          <rect x="12" y="20" width="72" height="48" rx="6" stroke="#F8F5F0" stroke-width="3" fill="none"/>
+                          <circle cx="48" cy="44" r="10" stroke="#F8F5F0" stroke-width="2.5" fill="none"/>
+                          <path d="M38 56 C38 50 43 46 48 46 C53 46 58 50 58 56" stroke="#F8F5F0" stroke-width="2.5" fill="none"/>
+                          <circle cx="68" cy="32" r="4" fill="#D4694A"/>
+                          <rect x="36" y="68" width="24" height="4" rx="2" fill="#F8F5F0"/>
+                        </svg>
+                        <h6 class="text-white fw-bold text-center">Видеозвонки</h6>
+                        <p class="text-light fw-lighter text-center">
+                            Проводите онлайн-тренировки через видеосвязь. Контролируйте технику клиента в реальном времени.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 col-sm-12 d-flex flex-column align-items-center justify-content-start gap-2">
+                        <svg height="96" width="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-4">
+                          <rect x="14" y="16" width="52" height="36" rx="18" stroke="#F8F5F0" stroke-width="3" fill="none"/>
+                          <circle cx="32" cy="34" r="3" fill="#F8F5F0"/>
+                          <circle cx="42" cy="34" r="3" fill="#F8F5F0"/>
+                          <circle cx="52" cy="34" r="3" fill="#F8F5F0"/>
+                          <path d="M22 52 L14 62" stroke="#F8F5F0" stroke-width="3" stroke-linecap="round"/>
+                          <rect x="30" y="58" width="52" height="28" rx="14" stroke="#D4694A" stroke-width="3" fill="none"/>
+                          <circle cx="48" cy="72" r="3" fill="#D4694A"/>
+                          <circle cx="58" cy="72" r="3" fill="#D4694A"/>
+                          <circle cx="68" cy="72" r="3" fill="#D4694A"/>
+                          <path d="M74 86 L82 92" stroke="#D4694A" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <h6 class="text-white fw-bold text-center">Чат с тренером</h6>
+                        <p class="text-light fw-lighter text-center">
+                            Общайтесь с тренером в чате. Задавайте вопросы, получайте рекомендации и мотивацию.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="d-grid gap-3 p-5 footer-bg">
+        <div class="container-xl">
+            <div class="d-flex pb-4">
+                <img src="{% static 'images/logos/logo-font-inverse.svg' %}" alt="Rep12"/>
+            </div>
+            <div class="row row-cols-lg-4 row-cols-sm-1 g-2 border-bottom border-light pb-3">
+                <div class="col-lg-3 col-sm-6 col-12">
+                    <ul class="list-group">
+                        <li class="list-group-item bg-transparent border-0 text-light ps-0">
+                            <h1 class="fs-5 text-white">Аккаунт</h1>
+                        </li>
+                        {% if allow_registration %}
+                            <li class="list-group-item bg-transparent border-0 text-light fw-lighter ps-0">
+                                <a href="{% url 'core:user:registration' %}">Регистрация</a>
+                            </li>
+                        {% endif %}
+                        <li class="list-group-item bg-transparent border-0 text-light fw-lighter ps-0">
+                            <a href="{% url 'core:user:login' %}">Войти</a>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light fw-lighter ps-0">
+                            <a href="{% url 'core:index' %}">Панель управления</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-sm-6 col-12">
+                    <ul class="list-group">
+                        <li class="list-group-item bg-transparent border-0 text-light">
+                            <h1 class="fs-5 text-white">Тренировки</h1>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light fw-lighter">
+                            <a href="{% url 'manager:routine:overview' %}">Программы</a>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light fw-lighter">
+                            <a href="{% url 'exercise:exercise:overview' %}">Упражнения</a>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light fw-lighter">
+                            <a href="{% url 'nutrition:plan:overview' %}">Питание</a>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light fw-lighter">
+                            <a href="{% url 'weight:overview' %}">Вес</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-sm-6 col-12">
+                    <ul class="list-group">
+                        <li class="list-group-item bg-transparent border-0 text-light">
+                            <h1 class="fs-5 text-white">Платформа</h1>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light">
+                            <a href="{% url 'software:api' %}">REST API</a>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light">
+                            <a href="{% url 'software:tos' %}">Условия использования</a>
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 text-light">
+                            <a href="{% url 'core:imprint' %}">Контакты</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between py-3">
+                <span class="text-light fw-lighter">&copy; Rep12, 2026</span>
+            </div>
+        </div>
+    </footer>
+{% endblock %}

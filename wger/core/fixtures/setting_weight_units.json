@@ -1,0 +1,44 @@
+[
+    {
+        "pk": 1,
+        "fields": {
+            "name": "кг"
+        },
+        "model": "core.weightunit"
+    },
+    {
+        "pk": 2,
+        "fields": {
+            "name": "фунт"
+        },
+        "model": "core.weightunit"
+    },
+    {
+        "pk": 3,
+        "fields": {
+            "name": "Свой вес"
+        },
+        "model": "core.weightunit"
+    },
+    {
+        "pk": 4,
+        "fields": {
+            "name": "Блины"
+        },
+        "model": "core.weightunit"
+    },
+    {
+        "pk": 5,
+        "fields": {
+            "name": "Км/ч"
+        },
+        "model": "core.weightunit"
+    },
+    {
+        "pk": 6,
+        "fields": {
+            "name": "Миль/ч"
+        },
+        "model": "core.weightunit"
+    }
+]

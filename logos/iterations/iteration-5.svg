@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420">
+  <g id="logo">
+    <!-- REP — graphite, bold condensed block -->
+    <text x="250" y="175" text-anchor="middle"
+          font-family="Impact, 'Arial Black', Helvetica, sans-serif"
+          font-weight="900" font-size="195" fill="#2D2D2D"
+          letter-spacing="12">REP</text>
+
+    <!-- Accent dot between REP and 12 -->
+    <circle cx="250" cy="215" r="7" fill="#D4694A"/>
+
+    <!-- 12 — terracotta, same visual width as REP -->
+    <text x="250" y="395" text-anchor="middle"
+          font-family="Impact, 'Arial Black', Helvetica, sans-serif"
+          font-weight="900" font-size="230" fill="#D4694A"
+          letter-spacing="6">12</text>
+  </g>
+</svg>

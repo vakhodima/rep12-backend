@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n static wger_extras %}
+
+{% block title %}{% translate "API key" %}{% endblock %}
+
+
+{% block content %}
+    <p>
+        Рекомендуем использовать JWT-аутентификацию. API-ключ — альтернативный вариант.
+    </p>
+
+    <div class="card mb-4 {% if token %}text-white bg-success{% else %}bg-light{% endif %}">
+        <div class="card-header">
+            {% translate "Your API key" %}
+        </div>
+        <div class="card-body">
+            {% if token %}
+                <strong>{{ token.key }}</strong>
+            {% else %}
+                <em>{% translate "You have no API key yet" %}</em>
+            {% endif %}
+        </div>
+    </div>
+
+    <p>
+        Передайте "Token {% if token %}{{ token.key }}{% else %}1234567890abcde...{% endif %}" в заголовке
+        <code>Authorization</code>
+    </p>
+
+    <p>Пример с curl:</p>
+    <pre>
+curl -X GET http://localhost:8000/api/v2/routine/ \
+     -H 'Authorization: Token {% if token %}{{ token.key }}{% else %}1234567890abcde...{% endif %}'
+</pre>
+
+{% endblock %}
+
+
+{% block sidebar %}
+    <h4>{% translate "Options" %}</h4>
+
+    <p>
+        {% if token %}
+            <a href="{% url 'core:user:api-key' %}?new_key=true"
+               class="btn btn-block btn-light">{% translate 'Delete current API key and generate new one' %}</a>
+        {% else %}
+            <a href="{% url 'core:user:api-key' %}?new_key=true"
+               class="btn btn-block btn-light">{% translate 'Generate new API key' %}</a>
+        {% endif %}
+    </p>
+
+    <p>
+        <a href="{% url 'software:api' %}"
+           class="btn btn-block btn-light">{% translate 'Documentation' %}</a>
+    </p>
+{% endblock %}

@@ -1,0 +1,79 @@
+[
+    {
+        "model": "exercises.equipment",
+        "pk": 1,
+        "fields": {
+            "name": "Штанга"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 2,
+        "fields": {
+            "name": "EZ-гриф"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 3,
+        "fields": {
+            "name": "Гантель"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 4,
+        "fields": {
+            "name": "Коврик"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 5,
+        "fields": {
+            "name": "Фитбол"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 6,
+        "fields": {
+            "name": "Турник"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 7,
+        "fields": {
+            "name": "Без оборудования (свой вес)"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 8,
+        "fields": {
+            "name": "Скамья"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 9,
+        "fields": {
+            "name": "Наклонная скамья"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 10,
+        "fields": {
+            "name": "Гиря"
+        }
+    },
+    {
+        "model": "exercises.equipment",
+        "pk": 11,
+        "fields": {
+            "name": "Резиновая лента"
+        }
+    }
+]

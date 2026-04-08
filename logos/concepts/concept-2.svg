@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 400">
+
+  <!-- Rep12 Logo — Progress Ring Concept -->
+
+  <!-- Icon: Progress ring with "12" inside -->
+  <g id="icon" transform="translate(60, 20)">
+    <!-- Progress ring: ~85% filled, gap at top-right -->
+    <!-- Circle: r=160, circumference=2*pi*160=1005.31 -->
+    <!-- 85% fill = dasharray 854.51, gap 150.80 -->
+    <!-- Rotate so gap sits at ~1 o'clock position -->
+    <circle cx="180" cy="180" r="160" fill="none"
+            stroke="#D4694A" stroke-width="22" stroke-linecap="round"
+            stroke-dasharray="854.51 150.80"
+            transform="rotate(-45, 180, 180)"/>
+
+    <!-- "1" drawn as path — bold geometric, inside ring -->
+    <path d="M148 120 L168 108 L182 108 L182 252 L164 252 L164 132 L148 142 Z"
+          fill="#2D2D2D"/>
+
+    <!-- "2" drawn as path — bold geometric, inside ring -->
+    <path d="M198 128 C198 128 206 108 230 108 C258 108 272 126 272 148
+             C272 170 258 186 238 206 L206 238 L272 238 L272 252 L192 252 L192 240
+             L240 190 C256 174 260 162 260 148 C260 132 250 122 232 122
+             C216 122 208 134 206 138 Z"
+          fill="#2D2D2D"/>
+  </g>
+
+  <!-- Wordmark: "Rep12" with Rep in graphite and 12 in terracotta -->
+  <g id="wordmark" transform="translate(430, 112)">
+
+    <!-- "R" — bold geometric path -->
+    <path d="M0 0 L0 176 L24 176 L24 108 L56 108 L88 176 L116 176 L80 104
+             C100 96 112 78 112 56 C112 24 90 0 54 0 Z
+             M24 22 L52 22 C78 22 88 36 88 56 C88 76 76 88 52 88 L24 88 Z"
+          fill="#2D2D2D"/>
+
+    <!-- "e" — bold geometric path -->
+    <path d="M148 52 C124 52 108 72 108 108 C108 146 126 180 160 180
+             C180 180 194 172 202 158 L186 146 C180 156 172 162 160 162
+             C140 162 132 146 130 128 L204 128 C206 122 206 116 206 108
+             C206 72 186 52 160 52 Z
+             M132 112 C134 86 144 70 160 70 C178 70 184 86 184 112 Z"
+          fill="#2D2D2D"/>
+
+    <!-- "p" — bold geometric path -->
+    <path d="M222 56 L222 240 L244 240 L244 172 C252 178 262 180 274 180
+             C304 180 324 154 324 116 C324 78 304 52 274 52
+             C262 52 250 58 244 66 L242 56 Z
+             M244 84 C250 74 260 70 272 70 C296 70 302 92 302 116
+             C302 140 294 162 272 162 C260 162 250 156 244 146 Z"
+          fill="#2D2D2D"/>
+
+    <!-- "1" — bold geometric path (terracotta) -->
+    <path d="M356 12 L376 0 L390 0 L390 176 L366 176 L366 30 L356 36 Z"
+          fill="#D4694A"/>
+
+    <!-- "2" — bold geometric path (terracotta) -->
+    <path d="M418 28 C418 28 430 0 462 0 C496 0 512 22 512 48
+             C512 74 496 94 472 118 L434 156 L514 156 L514 176 L412 176 L412 160
+             L468 108 C490 86 498 72 498 48 C498 30 488 16 464 16
+             C444 16 434 32 430 38 Z"
+          fill="#D4694A"/>
+
+  </g>
+</svg>

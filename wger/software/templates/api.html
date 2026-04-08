@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% load wger_extras %}
+
+
+{% block title %}REST API{% endblock %}
+
+{% block content %}
+
+    <h3>Документация</h3>
+    <p>API задокументировано с помощью OpenAPI:</p>
+
+    <ul>
+        <li><a href="{% url 'api-root' %}">Browsable API</a></li>
+        <li><a href="{% url 'api-redoc' %}">Redoc</a></li>
+        <li><a href="{% url 'api-swagger-ui' %}">Swagger UI</a></li>
+        <li><a href="{% url 'schema' %}">Скачать OpenAPI 3 схему</a></li>
+    </ul>
+
+    <p>
+        Для аутентификации используйте JWT-токены или API-ключ.
+    </p>
+
+    <a href="{% url 'core:user:api-key' %}" class="btn btn-light">
+        Получить API-ключ
+    </a>
+
+{% endblock %}

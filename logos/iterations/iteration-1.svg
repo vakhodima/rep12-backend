@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+  <g id="logo">
+    <text
+      x="250"
+      y="175"
+      text-anchor="middle"
+      font-family="Arial Black, Impact, Helvetica, Arial, sans-serif"
+      font-weight="900"
+      font-size="160"
+      fill="#2D2D2D"
+      letter-spacing="8"
+    >REP</text>
+    <circle cx="250" cy="200" r="6" fill="#D4694A"/>
+    <text
+      x="250"
+      y="340"
+      text-anchor="middle"
+      font-family="Arial Black, Impact, Helvetica, Arial, sans-serif"
+      font-weight="900"
+      font-size="210"
+      fill="#D4694A"
+      letter-spacing="28"
+    >12</text>
+  </g>
+</svg>

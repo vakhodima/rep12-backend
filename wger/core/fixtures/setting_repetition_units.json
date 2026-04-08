@@ -1,0 +1,74 @@
+[
+    {
+        "pk": 1,
+        "fields": {
+            "name": "Повторения",
+            "unit_type": "REPETITIONS",
+            "multiplier": 1
+        },
+        "model": "core.repetitionunit"
+    },
+    {
+        "pk": 2,
+        "fields": {
+            "name": "До отказа",
+            "unit_type": "REPETITIONS",
+            "multiplier": null
+        },
+        "model": "core.repetitionunit"
+    },
+    {
+        "pk": 3,
+        "fields": {
+            "name": "Секунды",
+            "unit_type": "TIME",
+            "multiplier": 1
+        },
+        "model": "core.repetitionunit"
+    },
+    {
+        "pk": 4,
+        "fields": {
+            "name": "Минуты",
+            "unit_type": "TIME",
+            "multiplier": 60
+        },
+        "model": "core.repetitionunit"
+    },
+    {
+        "pk": 5,
+        "fields": {
+            "name": "Мили",
+            "unit_type": "DISTANCE",
+            "multiplier": 1609
+        },
+        "model": "core.repetitionunit"
+    },
+    {
+        "pk": 6,
+        "fields": {
+            "name": "Километры",
+            "unit_type": "DISTANCE",
+            "multiplier": 1000
+        },
+        "model": "core.repetitionunit"
+    },
+    {
+        "model": "core.repetitionunit",
+        "pk": 7,
+        "fields": {
+            "name": "Макс. повторения",
+            "unit_type": "REPETITIONS",
+            "multiplier": null
+        }
+    },
+    {
+        "model": "core.repetitionunit",
+        "pk": 8,
+        "fields": {
+            "name": "Метры",
+            "unit_type": "DISTANCE",
+            "multiplier": 1
+        }
+    }
+]

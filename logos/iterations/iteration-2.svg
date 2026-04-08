@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+  <g id="logo">
+    <text
+      x="40"
+      y="160"
+      font-family="Impact, 'Arial Black', Helvetica, sans-serif"
+      font-size="150"
+      font-weight="900"
+      fill="#2D2D2D"
+      text-anchor="start"
+      letter-spacing="8"
+    >REP</text>
+
+    <rect x="40" y="175" width="280" height="4" fill="#D4694A" rx="1"/>
+
+    <text
+      x="50"
+      y="360"
+      font-family="Impact, 'Arial Black', Helvetica, sans-serif"
+      font-size="220"
+      font-weight="900"
+      fill="#D4694A"
+      text-anchor="start"
+      letter-spacing="42"
+    >12</text>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 400">
+  <!-- Rep12 Logo — Dumbbell 12 Concept | Premium Fitness Brand -->
+
+  <g id="icon" transform="translate(48, 40)">
+    <!-- "1" as vertical dumbbell — graphite -->
+    <!-- Top plate -->
+    <rect x="0" y="0" width="72" height="36" rx="6" fill="#2D2D2D"/>
+    <!-- Top collar -->
+    <rect x="16" y="36" width="40" height="14" rx="4" fill="#2D2D2D"/>
+    <!-- Grip bar -->
+    <rect x="22" y="50" width="28" height="220" rx="6" fill="#2D2D2D"/>
+    <!-- Bottom collar -->
+    <rect x="16" y="270" width="40" height="14" rx="4" fill="#2D2D2D"/>
+    <!-- Bottom plate -->
+    <rect x="0" y="284" width="72" height="36" rx="6" fill="#2D2D2D"/>
+
+    <!-- "2" as bold path — terracotta, with proper diagonal stroke -->
+    <path d="
+      M100,36 Q100,0 140,0 L220,0 Q260,0 260,36 L260,108 Q260,130 248,144
+      L148,280 L260,280 L260,320 L100,320 L100,280 L100,264
+      L216,112 Q220,106 220,100 L220,44 Q220,40 216,40 L144,40 Q140,40 140,44
+      L140,72 L100,72 Z
+    " fill="#D4694A"/>
+  </g>
+
+  <!-- Wordmark: "Rep12" — all paths, no text elements -->
+  <g id="wordmark" transform="translate(370, 52)">
+
+    <!-- R — bold uppercase, graphite -->
+    <path d="
+      M0,0 L40,0 L40,120 L80,120 Q84,120 88,116 L124,296 L160,296 L120,132
+      Q152,120 152,80 L152,52 Q152,0 104,0 L40,0 L0,0 Z
+      M0,0 L0,296 L40,296 L40,0 Z
+      M40,40 L40,92 L96,92 Q112,92 112,68 L112,64 Q112,40 96,40 Z
+    " fill="#2D2D2D" fill-rule="evenodd"/>
+
+    <!-- e — lowercase, graphite -->
+    <g transform="translate(170, 100)">
+      <path d="
+        M68,0 Q124,0 124,60 L124,108 L40,108
+        Q44,152 72,152 L76,152 Q104,152 112,128 L136,156
+        Q116,196 72,196 Q0,196 0,100 Q0,0 68,0 Z
+        M40,76 L88,76 L88,64 Q88,40 68,40 Q48,40 42,60 Z
+      " fill="#2D2D2D" fill-rule="evenodd"/>
+    </g>
+
+    <!-- p — lowercase with descender, graphite -->
+    <g transform="translate(312, 100)">
+      <path d="
+        M0,0 L40,0 L40,16 Q56,0 80,0 Q132,0 132,96 Q132,196 80,196
+        Q56,196 40,180 L40,260 L0,260 Z
+        M40,40 L72,40 Q92,40 92,96 Q92,152 72,152 L40,152 Z
+      " fill="#2D2D2D" fill-rule="evenodd"/>
+    </g>
+
+    <!-- 1 — bold, terracotta -->
+    <g transform="translate(462, 0)">
+      <path d="
+        M48,0 L88,0 L88,252 L120,252 L120,296 L8,296 L8,252 L48,252 Z
+        M48,0 L48,52 L8,52 Z
+      " fill="#D4694A" fill-rule="evenodd"/>
+    </g>
+
+    <!-- 2 — bold, terracotta -->
+    <g transform="translate(594, 0)">
+      <path d="
+        M36,0 L108,0 Q148,0 148,40 L148,100
+        Q148,128 132,144 L52,252 L148,252 L148,296 L0,296 L0,252
+        L108,120 Q112,114 112,100 L112,48 Q112,40 104,40 L44,40
+        Q36,40 36,48 L36,80 L0,80 L0,40 Q0,0 36,0 Z
+      " fill="#D4694A"/>
+    </g>
+  </g>
+
+  <!-- Accent line under wordmark -->
+  <rect x="370" y="368" width="280" height="6" rx="3" fill="#D4694A"/>
+</svg>

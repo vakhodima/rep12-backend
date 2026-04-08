@@ -1,0 +1,58 @@
+[
+    {
+      "model": "exercises.exercisecategory",
+      "pk": 8,
+      "fields": {
+        "name": "Руки"
+      }
+    },
+  {
+    "model": "exercises.exercisecategory",
+    "pk": 9,
+    "fields": {
+      "name": "Ноги"
+    }
+  },
+  {
+    "model": "exercises.exercisecategory",
+    "pk": 10,
+    "fields": {
+      "name": "Пресс"
+    }
+  },
+  {
+    "model": "exercises.exercisecategory",
+    "pk": 11,
+    "fields": {
+      "name": "Грудь"
+    }
+  },
+  {
+    "model": "exercises.exercisecategory",
+    "pk": 12,
+    "fields": {
+      "name": "Спина"
+    }
+  },
+  {
+    "model": "exercises.exercisecategory",
+    "pk": 13,
+    "fields": {
+      "name": "Плечи"
+    }
+  },
+  {
+    "model": "exercises.exercisecategory",
+    "pk": 14,
+    "fields": {
+      "name": "Икры"
+    }
+  },
+  {
+    "model": "exercises.exercisecategory",
+    "pk": 15,
+    "fields": {
+      "name": "Кардио"
+    }
+  }
+]

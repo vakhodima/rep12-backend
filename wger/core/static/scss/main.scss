@@ -1,0 +1,41 @@
+/*
+ * Rep12 — customization for bootstrap
+ *
+ * Brand: graphite #2D2D2D + terracotta #D4694A + cream #F8F5F0
+ */
+
+$wger-blue: #2D2D2D !default;
+$wger-blue-2: #D4694A !default;
+$wger-blue-light-2: #E8E2D9 !default;
+$wger-light: #F8F5F0 !default;
+$wger-light-2: #E8E2D9 !default;
+$wger-light-3: #757575 !default;
+$wger-red: #F44336 !default;
+$wger-yellow: #FF9800 !default;
+$wger-green: #4CAF50 !default;
+
+$link-color: $wger-blue-2 !default;
+
+@import "../../../../node_modules/bootstrap/scss/functions";
+@import "../../../../node_modules/bootstrap/scss/variables";
+
+$theme-colors: (
+    "primary": $wger-blue,
+    "secondary": $wger-red,
+    "success": $wger-green,
+    "info": $info,
+    "warning": $wger-yellow,
+    "danger": $danger,
+    "light": $wger-light,
+    "dark": $dark
+);
+
+$font-family-sans-serif: "Open Sans Light";
+
+$enable-responsive-font-sizes: true;
+
+
+/*
+ * Import the rest of the bootstrap files
+ */
+@import "../../../../node_modules/bootstrap/scss/bootstrap";

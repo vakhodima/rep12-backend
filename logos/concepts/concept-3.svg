@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 400">
+  <!-- Rep12 Logo — Concept 3: Hex Badge -->
+  <defs>
+    <clipPath id="hx">
+      <path d="M 44 8 L 136 8 Q 152 8 160 22 L 204 98 Q 212 112 204 126 L 160 202 Q 152 216 136 216 L 44 216 Q 28 216 20 202 L -24 126 Q -32 112 -24 98 L 20 22 Q 28 8 44 8 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Icon: Rounded hexagon badge -->
+  <g id="icon" transform="translate(68, 88)">
+    <!-- Hexagon body -->
+    <path d="M 44 8 L 136 8 Q 152 8 160 22 L 204 98 Q 212 112 204 126 L 160 202 Q 152 216 136 216 L 44 216 Q 28 216 20 202 L -24 126 Q -32 112 -24 98 L 20 22 Q 28 8 44 8 Z" fill="#2D2D2D"/>
+
+    <!-- Terracotta accent stripe -->
+    <rect x="-32" y="130" width="246" height="5" fill="#D4694A" clip-path="url(#hx)"/>
+
+    <!-- "1" inside hexagon — cream, bold condensed block -->
+    <path d="M 46 60 L 66 60 L 66 68 L 58 68 L 58 156 L 66 156 L 66 164 L 38 164 L 38 156 L 46 156 L 46 76 L 36 82 L 32 74 Z" fill="#F8F5F0"/>
+
+    <!-- "2" inside hexagon — cream, bold condensed block -->
+    <path d="M 80 60 L 128 60 Q 142 60 142 74 L 142 96 Q 142 110 128 110 L 92 110 L 92 156 L 142 156 L 142 164 L 80 164 L 80 156 L 80 110 L 128 110 Q 130 110 130 108 L 130 76 Q 130 72 126 72 L 80 72 Z" fill="#F8F5F0"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g id="wordmark" transform="translate(370, 108)">
+
+    <!-- "R" — graphite, bold -->
+    <path d="M 0 0 L 16 0 L 16 68 L 44 68 Q 60 68 60 52 L 60 16 Q 60 0 44 0 Z M 16 16 L 40 16 Q 44 16 44 20 L 44 48 Q 44 52 40 52 L 16 52 Z" fill="#2D2D2D" fill-rule="evenodd"/>
+    <path d="M 30 52 L 60 82 L 42 82 L 16 52" fill="#2D2D2D"/>
+
+    <!-- "e" — graphite -->
+    <path d="M 72 30 Q 72 18 86 18 L 96 18 Q 110 18 110 30 L 110 52 L 72 52 L 72 58 Q 72 66 86 66 L 110 66 L 110 82 L 86 82 Q 72 82 72 70 Z M 72 40 L 94 40 L 94 32 Q 94 28 90 28 L 82 28 Q 72 28 72 34 Z" fill="#2D2D2D" fill-rule="evenodd"/>
+
+    <!-- "p" — graphite -->
+    <path d="M 120 18 L 136 18 L 136 24 Q 140 18 152 18 Q 168 18 168 34 L 168 66 Q 168 82 152 82 Q 140 82 136 76 L 136 104 L 120 104 Z M 136 36 L 136 64 Q 136 66 144 66 Q 152 66 152 62 L 152 38 Q 152 34 144 34 Q 136 34 136 36 Z" fill="#2D2D2D" fill-rule="evenodd"/>
+
+    <!-- "1" — terracotta, bold -->
+    <path d="M 192 0 L 208 0 L 208 56 L 218 56 L 218 68 L 188 68 L 188 56 L 196 56 L 196 18 L 186 24 L 182 14 Z" fill="#D4694A"/>
+
+    <!-- "2" — terracotta, bold -->
+    <path d="M 228 12 Q 228 0 244 0 L 258 0 Q 272 0 272 12 L 272 30 Q 272 40 262 44 L 244 44 L 244 56 L 272 56 L 272 68 L 228 68 L 228 44 Q 228 34 238 30 L 256 30 L 256 14 Q 256 10 252 10 L 244 10 Q 240 10 240 14 L 240 20 L 228 20 Z" fill="#D4694A"/>
+
+    <!-- Thin terracotta divider line -->
+    <rect x="0" y="90" width="272" height="3" fill="#D4694A" rx="1.5"/>
+
+    <!-- "FITNESS PLATFORM" — graphite, small caps paths -->
+    <g transform="translate(0, 104)" fill="#2D2D2D">
+      <!-- F -->
+      <path d="M 0 0 L 16 0 L 16 3 L 4 3 L 4 8 L 13 8 L 13 11 L 4 11 L 4 18 L 0 18 Z"/>
+      <!-- I -->
+      <path d="M 19 0 L 23 0 L 23 18 L 19 18 Z"/>
+      <!-- T -->
+      <path d="M 26 0 L 40 0 L 40 3 L 35 3 L 35 18 L 31 18 L 31 3 L 26 3 Z"/>
+      <!-- N -->
+      <path d="M 43 0 L 47 0 L 55 12 L 55 0 L 59 0 L 59 18 L 55 18 L 47 6 L 47 18 L 43 18 Z"/>
+      <!-- E -->
+      <path d="M 62 0 L 78 0 L 78 3 L 66 3 L 66 8 L 75 8 L 75 11 L 66 11 L 66 15 L 78 15 L 78 18 L 62 18 Z"/>
+      <!-- S -->
+      <path d="M 81 3 Q 81 0 87 0 L 93 0 Q 97 0 97 4 L 97 7 Q 97 10 93 10 L 87 10 Q 85 10 85 12 L 85 14 Q 85 15 87 15 L 93 15 Q 95 15 95 15 L 97 15 L 97 18 L 87 18 Q 81 18 81 15 L 81 11 Q 81 8 85 8 L 91 8 Q 93 8 93 6 L 93 4 Q 93 3 91 3 L 87 3 Q 85 3 85 4 L 85 5 L 81 5 Z"/>
+      <!-- S -->
+      <path d="M 100 3 Q 100 0 106 0 L 112 0 Q 116 0 116 4 L 116 7 Q 116 10 112 10 L 106 10 Q 104 10 104 12 L 104 14 Q 104 15 106 15 L 112 15 Q 114 15 114 15 L 116 15 L 116 18 L 106 18 Q 100 18 100 15 L 100 11 Q 100 8 104 8 L 110 8 Q 112 8 112 6 L 112 4 Q 112 3 110 3 L 106 3 Q 104 3 104 4 L 104 5 L 100 5 Z"/>
+
+      <!-- P -->
+      <path d="M 130 0 L 142 0 Q 146 0 146 4 L 146 8 Q 146 12 142 12 L 134 12 L 134 18 L 130 18 Z M 134 3 L 134 9 L 140 9 Q 142 9 142 7 L 142 5 Q 142 3 140 3 Z" fill-rule="evenodd"/>
+      <!-- L -->
+      <path d="M 149 0 L 153 0 L 153 15 L 165 15 L 165 18 L 149 18 Z"/>
+      <!-- A -->
+      <path d="M 168 0 L 172 0 L 182 18 L 178 18 L 176 14 L 164 14 L 162 18 L 158 18 Z M 170 4 L 165.5 11 L 174.5 11 Z" fill-rule="evenodd"/>
+      <!-- T -->
+      <path d="M 183 0 L 197 0 L 197 3 L 192 3 L 192 18 L 188 18 L 188 3 L 183 3 Z"/>
+      <!-- F -->
+      <path d="M 200 0 L 216 0 L 216 3 L 204 3 L 204 8 L 213 8 L 213 11 L 204 11 L 204 18 L 200 18 Z"/>
+      <!-- O -->
+      <path d="M 219 3 Q 219 0 225 0 L 229 0 Q 235 0 235 3 L 235 15 Q 235 18 229 18 L 225 18 Q 219 18 219 15 Z M 223 3 L 223 15 Q 223 15 225 15 L 229 15 Q 231 15 231 15 L 231 3 Q 231 3 229 3 L 225 3 Q 223 3 223 3 Z" fill-rule="evenodd"/>
+      <!-- R -->
+      <path d="M 238 0 L 250 0 Q 254 0 254 4 L 254 8 Q 254 11 251 12 L 256 18 L 252 18 L 247 12 L 242 12 L 242 18 L 238 18 Z M 242 3 L 242 9 L 249 9 Q 250 9 250 7 L 250 5 Q 250 3 249 3 Z" fill-rule="evenodd"/>
+      <!-- M -->
+      <path d="M 258 0 L 263 0 L 268 9 L 273 0 L 278 0 L 278 18 L 274 18 L 274 6 L 269.5 14 L 266.5 14 L 262 6 L 262 18 L 258 18 Z"/>
+    </g>
+  </g>
+</svg>
