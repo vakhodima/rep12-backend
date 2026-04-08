@@ -32,9 +32,6 @@
                         <li class="nav-item mx-2 my-1">
                             <a class="nav-link fw-semibold" href="{% url 'exercise:exercise:overview' %}">Упражнения</a>
                         </li>
-                        <li class="nav-item mx-2 my-1">
-                            <a class="nav-link fw-semibold" href="{% url 'software:api' %}">API</a>
-                        </li>
                     </ul>
                     {% if not user.is_authenticated %}
                         <div class="d-flex gap-2 my-2 my-lg-0">
@@ -278,9 +275,6 @@
                     <ul class="list-group">
                         <li class="list-group-item bg-transparent border-0 text-light">
                             <h1 class="fs-5 text-white">Платформа</h1>
-                        </li>
-                        <li class="list-group-item bg-transparent border-0 text-light">
-                            <a href="{% url 'software:api' %}">REST API</a>
                         </li>
                         <li class="list-group-item bg-transparent border-0 text-light">
                             <a href="{% url 'software:tos' %}">Условия использования</a>
