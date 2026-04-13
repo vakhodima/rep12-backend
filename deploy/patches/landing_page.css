@@ -115,7 +115,7 @@ a.rep12-logo::after {
     display: block !important;
 }
 a.rep12-logo:hover::after { transform: scaleX(1) !important; transform-origin: left !important; }
-a.rep12-logo:hover .logo-12 { color: var(--r12-accent-hover) !important; }
+a.rep12-logo:hover .logo-12 { color: var(--r12-accent) !important; }
 
 /* ---- Hero ---- */
 header { background: var(--r12-bg) !important; color: var(--r12-text); }

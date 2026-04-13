@@ -54,7 +54,7 @@ hr { border-color: var(--r12-border) !important; opacity: 1 !important; }
 p, li, span, td, th, label, .form-text { color: var(--r12-text-secondary); }
 
 /* Navbar */
-.navbar { background: var(--r12-surface) !important; border-bottom: 1px solid var(--r12-border) !important; padding: 0.5rem 0 !important; }
+.navbar { background: var(--r12-bg) !important; border-bottom: 1px solid var(--r12-border) !important; padding: 0.5rem 0 !important; }
 .navbar .nav-link { color: var(--r12-text-secondary) !important; font-weight: 500 !important; font-size: 0.875rem !important; padding: 0.5rem 1rem !important; border-radius: var(--r12-radius-sm); transition: all var(--r12-transition) !important; }
 .navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--r12-text) !important; background: var(--r12-surface-2) !important; }
 .navbar .nav-link.text-decoration-underline { color: var(--r12-accent) !important; text-decoration: none !important; background: var(--r12-accent-dim) !important; }
@@ -559,9 +559,9 @@ a.rep12-logo:link,
 a.rep12-logo:visited {
     font-family: "Outfit", sans-serif !important;
     font-weight: 900 !important;
-    font-size: 1.75rem !important;
-    letter-spacing: 0.08em !important;
-    color: #EDEDEF !important;
+    font-size: 1.6rem !important;
+    letter-spacing: 0.1em !important;
+    color: #DCDCDC !important;
     text-decoration: none !important;
     padding-bottom: 4px !important;
     position: relative !important;
@@ -598,7 +598,7 @@ a.rep12-logo:hover {
 }
 
 a.rep12-logo:hover .logo-12 {
-    color: var(--r12-accent-hover) !important;
+    color: var(--r12-accent) !important;
 }
 
 /* =============================================
