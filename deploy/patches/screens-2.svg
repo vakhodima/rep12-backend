@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="430" viewBox="0 0 460 430">
+  <!-- No background -->
+
+  <!-- Phone 1 - Nutrition Plan -->
+  <g transform="translate(15, 15)">
+    <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
+    <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
+    <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
+
+    <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
+    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">План питания</text>
+
+    <rect x="10" y="54" width="170" height="72" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="95" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#EDEDEF">Сегодня</text>
+    <circle cx="42" cy="104" r="16" fill="none" stroke="#44E5A3" stroke-width="2.5"/>
+    <text x="42" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#44E5A3">2150</text>
+    <text x="42" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#606066">ккал</text>
+    <circle cx="95" cy="104" r="16" fill="none" stroke="#6AABE8" stroke-width="2.5"/>
+    <text x="95" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#6AABE8">180</text>
+    <text x="95" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#606066">белки</text>
+    <circle cx="148" cy="104" r="16" fill="none" stroke="#9D9DA3" stroke-width="2.5"/>
+    <text x="148" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#9D9DA3">65</text>
+    <text x="148" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#606066">жиры</text>
+
+    <text x="14" y="148" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#6AABE8">Завтрак</text>
+    <rect x="10" y="154" width="170" height="40" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="172" font-family="Arial,sans-serif" font-size="9.5" fill="#EDEDEF">Овсянка с ягодами</text>
+    <text x="18" y="186" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">420 ккал • Б: 15 • Ж: 8 • У: 72</text>
+
+    <text x="14" y="212" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#6AABE8">Обед</text>
+    <rect x="10" y="218" width="170" height="40" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="236" font-family="Arial,sans-serif" font-size="9.5" fill="#EDEDEF">Куриная грудка + рис</text>
+    <text x="18" y="250" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">680 ккал • Б: 55 • Ж: 12 • У: 85</text>
+
+    <text x="14" y="276" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#6AABE8">Ужин</text>
+    <rect x="10" y="282" width="170" height="40" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="300" font-family="Arial,sans-serif" font-size="9.5" fill="#EDEDEF">Лосось + овощи</text>
+    <text x="18" y="314" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">520 ккал • Б: 42 • Ж: 28 • У: 18</text>
+
+    <rect x="10" y="342" width="170" height="24" rx="7" fill="#1B1C20"/>
+    <text x="60" y="358" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#606066">Тренировки</text>
+    <text x="130" y="358" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">Питание</text>
+  </g>
+
+  <!-- Phone 2 - Products -->
+  <g transform="translate(255, 15)">
+    <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
+    <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
+    <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
+
+    <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
+    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">Продукты</text>
+
+    <rect x="10" y="54" width="170" height="30" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="24" y="73" font-family="Arial,sans-serif" font-size="9" fill="#606066">Поиск продуктов...</text>
+
+    <rect x="10" y="92" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="112" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Куриная грудка</text>
+    <text x="18" y="128" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">165 ккал / 100г • Б: 31 • Ж: 3.6</text>
+
+    <rect x="10" y="144" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="164" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Рис белый</text>
+    <text x="18" y="180" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">130 ккал / 100г • Б: 2.7 • У: 28</text>
+
+    <rect x="10" y="196" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="216" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Лосось</text>
+    <text x="18" y="232" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">208 ккал / 100г • Б: 20 • Ж: 13</text>
+
+    <rect x="10" y="248" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="268" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Овсяные хлопья</text>
+    <text x="18" y="284" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">389 ккал / 100г • Б: 17 • У: 66</text>
+
+    <rect x="10" y="300" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="320" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Яйцо куриное</text>
+    <text x="18" y="336" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">155 ккал / 100г • Б: 13 • Ж: 11</text>
+  </g>
+</svg>

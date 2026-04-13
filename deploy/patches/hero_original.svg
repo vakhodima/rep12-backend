@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <rect width="480" height="480" fill="#0F0F0F"/>
+
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#44E5A3" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#44E5A3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="240" cy="240" rx="220" ry="220" fill="url(#glow)"/>
+
+  <!-- Phone LEFT (back) — Workout Journal -->
+  <g transform="translate(10, 65)">
+    <rect x="-1" y="-1" width="142" height="302" rx="21" fill="#222" opacity="0.4"/>
+    <rect width="140" height="300" rx="20" fill="#2E2F35" stroke="#444" stroke-width="1"/>
+    <rect x="2.5" y="2.5" width="135" height="295" rx="17" fill="#0F0F0F"/>
+    <rect x="44" y="2.5" width="52" height="10" rx="5" fill="#2E2F35"/>
+
+    <rect x="2.5" y="14" width="135" height="22" fill="#1B1C20"/>
+    <text x="70" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#EDEDEF">Журнал тренировок</text>
+
+    <text x="70" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="7.5" fill="#EDEDEF">Апрель 2026</text>
+
+    <rect x="7" y="55" width="126" height="40" rx="6" fill="#1B1C20" stroke="#44E5A3" stroke-width="1"/>
+    <text x="13" y="68" font-family="Arial,sans-serif" font-weight="600" font-size="7" fill="#EDEDEF">Push Day — Грудь</text>
+    <text x="123" y="68" text-anchor="end" font-family="Arial,sans-serif" font-size="5.5" fill="#606066">9 апр</text>
+    <text x="13" y="79" font-family="Arial,sans-serif" font-size="5.5" fill="#9D9DA3">5 упражнений • 52 мин</text>
+    <text x="13" y="89" font-family="Arial,sans-serif" font-size="5.5" fill="#44E5A3">Объём: 14 200 кг</text>
+
+    <rect x="7" y="100" width="126" height="40" rx="6" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="13" y="113" font-family="Arial,sans-serif" font-weight="600" font-size="7" fill="#EDEDEF">Pull Day — Спина</text>
+    <text x="123" y="113" text-anchor="end" font-family="Arial,sans-serif" font-size="5.5" fill="#606066">7 апр</text>
+    <text x="13" y="124" font-family="Arial,sans-serif" font-size="5.5" fill="#9D9DA3">6 упражнений • 58 мин</text>
+    <text x="13" y="134" font-family="Arial,sans-serif" font-size="5.5" fill="#44E5A3">Объём: 12 800 кг</text>
+
+    <rect x="7" y="145" width="126" height="40" rx="6" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="13" y="158" font-family="Arial,sans-serif" font-weight="600" font-size="7" fill="#EDEDEF">Leg Day — Ноги</text>
+    <text x="123" y="158" text-anchor="end" font-family="Arial,sans-serif" font-size="5.5" fill="#606066">5 апр</text>
+    <text x="13" y="169" font-family="Arial,sans-serif" font-size="5.5" fill="#9D9DA3">5 упражнений • 45 мин</text>
+    <text x="13" y="179" font-family="Arial,sans-serif" font-size="5.5" fill="#44E5A3">Объём: 18 600 кг</text>
+
+    <rect x="7" y="194" width="126" height="48" rx="6" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="13" y="207" font-family="Arial,sans-serif" font-weight="700" font-size="6.5" fill="#EDEDEF">Эта неделя</text>
+    <text x="13" y="219" font-family="Arial,sans-serif" font-size="5.5" fill="#9D9DA3">Тренировок: <tspan fill="#44E5A3" font-weight="600">3</tspan></text>
+    <text x="13" y="229" font-family="Arial,sans-serif" font-size="5.5" fill="#9D9DA3">Объём: <tspan fill="#44E5A3" font-weight="600">45 600 кг</tspan></text>
+    <text x="13" y="239" font-family="Arial,sans-serif" font-size="5.5" fill="#9D9DA3">Время: <tspan fill="#44E5A3" font-weight="600">2ч 35мин</tspan></text>
+  </g>
+
+  <!-- Phone RIGHT (back) — Nutrition -->
+  <g transform="translate(330, 70)">
+    <rect x="-1" y="-1" width="142" height="302" rx="21" fill="#222" opacity="0.4"/>
+    <rect width="140" height="300" rx="20" fill="#2E2F35" stroke="#444" stroke-width="1"/>
+    <rect x="2.5" y="2.5" width="135" height="295" rx="17" fill="#0F0F0F"/>
+    <rect x="44" y="2.5" width="52" height="10" rx="5" fill="#2E2F35"/>
+
+    <rect x="2.5" y="14" width="135" height="22" fill="#1B1C20"/>
+    <text x="70" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#EDEDEF">План питания</text>
+
+    <rect x="7" y="42" width="126" height="52" rx="6" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="70" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.5" fill="#EDEDEF">Сегодня</text>
+    <circle cx="30" cy="76" r="11" fill="none" stroke="#44E5A3" stroke-width="1.8"/>
+    <text x="30" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6" fill="#44E5A3">2150</text>
+    <text x="30" y="87" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.5" fill="#606066">ккал</text>
+    <circle cx="70" cy="76" r="11" fill="none" stroke="#6AABE8" stroke-width="1.8"/>
+    <text x="70" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6" fill="#6AABE8">180</text>
+    <text x="70" y="87" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.5" fill="#606066">белки</text>
+    <circle cx="110" cy="76" r="11" fill="none" stroke="#9D9DA3" stroke-width="1.8"/>
+    <text x="110" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6" fill="#9D9DA3">65</text>
+    <text x="110" y="87" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.5" fill="#606066">жиры</text>
+
+    <text x="10" y="108" font-family="Arial,sans-serif" font-weight="600" font-size="6.5" fill="#6AABE8">Завтрак</text>
+    <rect x="7" y="112" width="126" height="30" rx="5" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="13" y="126" font-family="Arial,sans-serif" font-size="7" fill="#EDEDEF">Овсянка с ягодами</text>
+    <text x="13" y="136" font-family="Arial,sans-serif" font-size="5.5" fill="#606066">420 ккал • Б: 15 • Ж: 8 • У: 72</text>
+
+    <text x="10" y="156" font-family="Arial,sans-serif" font-weight="600" font-size="6.5" fill="#6AABE8">Обед</text>
+    <rect x="7" y="160" width="126" height="30" rx="5" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="13" y="174" font-family="Arial,sans-serif" font-size="7" fill="#EDEDEF">Куриная грудка + рис</text>
+    <text x="13" y="184" font-family="Arial,sans-serif" font-size="5.5" fill="#606066">680 ккал • Б: 55 • Ж: 12 • У: 85</text>
+
+    <text x="10" y="204" font-family="Arial,sans-serif" font-weight="600" font-size="6.5" fill="#6AABE8">Ужин</text>
+    <rect x="7" y="208" width="126" height="30" rx="5" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="13" y="222" font-family="Arial,sans-serif" font-size="7" fill="#EDEDEF">Лосось + овощи</text>
+    <text x="13" y="232" font-family="Arial,sans-serif" font-size="5.5" fill="#606066">520 ккал • Б: 42 • Ж: 28 • У: 18</text>
+  </g>
+
+  <!-- Phone CENTER (front, on top) — Dashboard -->
+  <g transform="translate(140, 15)">
+    <rect x="-2" y="-2" width="204" height="434" rx="30" fill="#222" opacity="0.5"/>
+    <rect width="200" height="430" rx="28" fill="#2E2F35" stroke="#555" stroke-width="1"/>
+    <rect x="3.5" y="3.5" width="193" height="423" rx="24" fill="#0F0F0F"/>
+    <rect x="65" y="3.5" width="70" height="14" rx="7" fill="#2E2F35"/>
+
+    <rect x="3.5" y="20" width="193" height="30" fill="#1B1C20"/>
+    <text x="100" y="40" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#EDEDEF" letter-spacing="2">REP12</text>
+
+    <text x="14" y="68" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#EDEDEF">Добро пожаловать</text>
+    <text x="14" y="82" font-family="Arial,sans-serif" font-size="8.5" fill="#606066">Среда, 9 апреля</text>
+
+    <text x="14" y="112" font-family="Arial Black,sans-serif" font-weight="900" font-size="26" fill="#44E5A3">12</text>
+    <text x="14" y="124" font-family="Arial,sans-serif" font-size="7" fill="#606066" letter-spacing="0.5">ТРЕНИРОВОК</text>
+    <text x="85" y="112" font-family="Arial Black,sans-serif" font-weight="900" font-size="26" fill="#44E5A3">86.4</text>
+    <text x="85" y="124" font-family="Arial,sans-serif" font-size="7" fill="#606066" letter-spacing="0.5">ВЕС, КГ</text>
+
+    <rect x="10" y="134" width="180" height="104" rx="9" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="19" y="154" font-family="Arial,sans-serif" font-weight="700" font-size="11.5" fill="#EDEDEF">Push / Pull / Legs</text>
+    <rect x="148" y="143" width="36" height="14" rx="4" fill="#44E5A3" opacity="0.15"/>
+    <text x="166" y="154" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="600" fill="#44E5A3">Active</text>
+
+    <circle cx="23" cy="173" r="2.5" fill="#44E5A3"/>
+    <text x="31" y="176" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Понедельник — Push</text>
+    <text x="31" y="188" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Жим лёжа, разводка, трицепс</text>
+
+    <circle cx="23" cy="201" r="2.5" fill="#44E5A3"/>
+    <text x="31" y="204" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Среда — Pull</text>
+    <text x="31" y="216" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Подтягивания, тяга, бицепс</text>
+
+    <circle cx="23" cy="229" r="2.5" fill="#44E5A3"/>
+    <text x="31" y="232" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Пятница — Legs</text>
+
+    <rect x="10" y="248" width="180" height="32" rx="7" fill="#44E5A3"/>
+    <text x="100" y="269" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11.5" fill="#0F0F0F">+ Новая тренировка</text>
+
+    <rect x="10" y="292" width="180" height="48" rx="9" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="19" y="312" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Последняя: Pull Day</text>
+    <text x="176" y="312" text-anchor="end" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">6 апр</text>
+    <text x="19" y="326" font-family="Arial,sans-serif" font-size="7.5" fill="#9D9DA3">5 упражнений  ·  48 мин  ·  12 400 кг</text>
+    <rect x="19" y="333" width="158" height="2.5" rx="1.25" fill="#242529"/>
+    <rect x="19" y="333" width="158" height="2.5" rx="1.25" fill="#44E5A3"/>
+
+    <rect x="10" y="350" width="180" height="48" rx="9" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="19" y="370" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Питание сегодня</text>
+    <text x="19" y="384" font-family="Arial,sans-serif" font-size="8" fill="#44E5A3">2150 ккал</text>
+    <text x="76" y="384" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Б: 180  Ж: 65  У: 230</text>
+    <rect x="19" y="391" width="158" height="2.5" rx="1.25" fill="#242529"/>
+    <rect x="19" y="391" width="110" height="2.5" rx="1.25" fill="#44E5A3" opacity="0.7"/>
+
+    <rect x="10" y="410" width="180" height="5" rx="2.5" fill="#1B1C20"/>
+  </g>
+</svg>

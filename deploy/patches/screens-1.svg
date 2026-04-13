@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="430" viewBox="0 0 460 430">
+
+  <!-- Phone 1 - Workout List -->
+  <g transform="translate(15, 15)">
+    <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
+    <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
+    <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
+
+    <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
+    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">Программа тренировок</text>
+
+    <text x="14" y="62" font-family="Arial,sans-serif" font-weight="600" font-size="8.5" fill="#44E5A3">Понедельник — Грудь + Трицепс</text>
+
+    <rect x="10" y="72" width="170" height="42" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="90" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Жим лёжа</text>
+    <text x="18" y="104" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">4 × 10</text>
+
+    <rect x="10" y="120" width="170" height="42" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="138" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Разводка гантелей</text>
+    <text x="18" y="152" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">3 × 12</text>
+
+    <rect x="10" y="168" width="170" height="42" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="186" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Отжимания на брусьях</text>
+    <text x="18" y="200" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">3 × 15</text>
+    <rect x="160" y="180" width="14" height="14" rx="3" fill="#44E5A3" opacity="0.25"/>
+    <text x="167" y="192" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#44E5A3">✓</text>
+
+    <rect x="10" y="216" width="170" height="42" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="234" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Французский жим</text>
+    <text x="18" y="248" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">3 × 12</text>
+
+    <rect x="10" y="264" width="170" height="42" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="282" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Трицепс на блоке</text>
+    <text x="18" y="296" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">3 × 15</text>
+
+    <rect x="10" y="330" width="170" height="24" rx="7" fill="#1B1C20"/>
+    <text x="60" y="346" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">Тренировки</text>
+    <text x="130" y="346" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#606066">Питание</text>
+  </g>
+
+  <!-- Phone 2 - Exercise Detail -->
+  <g transform="translate(255, 15)">
+    <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
+    <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
+    <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
+
+    <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
+    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">Жим лёжа</text>
+
+    <rect x="10" y="54" width="170" height="82" rx="8" fill="#1B1C20"/>
+    <text x="95" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#2E2F35">▬</text>
+    <text x="95" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#606066">Грудные мышцы</text>
+
+    <rect x="10" y="144" width="46" height="20" rx="5" fill="#242529"/>
+    <text x="33" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Грудь</text>
+    <rect x="62" y="144" width="52" height="20" rx="5" fill="#242529"/>
+    <text x="88" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Трицепс</text>
+    <rect x="120" y="144" width="46" height="20" rx="5" fill="#242529"/>
+    <text x="143" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Дельты</text>
+
+    <text x="14" y="186" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#EDEDEF">Техника выполнения</text>
+    <text x="14" y="202" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">1. Лягте на горизонтальную скамью</text>
+    <text x="14" y="216" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">2. Возьмите штангу хватом шире плеч</text>
+    <text x="14" y="230" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">3. Опустите к середине груди</text>
+    <text x="14" y="244" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">4. Выжмите штангу вверх</text>
+
+    <text x="14" y="270" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#EDEDEF">Подходы</text>
+
+    <rect x="10" y="280" width="170" height="26" rx="5" fill="#1B1C20"/>
+    <text x="18" y="297" font-family="Arial,sans-serif" font-size="9" fill="#606066">1</text>
+    <text x="50" y="297" font-family="Arial,sans-serif" font-size="9" fill="#EDEDEF">80 кг × 10</text>
+    <text x="170" y="297" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#44E5A3">✓</text>
+
+    <rect x="10" y="310" width="170" height="26" rx="5" fill="#1B1C20"/>
+    <text x="18" y="327" font-family="Arial,sans-serif" font-size="9" fill="#606066">2</text>
+    <text x="50" y="327" font-family="Arial,sans-serif" font-size="9" fill="#EDEDEF">80 кг × 10</text>
+    <text x="170" y="327" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#44E5A3">✓</text>
+
+    <rect x="10" y="340" width="170" height="26" rx="5" fill="#1B1C20"/>
+    <text x="18" y="357" font-family="Arial,sans-serif" font-size="9" fill="#606066">3</text>
+    <text x="50" y="357" font-family="Arial,sans-serif" font-size="9" fill="#EDEDEF">80 кг × 8</text>
+  </g>
+</svg>

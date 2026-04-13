@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="430" viewBox="0 0 460 430">
+  <!-- No background -->
+
+  <!-- Phone 1 - Weight Progress -->
+  <g transform="translate(15, 15)">
+    <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
+    <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
+    <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
+
+    <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
+    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">Прогресс</text>
+
+    <text x="95" y="82" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="34" fill="#44E5A3">86.4</text>
+    <text x="95" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#606066">кг</text>
+    <text x="95" y="114" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#44E5A3">-0.6 кг за неделю</text>
+
+    <rect x="10" y="124" width="170" height="95" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <line x1="32" y1="138" x2="168" y2="138" stroke="#242529" stroke-width="0.5"/>
+    <line x1="32" y1="156" x2="168" y2="156" stroke="#242529" stroke-width="0.5"/>
+    <line x1="32" y1="174" x2="168" y2="174" stroke="#242529" stroke-width="0.5"/>
+    <line x1="32" y1="192" x2="168" y2="192" stroke="#242529" stroke-width="0.5"/>
+    <text x="26" y="141" text-anchor="end" font-family="Arial,sans-serif" font-size="6.5" fill="#606066">90</text>
+    <text x="26" y="159" text-anchor="end" font-family="Arial,sans-serif" font-size="6.5" fill="#606066">88</text>
+    <text x="26" y="177" text-anchor="end" font-family="Arial,sans-serif" font-size="6.5" fill="#606066">86</text>
+    <text x="26" y="195" text-anchor="end" font-family="Arial,sans-serif" font-size="6.5" fill="#606066">84</text>
+    <polyline points="36,140 72,147 108,158 144,172 164,182" fill="none" stroke="#44E5A3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="36,140 72,147 108,158 144,172 164,182 164,205 36,205" fill="#44E5A3" opacity="0.08"/>
+    <circle cx="164" cy="182" r="3.5" fill="#44E5A3"/>
+
+    <text x="14" y="240" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#EDEDEF">Замеры</text>
+    <rect x="10" y="248" width="170" height="32" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="268" font-family="Arial,sans-serif" font-size="9.5" fill="#9D9DA3">Грудь</text>
+    <text x="168" y="268" text-anchor="end" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">104 см</text>
+    <rect x="10" y="286" width="170" height="32" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="306" font-family="Arial,sans-serif" font-size="9.5" fill="#9D9DA3">Талия</text>
+    <text x="168" y="306" text-anchor="end" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">82 см</text>
+    <rect x="10" y="324" width="170" height="32" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="18" y="344" font-family="Arial,sans-serif" font-size="9.5" fill="#9D9DA3">Бицепс</text>
+    <text x="168" y="344" text-anchor="end" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">38 см</text>
+
+    <rect x="10" y="372" width="170" height="22" rx="7" fill="#1B1C20"/>
+    <text x="60" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#606066">Тренировки</text>
+    <text x="130" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">Прогресс</text>
+  </g>
+
+  <!-- Phone 2 - Calendar -->
+  <g transform="translate(255, 15)">
+    <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
+    <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
+    <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
+
+    <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
+    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">Календарь</text>
+
+    <text x="95" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="12" fill="#EDEDEF">Апрель 2026</text>
+
+    <text x="24" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Пн</text>
+    <text x="52" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Вт</text>
+    <text x="80" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Ср</text>
+    <text x="108" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Чт</text>
+    <text x="136" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Пт</text>
+    <text x="164" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Сб</text>
+
+    <text x="80" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#9D9DA3">1</text>
+    <text x="108" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#9D9DA3">2</text>
+    <text x="136" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#9D9DA3">3</text>
+    <text x="164" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#9D9DA3">4</text>
+
+    <text x="24" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#9D9DA3">5</text>
+    <circle cx="52" cy="134" r="12" fill="#44E5A3" opacity="0.2"/>
+    <text x="52" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="11" fill="#44E5A3">6</text>
+    <circle cx="80" cy="134" r="12" fill="#6AABE8" opacity="0.2"/>
+    <text x="80" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="11" fill="#6AABE8">7</text>
+    <circle cx="108" cy="134" r="12" fill="#44E5A3" opacity="0.2"/>
+    <text x="108" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="11" fill="#44E5A3">8</text>
+    <circle cx="136" cy="134" r="14" fill="#44E5A3"/>
+    <text x="136" y="139" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#0F0F0F">9</text>
+    <text x="164" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#9D9DA3">10</text>
+
+    <text x="24" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#606066">11</text>
+    <text x="52" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#606066">12</text>
+    <text x="80" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#606066">13</text>
+
+    <rect x="10" y="180" width="170" height="76" rx="8" fill="#1B1C20" stroke="#44E5A3" stroke-width="1.5"/>
+    <text x="18" y="200" font-family="Arial,sans-serif" font-weight="600" font-size="11" fill="#EDEDEF">Среда, 9 апреля</text>
+    <text x="18" y="218" font-family="Arial,sans-serif" font-size="9.5" fill="#44E5A3">Push Day — Грудь + Трицепс</text>
+    <text x="18" y="234" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">5 упражнений • 52 мин</text>
+    <text x="18" y="249" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Объём: 14 200 кг</text>
+
+    <text x="18" y="278" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#EDEDEF">Достижения</text>
+    <rect x="10" y="286" width="52" height="50" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="36" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#44E5A3">★</text>
+    <text x="36" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#6AABE8">10 тренировок</text>
+    <rect x="69" y="286" width="52" height="50" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="95" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#44E5A3">●</text>
+    <text x="95" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#44E5A3">Серия 5 дн</text>
+    <rect x="128" y="286" width="52" height="50" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <text x="154" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#44E5A3">▲</text>
+    <text x="154" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#44E5A3">100 кг жим</text>
+
+    <rect x="10" y="352" width="170" height="22" rx="7" fill="#1B1C20"/>
+    <text x="60" y="367" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#606066">Тренировки</text>
+    <text x="130" y="367" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">Календарь</text>
+  </g>
+</svg>
