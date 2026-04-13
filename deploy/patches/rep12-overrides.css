@@ -5,15 +5,15 @@
    ============================================= */
 
 :root {
-    --r12-bg: #131416;
-    --r12-surface: #1B1C20;
-    --r12-surface-2: #242529;
-    --r12-surface-3: #2E2F35;
-    --r12-border: rgba(255, 255, 255, 0.07);
-    --r12-border-hover: rgba(255, 255, 255, 0.14);
-    --r12-text: #C9C9C9;
-    --r12-text-secondary: #9D9DA3;
-    --r12-text-muted: #606066;
+    --r12-bg: #0F0F0F;
+    --r12-surface: #191919;
+    --r12-surface-2: #222222;
+    --r12-surface-3: #2E2E2E;
+    --r12-border: #2A2A2A;
+    --r12-border-hover: #3A3A3A;
+    --r12-text: #DCDCDC;
+    --r12-text-secondary: #777777;
+    --r12-text-muted: #555555;
     --r12-accent: #44E5A3;
     --r12-accent-dim: rgba(68, 229, 163, 0.10);
     --r12-danger: #F06868;
@@ -1008,7 +1008,7 @@ a[href*="/exercise/contribute"] {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: #1e1e20 !important;
+    background: var(--r12-surface-2) !important;
     position: relative !important;
 }
 #react-page-no-shadow-dom [class*="MuiCardMedia-root"] img,
@@ -1017,7 +1017,7 @@ a[href*="/exercise/contribute"] {
     height: 100% !important;
     object-fit: contain !important;
     object-position: center center !important;
-    background: #1e1e20 !important;
+    background: var(--r12-surface-2) !important;
 }
 
 /* ---- Exercise detail: Image carousel (scroll-snap) ---- */
