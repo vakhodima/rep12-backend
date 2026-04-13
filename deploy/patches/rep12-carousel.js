@@ -134,9 +134,14 @@
         if (first.dataset.r12carousel) return;
         first.dataset.r12carousel = 'true';
 
-        // Collect all image URLs
+        // Collect all image URLs, bust cache to ensure inverted thumbnails
         var imgUrls = [];
-        exerciseImgs.forEach(function(img) { imgUrls.push(img.src); });
+        var cacheBuster = '?v=3';
+        exerciseImgs.forEach(function(img) {
+            var url = img.src.split('?')[0] + cacheBuster;
+            imgUrls.push(url);
+            img.src = url;
+        });
 
         // Find the common container (MuiBox parent of MuiGrid-container)
         var container = null;
