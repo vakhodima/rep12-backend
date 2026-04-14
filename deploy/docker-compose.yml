@@ -37,6 +37,7 @@ services:
       - ./patches/exercises_api_views.py:/home/wger/src/wger/exercises/api/views.py:ro
       - ./patches/core_api_views.py:/home/wger/src/wger/core/api/views.py:ro
       - ./patches/urls.py:/home/wger/src/wger/urls.py:ro
+      - ./patches/settings_global.py:/home/wger/src/settings/settings_global.py:ro
       - ./patches/entrypoint-wrapper.sh:/entrypoint-wrapper.sh:ro
     command: ["/entrypoint-wrapper.sh"]
     depends_on:
