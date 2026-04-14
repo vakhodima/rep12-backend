@@ -1315,3 +1315,47 @@ a[href*="email:email"] { display: none !important; }
 
 /* Gym config: hide inactive members admin noise */
 [href*="inactive"] { display: none !important; }
+
+/* ===== Exercise image fixes: force dark background ===== */
+/* Dark container for all exercise images */
+#react-page-no-shadow-dom [class*="MuiCardMedia-root"],
+#react-page-no-shadow-dom [class*="MuiCardActionArea"] > div:first-child {
+    background: #1a1a1a !important;
+}
+
+/* Exercise images: dark bg + multiply blend makes white bg disappear */
+#react-page-no-shadow-dom img[src*="exercise-images"] {
+    background: transparent !important;
+    mix-blend-mode: screen !important;
+    filter: invert(1) !important;
+}
+
+/* Exercise detail page: same treatment for gallery images */
+#react-page-no-shadow-dom [class*="MuiBox"] > img[src*="exercise-images"],
+#react-page-no-shadow-dom [class*="MuiDialog"] img[src*="exercise-images"] {
+    mix-blend-mode: screen !important;
+    filter: invert(1) !important;
+}
+
+/* Make category/equipment/muscle chips clickable-looking */
+#react-page-no-shadow-dom [class*="MuiChip-root"] {
+    cursor: pointer !important;
+    transition: background 0.2s, border-color 0.2s !important;
+}
+#react-page-no-shadow-dom [class*="MuiChip-root"]:hover {
+    background: var(--r12-accent) !important;
+    color: #0F0F0F !important;
+}
+
+/* Hide duplicate exercise info table if present */
+#react-page-no-shadow-dom table + table {
+    display: none !important;
+}
+
+/* Exercise detail: make tags look clickable with pointer + underline */
+#react-page-no-shadow-dom [class*="MuiChip-label"] {
+    text-decoration: none !important;
+}
+#react-page-no-shadow-dom [class*="MuiChip-root"]:hover [class*="MuiChip-label"] {
+    text-decoration: underline !important;
+}

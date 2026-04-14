@@ -142,5 +142,17 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
 </script>
+<script>
+document.addEventListener('click', function(e) {
+    var chip = e.target.closest('[class*="MuiChip"]');
+    if (!chip) return;
+    var label = chip.querySelector('[class*="MuiChip-label"]');
+    if (!label) return;
+    var text = label.textContent.trim();
+    if (text && /\/exercise\/\d+\//.test(window.location.pathname)) {
+        window.location.href = '/exercise/overview/?search=' + encodeURIComponent(text);
+    }
+});
+</script>
 </body>
 </html>
