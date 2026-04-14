@@ -594,7 +594,7 @@ msgstr "Тренировка"
 
 #: core/templates/navigation.html:37 core/templates/user/overview.html:25
 msgid "Routines"
-msgstr "Рутина"
+msgstr "Программы"
 
 #: core/templates/navigation.html:45 core/templates/user/overview.html:70
 msgid "Calendar"

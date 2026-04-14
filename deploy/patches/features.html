@@ -96,7 +96,7 @@
             <section class="main-section fade-in">
                 <div class="row row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center flex-reverse gy-3">
                     <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center">
-                        <img src="{% static 'images/screens-1.png' %}" alt="тренировки" class="img-fluid" loading="lazy">
+                        <img src="{% static 'images/screens-1.png' %}" alt="тренировки" class="img-fluid">
                     </div>
                     <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center py-2">
                         <h2 class="w-100 display-4 uppercase header-workout" style="font-weight:800;">
@@ -115,7 +115,7 @@
             <section class="main-section fade-in">
                 <div class="row row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center gy-3">
                     <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center">
-                        <img src="{% static 'images/screens-2.png' %}" alt="питание" class="img-fluid" loading="lazy">
+                        <img src="{% static 'images/screens-2.png' %}" alt="питание" class="img-fluid">
                     </div>
                     <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center">
                         <h2 class="w-100 display-4 uppercase header-meals" style="font-weight:800;">
@@ -133,7 +133,7 @@
             <section class="main-section fade-in">
                 <div class="row row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center flex-reverse gy-3">
                     <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center">
-                        <img src="{% static 'images/screens-3.png' %}" alt="прогресс" class="img-fluid" loading="lazy">
+                        <img src="{% static 'images/screens-3.png' %}" alt="прогресс" class="img-fluid">
                     </div>
                     <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center py-2">
                         <h2 class="w-100 display-4 uppercase header-progress" style="font-weight:800;">
@@ -228,7 +228,7 @@
                     <div class="footer-col-title">Тренировки</div>
                     <a href="{% url 'manager:routine:overview' %}" class="d-block mb-1">Программы</a>
                     <a href="{% url 'exercise:exercise:overview' %}" class="d-block mb-1">Упражнения</a>
-                    <a href="{% url 'nutrition:plan:overview' %}" class="d-block mb-1">Питание</a>
+                    <a href="{% url 'core:protein-guide' %}" class="d-block mb-1">Гид по белку</a>
                     <a href="{% url 'weight:overview' %}" class="d-block mb-1">Вес</a>
                 </div>
                 <div>

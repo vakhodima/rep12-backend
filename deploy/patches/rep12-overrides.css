@@ -1359,3 +1359,28 @@ a[href*="email:email"] { display: none !important; }
 #react-page-no-shadow-dom [class*="MuiChip-root"]:hover [class*="MuiChip-label"] {
     text-decoration: underline !important;
 }
+
+/* ===== Exercise detail: hide broken "Variants" section ===== */
+/* The variants section shows random exercises instead of actual variants */
+#react-page-no-shadow-dom h2:has(+ div [class*="MuiCard"]):last-of-type,
+#react-page-no-shadow-dom h2:last-of-type ~ div {
+    display: none !important;
+}
+
+/* Hide "The content on this page is available under the" English text */
+#react-page-no-shadow-dom [class*="MuiTypography"][class*="body2"]:has(a[href*="creativecommons"]) {
+    display: none !important;
+}
+/* Hide "Authors: ... Last update:" English text */
+#react-page-no-shadow-dom [class*="MuiTypography"][class*="caption"] {
+    display: none !important;
+}
+
+/* ===== Exercise overview: hide "Add exercise" button for non-admins ===== */
+/* This is handled by React, but CSS fallback for unauth users */
+#react-page-no-shadow-dom a[href="/exercise/contribute"] {
+    display: none !important;
+}
+#react-page-no-shadow-dom [class*="MuiPaper"] > [class*="MuiTypography"]:has(a[href="/exercise/contribute"]) {
+    display: none !important;
+}
