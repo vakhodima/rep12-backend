@@ -612,3 +612,20 @@ select:-webkit-autofill {
     vertical-align: middle;
     margin-left: 6px;
 }
+
+/* ---- Demo button ---- */
+.btn-outline-demo {
+    background: transparent !important;
+    color: var(--r12-text-secondary) !important;
+    border: 1px solid var(--r12-border) !important;
+    font-family: "Outfit", sans-serif !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    font-size: 0.9rem !important;
+}
+.btn-outline-demo:hover {
+    color: var(--r12-text) !important;
+    border-color: var(--r12-text-secondary) !important;
+    background: var(--r12-surface) !important;
+}
