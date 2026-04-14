@@ -1,0 +1,70 @@
+#!/bin/bash
+# REP12 entrypoint
+
+echo "[rep12] Starting REP12 platform..."
+
+# Bootstrap the application
+wger bootstrap --no-process-static
+
+# Collect static files
+if [[ "$DJANGO_DEBUG" == "False" && "${DJANGO_COLLECTSTATIC_ON_STARTUP:-True}" == "True" ]]; then
+    if [ "$DJANGO_CLEAR_STATIC_FIRST" == "False" ]; then
+        clear_static=""
+    else
+        clear_static="--clear"
+    fi
+    echo "[rep12] Running collectstatic..."
+    python3 manage.py collectstatic --no-input $clear_static
+fi
+
+# Copy patched static files (CSS overrides)
+echo "[rep12] Running collectstatic for patched files..."
+if [ -f /home/wger/src/wger/core/static/css/rep12-overrides.css ]; then
+    cp /home/wger/src/wger/core/static/css/rep12-overrides.css /home/wger/static/css/ 2>/dev/null || true
+fi
+if [ -f /home/wger/src/wger/core/static/css/landing_page.css ]; then
+    cp /home/wger/src/wger/core/static/css/landing_page.css /home/wger/static/css/ 2>/dev/null || true
+fi
+
+# Database migrations
+if [[ "$DJANGO_PERFORM_MIGRATIONS" == "True" ]]; then
+    echo "[rep12] Performing database migrations..."
+    python3 manage.py migrate
+fi
+
+# Sync exercises
+if [[ "$SYNC_EXERCISES_ON_STARTUP" == "True" ]]; then
+    echo "[rep12] Synchronizing exercises..."
+    python3 manage.py sync-exercises
+fi
+
+# Download exercise images
+if [[ "$DOWNLOAD_EXERCISE_IMAGES_ON_STARTUP" == "True" ]]; then
+    echo "[rep12] Downloading exercise images..."
+    python3 manage.py download-exercise-images
+fi
+
+# Download exercise videos
+if [[ "$DOWNLOAD_EXERCISE_VIDEOS_ON_STARTUP" == "True" ]]; then
+    echo "[rep12] Downloading exercise videos..."
+    python3 manage.py download-exercise-videos
+fi
+
+# Load online fixtures
+if [[ "$LOAD_ONLINE_FIXTURES_ON_STARTUP" == "True" ]]; then
+    echo "[rep12] Loading online fixtures..."
+    wger load-online-fixtures
+fi
+
+# Set the site URL
+python3 manage.py set-site-url
+
+# Run the server
+PORT="${WGER_PORT:-8000}"
+if [[ "$WGER_USE_GUNICORN" == "True" ]]; then
+    echo "[rep12] Starting gunicorn on port $PORT..."
+    gunicorn wger.wsgi:application --preload --bind 0.0.0.0:$PORT
+else
+    echo "[rep12] Starting dev server on port $PORT..."
+    python3 manage.py runserver 0.0.0.0:$PORT
+fi
