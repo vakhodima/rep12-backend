@@ -26,6 +26,15 @@ if [ -f /home/wger/src/wger/core/static/css/landing_page.css ]; then
     cp /home/wger/src/wger/core/static/css/landing_page.css /home/wger/static/css/ 2>/dev/null || true
 fi
 
+# Copy sw.js to static root
+if [ -f /home/wger/src/wger/core/static/sw.js ]; then
+    cp /home/wger/src/wger/core/static/sw.js /home/wger/static/sw.js 2>/dev/null || true
+    echo "[rep12] sw.js copied to static root"
+fi
+
+# Install pywebpush for push notifications
+pip install pywebpush --break-system-packages --quiet 2>/dev/null || true
+
 # Database migrations
 if [[ "$DJANGO_PERFORM_MIGRATIONS" == "True" ]]; then
     echo "[rep12] Performing database migrations..."

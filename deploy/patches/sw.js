@@ -1,23 +1,18 @@
-const CACHE = 'rep12-v1';
-const PRECACHE = ['/dashboard'];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)));
-  self.skipWaiting();
+self.addEventListener('push', function(event) {
+    var data = {title: 'REP12', body: 'Новое уведомление'};
+    try { data = event.data.json(); } catch(e) {}
+    event.waitUntil(
+        self.registration.showNotification(data.title || 'REP12', {
+            body: data.body || '',
+            icon: '/static/images/icon-192.png',
+            badge: '/static/images/icon-192.png',
+            data: {url: data.url || '/dashboard'}
+        })
+    );
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request))
-  );
+self.addEventListener('notificationclick', function(event) {
+    event.notification.close();
+    var url = event.notification.data && event.notification.data.url || '/dashboard';
+    event.waitUntil(clients.openWindow(url));
 });

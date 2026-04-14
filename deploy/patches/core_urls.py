@@ -27,6 +27,7 @@ from django.views.generic import TemplateView
 from wger.core.forms import UserLoginForm
 from wger.core.views import call as call_views
 from wger.core.views import assign as assign_views
+from wger.core.views import push as push_views
 from wger.core.views import (
     languages,
     license,
@@ -219,4 +220,6 @@ urlpatterns = [
         include((patterns_repetition_units, 'repetition-unit'), namespace='repetition-unit'),
     ),
     path('weight-unit/', include((patterns_weight_units, 'weight-unit'), namespace='weight-unit')),
+    path('api/v2/push/subscribe/', push_views.subscribe, name='push-subscribe'),
+    path('api/v2/push/unsubscribe/', push_views.unsubscribe, name='push-unsubscribe'),
 ]

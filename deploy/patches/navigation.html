@@ -254,6 +254,18 @@
                     </li>
                     {% endif %}
 
+                    {#                    #}
+                    {# Push notifications #}
+                    {#                    #}
+                    {% if user.is_authenticated %}
+                    <li class="nav-item" id="push-bell">
+                        <a href="#" class="nav-link text-white" onclick="rep12RequestPush();return false;"
+                           title="Уведомления" style="display:none">
+                            <i class="fas fa-bell"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+
                     {#              #}
                     {# Help link    #}
                     {#              #}

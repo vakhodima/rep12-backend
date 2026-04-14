@@ -37,6 +37,11 @@ services:
       - ./patches/call_views.py:/home/wger/src/wger/core/views/call.py:ro
       - ./patches/call_room.html:/home/wger/src/wger/core/templates/call_room.html:ro
       - ./patches/assign_views.py:/home/wger/src/wger/core/views/assign.py:ro
+      - ./patches/sw.js:/home/wger/src/wger/core/static/sw.js:ro
+      - ./patches/push_views.py:/home/wger/src/wger/core/views/push.py:ro
+      - ./patches/push_subscription.py:/home/wger/src/wger/gym/models/push_subscription.py:ro
+      - ./patches/gym_models_init.py:/home/wger/src/wger/gym/models/__init__.py:ro
+      - ./patches/0009_pushsubscription.py:/home/wger/src/wger/gym/migrations/0009_pushsubscription.py:ro
       - ./patches/assign_routine.html:/home/wger/src/wger/core/templates/assign_routine.html:ro
       - ./patches/assign_to_client.html:/home/wger/src/wger/core/templates/assign_to_client.html:ro
       - ./patches/user_views.py:/home/wger/src/wger/core/views/user.py:ro

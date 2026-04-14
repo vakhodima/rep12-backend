@@ -52,6 +52,11 @@ def assign_routine(request, routine_pk):
                 return HttpResponseForbidden()
             _copy_routine_to_user(routine, client)
             success = client
+            try:
+                from wger.core.views.push import send_push
+                send_push(client, "Новая программа", f"Тренер назначил программу {routine.name}", "/routine/overview")
+            except Exception:
+                pass
 
     return render(request, 'assign_routine.html', {
         'routine': routine,
@@ -86,6 +91,11 @@ def assign_to_client(request, client_pk):
             routine = get_object_or_404(Routine, pk=routine_id, user=request.user)
             _copy_routine_to_user(routine, client)
             success = routine
+            try:
+                from wger.core.views.push import send_push
+                send_push(client, "Новая программа", f"Тренер назначил программу {routine.name}", "/routine/overview")
+            except Exception:
+                pass
 
     return render(request, 'assign_to_client.html', {
         'client': client,
