@@ -215,6 +215,44 @@
 
 
                     {#              #}
+                    {# Trainer tab  #}
+                    {#              #}
+                    {% if perms.gym.gym_trainer or perms.gym.manage_gym %}
+                        {% if user.userprofile.gym %}
+                        <li class="nav-item dropdown">
+                            <a href="{% url 'gym:gym:user-list' user.userprofile.gym.pk %}"
+                               class="dropdown-toggle nav-link text-white {% if active_tab == 'gym' %}text-decoration-underline{% endif %}"
+                               data-bs-toggle="dropdown"
+                               rel="nofollow">Тренер <b class="caret"></b></a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="{% url 'gym:gym:user-list' user.userprofile.gym.pk %}">
+                                        Мои клиенты
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="{% url 'gym:gym:add-user' user.userprofile.gym.pk %}">
+                                        Добавить клиента
+                                    </a>
+                                </li>
+                                {% if perms.gym.manage_gym %}
+                                <li class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="{% url 'gym:gym:edit' user.userprofile.gym.pk %}">
+                                        Настройки зала
+                                    </a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                        {% endif %}
+                    {% endif %}
+
+
+                    {#              #}
                     {# Software tab #}
                     {#              #}
                     <li class="nav-item dropdown">
