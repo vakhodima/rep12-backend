@@ -25,6 +25,7 @@ services:
       - ./patches/nutrition_forms.py:/home/wger/src/wger/nutrition/forms.py:ro
       - ./patches/misc_views.py:/home/wger/src/wger/core/views/misc.py:ro
       - ./patches/user_views.py:/home/wger/src/wger/core/views/user.py:ro
+      - ./patches/user_overview.html:/home/wger/src/wger/core/templates/user/overview.html:ro
       - ./patches/core_urls.py:/home/wger/src/wger/core/urls.py:ro
       - ./patches/welcome.html:/home/wger/src/wger/core/templates/welcome.html:ro
       - ./patches/navigation.html:/home/wger/src/wger/core/templates/navigation.html:ro
