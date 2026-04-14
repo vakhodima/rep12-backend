@@ -253,34 +253,14 @@
 
 
                     {#              #}
-                    {# Software tab #}
+                    {# Help link    #}
                     {#              #}
-                    <li class="nav-item dropdown">
-                        <a href=""
-                           class="dropdown-toggle nav-link text-white {% if active_tab == 'software' %}text-decoration-underline{% endif %}"
-                           data-bs-toggle="dropdown">{% translate "About this software" %} <b
-                            class="caret"></b></a>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item"
-                                   href="{% url 'software:about-us' %}">
-                                    {% translate "Support & Get Involved" %}
-                                </a>
-                            </li>
-                            <li class="dropdown-divider"></li>
-                            <li>
-                                <a class="dropdown-item"
-                                   href="{% url 'core:imprint' %}">
-                                    {% translate "Imprint" %}
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item"
-                                   href="{% url 'software:tos' %}">
-                                    {% translate "Terms of service" %}
-                                </a>
-                            </li>
-                        </ul>
+                    <li class="nav-item">
+                        <a href="{% url 'software:about-us' %}"
+                           class="nav-link text-white"
+                           style="opacity: 0.5; font-size: 0.85em;">
+                            <i class="fas fa-question-circle"></i>
+                        </a>
                     </li>
                 </ul>
 

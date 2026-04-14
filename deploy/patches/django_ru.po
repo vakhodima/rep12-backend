@@ -116,9 +116,7 @@ msgstr "Сохранить"
 
 #: core/forms.py:211
 msgid "Used for password resets and, optionally, email reminders."
-msgstr "Используется для сброса пароля и, при необходимости, напоминаний по электронной почте."
-"Необходимо для возобновлений пароля, и выборочно, напоминаний по электронной "
-"почте."
+msgstr "Используется для сброса пароля и уведомлений по e-mail."
 
 #: core/forms.py:240
 msgid "This e-mail address is already in use."

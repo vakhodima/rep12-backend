@@ -113,7 +113,7 @@
   "language": "Язык",
   "images": "Изображения",
   "timeOfDay": "Время дня",
-  "nothingHereYet": "Здесь пока ничего нет...",
+  "nothingHereYet": "Здесь пока пусто — самое время начать! 💪",
   "licenses": {
     "authors": "Автор(ы)",
     "authorProfile": "Ссылка на сайт или профиль автора, если доступна",
@@ -125,7 +125,7 @@
   "deleteConfirmation": "Вы уверены, что хотите удалить \"{{name}}\"?",
   "seeDetails": "Посмотреть детали",
   "actions": "Действия",
-  "nothingHereYetAction": "Нажмите кнопку действия, чтобы начать",
+  "nothingHereYetAction": "Нажмите кнопку +, чтобы создать первую запись",
   "notes": "Заметки",
   "copyToClipboard": "Скопируйте в буфер обмена",
   "filters": "Фильтры",

@@ -1304,3 +1304,14 @@ table.dataTable tbody tr:hover { background: var(--r12-surface) !important; }
 /* User overview / profile page */
 h2.page-header, h3, h4, h5 { color: var(--r12-text) !important; }
 .page-header hr { border-color: var(--r12-border) !important; }
+
+/* Hide gym clutter: contracts, contract types/options, email lists */
+/* These sections use h4/h5 headers we can target */
+a[href*="contract-type"],
+a[href*="contract-option"],
+a[href*="contract:add"],
+a[href*="contract:list"],
+a[href*="email:email"] { display: none !important; }
+
+/* Gym config: hide inactive members admin noise */
+[href*="inactive"] { display: none !important; }
