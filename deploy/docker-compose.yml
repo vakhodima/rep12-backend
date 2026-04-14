@@ -23,6 +23,9 @@ services:
       - ./patches/ingredient_view.html:/home/wger/src/wger/nutrition/templates/ingredient/view.html:ro
       - ./patches/nutrition_forms.py:/home/wger/src/wger/nutrition/forms.py:ro
       - ./patches/misc_views.py:/home/wger/src/wger/core/views/misc.py:ro
+      - ./patches/user_views.py:/home/wger/src/wger/core/views/user.py:ro
+      - ./patches/core_urls.py:/home/wger/src/wger/core/urls.py:ro
+      - ./patches/welcome.html:/home/wger/src/wger/core/templates/welcome.html:ro
       - ./patches/navigation.html:/home/wger/src/wger/core/templates/navigation.html:ro
       - ./patches/favicon.png:/home/wger/src/wger/core/static/images/favicon.png:ro
       - ./patches/logo-social.png:/home/wger/src/wger/core/static/images/logos/logo-social.png:ro
