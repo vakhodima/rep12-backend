@@ -33,6 +33,9 @@ services:
       - ./patches/misc_views.py:/home/wger/src/wger/core/views/misc.py:ro
       - ./patches/call_views.py:/home/wger/src/wger/core/views/call.py:ro
       - ./patches/call_room.html:/home/wger/src/wger/core/templates/call_room.html:ro
+      - ./patches/assign_views.py:/home/wger/src/wger/core/views/assign.py:ro
+      - ./patches/assign_routine.html:/home/wger/src/wger/core/templates/assign_routine.html:ro
+      - ./patches/assign_to_client.html:/home/wger/src/wger/core/templates/assign_to_client.html:ro
       - ./patches/user_views.py:/home/wger/src/wger/core/views/user.py:ro
       - ./patches/user_overview.html:/home/wger/src/wger/core/templates/user/overview.html:ro
       - ./patches/core_urls.py:/home/wger/src/wger/core/urls.py:ro

@@ -26,6 +26,7 @@ from django.views.generic import TemplateView
 # wger
 from wger.core.forms import UserLoginForm
 from wger.core.views import call as call_views
+from wger.core.views import assign as assign_views
 from wger.core.views import (
     languages,
     license,
@@ -203,6 +204,8 @@ urlpatterns = [
     path('protein-guide', misc.protein_guide, name='protein-guide'),
     path('call/<str:room_code>', call_views.call_room, name='call-room'),
     path('api/call/link/', call_views.call_link, name='call-link'),
+    path('routine/<int:routine_pk>/assign/', assign_views.assign_routine, name='assign-routine'),
+    path('user/<int:client_pk>/assign-routine/', assign_views.assign_to_client, name='assign-to-client'),
     path(
         'imprint',
         TemplateView.as_view(template_name='misc/about.html'),
