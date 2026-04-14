@@ -282,7 +282,13 @@ def registration(request):
                 # Assign trainer + manage_gym permissions
                 perm_trainer = Permission.objects.get(codename='gym_trainer')
                 perm_manage = Permission.objects.get(codename='manage_gym')
-                user.user_permissions.add(perm_trainer, perm_manage)
+                perm_add_note = Permission.objects.get(codename='add_adminusernote')
+                perm_change_note = Permission.objects.get(codename='change_adminusernote')
+                perm_delete_note = Permission.objects.get(codename='delete_adminusernote')
+                user.user_permissions.add(
+                    perm_trainer, perm_manage,
+                    perm_add_note, perm_change_note, perm_delete_note,
+                )
 
                 # Create gym user config
                 gym_user_config = GymUserConfig()
