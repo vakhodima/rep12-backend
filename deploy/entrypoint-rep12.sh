@@ -63,7 +63,7 @@ python3 manage.py set-site-url
 PORT="${WGER_PORT:-8000}"
 if [[ "$WGER_USE_GUNICORN" == "True" ]]; then
     echo "[rep12] Starting gunicorn on port $PORT..."
-    gunicorn wger.wsgi:application --preload --bind 0.0.0.0:$PORT
+    gunicorn wger.wsgi:application --preload --workers 2 --bind 0.0.0.0:$PORT
 else
     echo "[rep12] Starting dev server on port $PORT..."
     python3 manage.py runserver 0.0.0.0:$PORT

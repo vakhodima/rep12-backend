@@ -31,6 +31,7 @@ services:
       - ./patches/nutrition_forms.py:/home/wger/src/wger/nutrition/forms.py:ro
       - ./patches/forms.py:/home/wger/src/wger/core/forms.py:ro
       - ./patches/misc_views.py:/home/wger/src/wger/core/views/misc.py:ro
+      - ./patches/software_views.py:/home/wger/src/wger/software/views.py:ro
       - ./patches/call_views.py:/home/wger/src/wger/core/views/call.py:ro
       - ./patches/call_room.html:/home/wger/src/wger/core/templates/call_room.html:ro
       - ./patches/assign_views.py:/home/wger/src/wger/core/views/assign.py:ro
