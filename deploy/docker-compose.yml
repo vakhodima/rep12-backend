@@ -29,6 +29,8 @@ services:
       - ./patches/welcome.html:/home/wger/src/wger/core/templates/welcome.html:ro
       - ./patches/navigation.html:/home/wger/src/wger/core/templates/navigation.html:ro
       - ./patches/favicon.png:/home/wger/src/wger/core/static/images/favicon.png:ro
+      - ./patches/icon-192.png:/home/wger/src/wger/core/static/images/icon-192.png:ro
+      - ./patches/icon-512.png:/home/wger/src/wger/core/static/images/icon-512.png:ro
       - ./patches/logo-social.png:/home/wger/src/wger/core/static/images/logos/logo-social.png:ro
       - ./patches/main.js:/home/wger/src/node_modules/@wger-project/react-components/build/main.js:ro
       - ./patches/ru_translation.json:/home/wger/src/node_modules/@wger-project/react-components/build/locales/ru/translation.json:ro

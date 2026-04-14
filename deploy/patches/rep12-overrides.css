@@ -1262,3 +1262,45 @@ a[href*="/exercise/contribute"] {
     box-sizing: border-box !important;
     margin: 0 3px !important;
 }
+
+/* ===================== */
+/* Gym / Trainer pages   */
+/* ===================== */
+
+/* Old Bootstrap badge-primary (no bg- prefix) */
+.badge-primary { background: var(--r12-accent) !important; color: var(--r12-bg) !important; }
+
+/* DataTables dark theme */
+.dataTables_wrapper .dataTables_filter input {
+    background: var(--r12-surface) !important;
+    color: var(--r12-text) !important;
+    border: 1px solid var(--r12-border) !important;
+    border-radius: 6px !important;
+    padding: 0.4rem 0.8rem !important;
+}
+.dataTables_wrapper .dataTables_filter label { color: var(--r12-text-secondary) !important; }
+.datatable-title h4 { color: var(--r12-text) !important; }
+table.dataTable thead th { border-bottom-color: var(--r12-border) !important; }
+table.dataTable tbody tr { background: transparent !important; }
+table.dataTable tbody tr:hover { background: var(--r12-surface) !important; }
+
+/* Gym sidebar tables */
+.col-md-4 .table td,
+.col-md-4 .table th,
+#sidebar .table td,
+#sidebar .table th { border-color: var(--r12-border) !important; }
+
+/* Gym user overview page */
+.btn-success { background: var(--r12-accent) !important; color: var(--r12-bg) !important; border-color: var(--r12-accent) !important; }
+.btn-success:hover { opacity: 0.85; }
+
+/* Modal dark theme */
+.modal-content { background: var(--r12-surface) !important; color: var(--r12-text) !important; border-color: var(--r12-border) !important; }
+.modal-header { border-color: var(--r12-border) !important; }
+.modal-footer { border-color: var(--r12-border) !important; }
+.modal-title { color: var(--r12-text) !important; }
+.btn-close { filter: invert(1) !important; }
+
+/* User overview / profile page */
+h2.page-header, h3, h4, h5 { color: var(--r12-text) !important; }
+.page-header hr { border-color: var(--r12-border) !important; }
