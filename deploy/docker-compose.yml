@@ -15,6 +15,7 @@ services:
       - ./patches/logo-font.svg:/home/wger/src/wger/core/static/images/logos/logo-font.svg:ro
       - ./patches/logo-font-inverse.svg:/home/wger/src/wger/core/static/images/logos/logo-font-inverse.svg:ro
       - ./patches/template_no_context.html:/home/wger/src/wger/core/templates/template_no_context.html:ro
+      - ./patches/template.html:/home/wger/src/wger/core/templates/template.html:ro
       - ./patches/features.html:/home/wger/src/wger/software/templates/features.html:ro
       - ./patches/hero.png:/home/wger/src/wger/core/static/images/hero.png:ro
       - ./patches/screens-1.png:/home/wger/src/wger/core/static/images/screens-1.png:ro

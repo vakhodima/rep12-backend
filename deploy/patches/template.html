@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Rep12 -->
+
+{% load i18n static wger_extras django_bootstrap_breadcrumbs %}
+{% block breadcrumbs %}
+    {% clear_breadcrumbs %}
+{% endblock %}
+<html lang="{{ i18n_language.code }}">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="content-language" content="{{ i18n_language.code }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#0F0F0F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="REP12">
+    <link rel="apple-touch-icon" href="{% static 'images/favicon.png' %}">
+
+    <!-- OpenGraph -->
+    {% block opengraph %}
+        <meta property="og:url" content="{{ request_absolute_path }}">
+        <meta property="og:type" content="website">
+    {% endblock %}
+    {% block opengraphimages %}
+        <meta property="og:image" content="{{ image_absolute_path }}">
+    {% endblock %}
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/workout-manager.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'bootstrap-compiled.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap-custom.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'fontawesomefree/css/all.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'node/@wger-project/react-components/build/assets/index.css' %}" id="react-css">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/language-menu.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/rep12-overrides.css' %}">
+
+    <script src="{% static 'node/bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'node/htmx.org/dist/htmx.min.js' %}"></script>
+    <script src="{% static 'node/@popperjs/core/dist/umd/popper.js' %}"></script>
+    <script src="{% static 'js/nutrition.js' %}"></script>
+    <script src="{% static 'js/language.js' %}"></script>
+    <script src="{% static 'node/@wger-project/react-components/build/main.js' %}" type="module" defer="defer"></script>
+
+    {% block header %}{% endblock %}
+
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+
+{#            #}
+{# Navigation #}
+{#            #}
+{% include 'navigation.html' %}
+
+
+{#              #}
+{# Main content #}
+{#              #}
+<div id="main">
+    <div class="container pt-2">
+        <div class="modal fade" id="wger-ajax-info" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="ajax-info-content">
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                            {% translate "Close" %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="current-url" data-current-url="{{ request_full_path }}"></div>
+        <div id="current-language" data-current-language="{{ i18n_language.code }}"></div>
+
+
+        {#             #}
+        {# Guest users #}
+        {#             #}
+        {# {% if not user.is_authenticated or user.userprofile.is_temporary %} #}
+        {% if user.is_authenticated and user.userprofile.is_temporary %}
+            <div class="alert alert-warning text-center" role="alert">
+                {% translate "You are using a guest account, data entered will be deleted after a week." %}
+                {% if not has_demo_data %}
+                    <br>
+                    <a href="{% url 'core:user:demo-entries' %}" rel="nofollow"
+                       class="btn btn-link btn-sm">
+                        {% translate "Create some demo entries" %}
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                {% else %}
+                    <br>
+                    <a href="{% url 'core:user:registration' %}" class="btn btn-link btn-sm">
+                        {% translate "Register" %}
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+        {% block template %}{% endblock %}
+    </div>
+</div>
+
+
+<footer id="main-footer" class="bg-light border-top">
+    <div class="container bg-wger-light">
+        <div class="row py-2">
+            <div class="col-md-8">
+                <ul class="list-unstyled mb-0 d-flex gap-3">
+                    <li>
+                        <a href="{% url 'core:imprint' %}" class="text-muted small">
+                            {% translate "Imprint" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'software:tos' %}" class="text-muted small">
+                            {% translate "Terms of service" %}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <span class="text-muted small">&copy; Rep12, 2026</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
