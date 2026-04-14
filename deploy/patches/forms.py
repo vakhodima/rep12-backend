@@ -312,10 +312,9 @@ class RegistrationForm(UserCreationForm, UserEmailForm):
             ButtonHolder(Submit('submitBtn', _('Register'), css_class='btn-success btn-block')),
         )
 
-
 class RegistrationFormNoCaptcha(UserCreationForm, UserEmailForm):
     """
-    Registration form — email-based, username auto-generated
+    Registration form — username + email + password
     """
 
     def __init__(self, *args, **kwargs):
@@ -327,33 +326,22 @@ class RegistrationFormNoCaptcha(UserCreationForm, UserEmailForm):
         self.fields['email'].help_text = gettext_lazy(
             'На этот адрес придёт подтверждение'
         )
-        self.fields['username'].required = False
-        self.fields['username'].widget = forms.HiddenInput()
 
         self.helper = FormHelper()
         self.helper.form_class = 'wger-form'
         self.helper.layout = Layout(
+            'username',
             'email',
             Row(
                 Column('password1', css_class='col-md-6 col-12'),
                 Column('password2', css_class='col-md-6 col-12'),
                 css_class='form-row',
             ),
-            'username',
             ButtonHolder(
                 Submit('submit', _('Register'), css_class='btn-success col-sm-6 col-12'),
                 css_class='text-center',
             ),
         )
-
-    def clean_username(self):
-        import uuid
-        username = self.cleaned_data.get('username', '').strip()
-        if not username:
-            email = self.data.get('email', '')
-            base = email.split('@')[0][:20] if email else 'user'
-            username = f'{base}_{uuid.uuid4().hex[:6]}'
-        return username
 
 
 class PasswordResetFormCaptcha(PasswordResetForm):
