@@ -25,6 +25,7 @@ from django.views.generic import TemplateView
 
 # wger
 from wger.core.forms import UserLoginForm
+from wger.core.views import call as call_views
 from wger.core.views import (
     languages,
     license,
@@ -200,6 +201,8 @@ urlpatterns = [
     path('dashboard', ReactView.as_view(login_required=True), name='dashboard'),
     path('welcome', misc.welcome, name='welcome'),
     path('protein-guide', misc.protein_guide, name='protein-guide'),
+    path('call/<str:room_code>', call_views.call_room, name='call-room'),
+    path('api/call/link/', call_views.call_link, name='call-link'),
     path(
         'imprint',
         TemplateView.as_view(template_name='misc/about.html'),

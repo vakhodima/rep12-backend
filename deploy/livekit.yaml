@@ -1,0 +1,12 @@
+port: 7880
+bind_addresses:
+  - '0.0.0.0'
+rtc:
+  port_range_start: 50000
+  port_range_end: 50200
+  use_external_ip: true
+  tcp_port: 7881
+keys:
+  rep12api: 41c711a1e93e728adf36ccde32b4384e2ac91c14c8e61eb9f8f8f91941b36672
+logging:
+  level: info
