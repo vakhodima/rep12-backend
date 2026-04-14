@@ -199,6 +199,7 @@ urlpatterns = [
     path('', misc.index, name='index'),
     path('dashboard', ReactView.as_view(login_required=True), name='dashboard'),
     path('welcome', misc.welcome, name='welcome'),
+    path('protein-guide', misc.protein_guide, name='protein-guide'),
     path(
         'imprint',
         TemplateView.as_view(template_name='misc/about.html'),

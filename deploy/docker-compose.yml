@@ -30,6 +30,7 @@ services:
       - ./patches/user_overview.html:/home/wger/src/wger/core/templates/user/overview.html:ro
       - ./patches/core_urls.py:/home/wger/src/wger/core/urls.py:ro
       - ./patches/welcome.html:/home/wger/src/wger/core/templates/welcome.html:ro
+      - ./patches/protein_guide.html:/home/wger/src/wger/core/templates/protein_guide.html:ro
       - ./patches/navigation.html:/home/wger/src/wger/core/templates/navigation.html:ro
       - ./patches/favicon.png:/home/wger/src/wger/core/static/images/favicon.png:ro
       - ./patches/icon-192.png:/home/wger/src/wger/core/static/images/icon-192.png:ro

@@ -90,3 +90,7 @@ def demo_entries(request):
             ),
         )
     return HttpResponseRedirect(reverse('core:dashboard'))
+
+
+def protein_guide(request):
+    return render(request, 'protein_guide.html')
