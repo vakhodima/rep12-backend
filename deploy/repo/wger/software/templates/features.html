@@ -1,0 +1,273 @@
+{% extends "template_features.html" %}
+{% load i18n static wger_extras crispy_forms_tags %}
+
+{% block opengraph %}
+    {{ block.super }}
+    <meta property="og:title" content="REP12 — 12 повторений до твоей идеальной формы">
+    <meta property="og:description" content="REP12 — платформа для фитнес-тренеров и их клиентов. Тренировки, питание, прогресс.">
+{% endblock %}
+
+{% block opengraphimages %}
+    <meta property="og:image" content="{% static 'images/logos/logo-font.svg' %}">
+{% endblock %}
+
+{% block template %}
+
+    <header>
+        <nav class="navbar navbar-expand-lg px-4">
+            <div class="container-xl">
+                <a class="navbar-brand rep12-logo" href="{% url 'core:index' %}">
+                    REP<span class="logo-12">12</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item mx-2 my-1">
+                            <a class="nav-link" href="{% url 'software:about-us' %}">О проекте</a>
+                        </li>
+                        <li class="nav-item mx-2 my-1">
+                            <a class="nav-link" href="{% url 'exercise:exercise:overview' %}">Упражнения</a>
+                        </li>
+                    </ul>
+                    {% if not user.is_authenticated %}
+                        <div class="d-flex gap-2 my-2 my-lg-0">
+                            <a role="button" class="btn btn-transparent" href="{% url 'core:user:login' %}">Войти</a>
+                            {% if allow_registration %}
+                                <a role="button" class="btn btn-primary px-4"
+                                   href="{% url 'core:user:registration' %}">Регистрация</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-xl">
+            <section class="hero-section row px-3 d-flex align-items-center justify-content-center">
+                <div class="col-lg-5 col-md-6 col-12 d-flex flex-column align-items-center order-lg-2">
+                    <img src="{% static 'images/hero.png' %}" alt="REP12" class="header-hero-image">
+                </div>
+                <div class="col-lg-5 col-md-6 col-12 d-flex py-3 flex-column align-items-start order-lg-1">
+                    <h1 class="hero-heading">
+                        <span class="num">12</span> повторений<br>
+                        до твоей<br>
+                        идеальной формы
+                    </h1>
+                    <p class="hero-subtitle">
+                        <strong>REP<span style="color:var(--r12-accent)">12</span></strong> — платформа для тренеров и их клиентов.
+                        Тренировки, питание, прогресс — всё в одном месте.
+                    </p>
+                    <a role="button" class="btn btn-primary py-2 px-5"
+                       href="{% if user.is_authenticated %}{% url 'core:index' %}{% else %}{% url 'core:user:registration' %}{% endif %}">
+                        Начать бесплатно
+                    </a>
+
+                </div>
+            </section>
+
+            <section class="row stats-row">
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center py-2">
+                    <div class="stat-number"><i class="fas fa-dumbbell" style="color:#44E5A3"></i></div>
+                    <div class="stat-label">Тренировки и программы</div>
+                </div>
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center py-2">
+                    <div class="stat-number"><i class="fas fa-users" style="color:#44E5A3"></i></div>
+                    <div class="stat-label">Кабинет тренера</div>
+                </div>
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center py-2">
+                    <div class="stat-number"><i class="fas fa-chart-line" style="color:#44E5A3"></i></div>
+                    <div class="stat-label">Прогресс и аналитика</div>
+                </div>
+                <div class="col-6 col-md-3 d-flex flex-column align-items-center py-2">
+                    <div class="stat-number"><i class="fas fa-mobile-alt" style="color:#44E5A3"></i></div>
+                    <div class="stat-label">PWA — как приложение</div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <main>
+        <div class="container-xl">
+
+            <section class="main-section fade-in">
+                <div class="row row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center flex-reverse gy-3">
+                    <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                        <img src="{% static 'images/screens-1.png' %}" alt="тренировки" class="img-fluid">
+                    </div>
+                    <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center py-2">
+                        <h2 class="w-100 display-4 uppercase header-workout" style="font-weight:800;">
+                            Создавайте <span>программы тренировок</span>
+                        </h2>
+                        <ul class="hex-bullet">
+                            <li>Составляйте недельные планы из сотен упражнений</li>
+                            <li>Задавайте подходы, повторения и дистанцию</li>
+                            <li>Следуйте руководству во время тренировки</li>
+                            <li>Записывайте результаты после каждой сессии</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="main-section fade-in">
+                <div class="row row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center gy-3">
+                    <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                        <img src="{% static 'images/screens-2.png' %}" alt="питание" class="img-fluid">
+                    </div>
+                    <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center">
+                        <h2 class="w-100 display-4 uppercase header-meals" style="font-weight:800;">
+                            Контролируйте <span>питание и форму</span>
+                        </h2>
+                        <ul class="hex-bullet">
+                            <li>Калькулятор калорий и индекса массы тела</li>
+                            <li>Гид по белковым продуктам от тренеров</li>
+                            <li>Рекомендации по норме белка для роста мышц</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="main-section fade-in">
+                <div class="row row-cols-lg-2 row-cols-sm-1 px-3 w-100 justify-content-center flex-reverse gy-3">
+                    <div class="col-lg-7 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+                        <img src="{% static 'images/screens-3.png' %}" alt="прогресс" class="img-fluid">
+                    </div>
+                    <div class="col-lg-5 col-sm-12 d-flex flex-column align-items-start justify-content-center py-2">
+                        <h2 class="w-100 display-4 uppercase header-progress" style="font-weight:800;">
+                            Отслеживайте <span>свой прогресс</span>
+                        </h2>
+                        <ul class="hex-bullet">
+                            <li>Записывайте результаты каждой тренировки</li>
+                            <li>Отслеживайте вес и ведите фотодневник</li>
+                            <li>Просматривайте историю в календаре</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Регистрация -->
+        {% if allow_registration %}
+            <div class="sign-up-section">
+                <div class="sign-up-bg">
+                    <h3 style="text-transform:uppercase;">Создайте аккаунт</h3>
+                    {% crispy form %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Тренеры -->
+        <section class="bg-bottom-menu py-5 px-3">
+            <div class="container-xl">
+                <h1 class="w-100 text-center py-3 heading-h6">Возможности для тренеров</h1>
+                <div class="row py-3 g-4 justify-content-center">
+                    <div class="col-lg-4 col-md-6 col-12 fade-in fade-in-d1">
+                        <div class="trainer-card d-flex flex-column align-items-center text-center">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 32 32" fill="none">
+                                    <path d="M4 16h3M25 16h3M7 12v8M25 12v8M10 10v12h2V10h-2ZM20 10v12h2V10h-2ZM12 14h8M12 18h8" stroke="#44E5A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h6>Управляйте клиентами</h6>
+                            <p>Создавайте программы тренировок, отслеживайте прогресс и корректируйте нагрузку.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12 fade-in fade-in-d2">
+                        <div class="trainer-card d-flex flex-column align-items-center text-center">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 32 32" fill="none">
+                                    <rect x="4" y="7" width="24" height="16" rx="2" stroke="#44E5A3" stroke-width="2"/>
+                                    <circle cx="16" cy="15" r="4" stroke="#44E5A3" stroke-width="1.5"/>
+                                    <path d="M10 20c0-3 2.5-5 6-5s6 2 6 5" stroke="#44E5A3" stroke-width="1.5" stroke-linecap="round"/>
+                                    <circle cx="23" cy="10" r="2" fill="#44E5A3"/>
+                                    <rect x="11" y="25" width="10" height="2" rx="1" fill="#44E5A3" opacity="0.4"/>
+                                </svg>
+                            </div>
+                            <h6>Видеозвонки</h6>
+                            <p>Проводите онлайн-тренировки. Контролируйте технику клиента в реальном времени.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12 fade-in fade-in-d3">
+                        <div class="trainer-card d-flex flex-column align-items-center text-center">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 32 32" fill="none">
+                                    <path d="M8 6h16a2 2 0 012 2v16a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2z" stroke="#44E5A3" stroke-width="2"/>
+                                    <path d="M12 16l3 3 5-6" stroke="#44E5A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h6>Назначайте программы</h6>
+                            <p>Создавайте программы и назначайте их клиентам в один клик. Отслеживайте выполнение.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-5 footer-bg">
+        <div class="container-xl">
+            <div class="footer-grid pb-4">
+                <div class="footer-brand-col">
+                    <a href="{% url 'core:index' %}" class="rep12-logo">REP<span class="logo-12">12</span></a>
+                    <p class="footer-tagline">12 повторений до твоей идеальной формы. Платформа для фитнес-тренеров и их клиентов.</p>
+                </div>
+                <div>
+                    <div class="footer-col-title">Аккаунт</div>
+                    {% if allow_registration %}
+                        <a href="{% url 'core:user:registration' %}" class="d-block mb-1">Регистрация</a>
+                    {% endif %}
+                    <a href="{% url 'core:user:login' %}" class="d-block mb-1">Войти</a>
+                    <a href="{% url 'core:index' %}" class="d-block mb-1">Панель</a>
+                </div>
+                <div>
+                    <div class="footer-col-title">Тренировки</div>
+                    <a href="{% url 'manager:routine:overview' %}" class="d-block mb-1">Программы</a>
+                    <a href="{% url 'exercise:exercise:overview' %}" class="d-block mb-1">Упражнения</a>
+                    <a href="{% url 'core:protein-guide' %}" class="d-block mb-1">Гид по белку</a>
+                    <a href="{% url 'weight:overview' %}" class="d-block mb-1">Вес</a>
+                </div>
+                <div>
+                    <div class="footer-col-title">Платформа</div>
+                    <a href="{% url 'software:tos' %}" class="d-block mb-1">Условия</a>
+                    <a href="{% url 'core:imprint' %}" class="d-block mb-1">Контакты</a>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between pt-3" style="border-top:1px solid var(--r12-border);">
+                <span style="color:var(--r12-text-secondary);font-size:0.8rem;">&copy; REP<span style="color:var(--r12-accent)">12</span>, 2026</span>
+                <a href="https://github.com/rep12ru/rep12" style="color:#2A2A2A;font-size:0.6rem;text-decoration:none;">source</a>
+            </div>
+        </div>
+    </footer>
+
+<script>
+(function() {
+    function initFadeIn() {
+        var els = document.querySelectorAll('.fade-in');
+        if (!els.length) return;
+        if (!('IntersectionObserver' in window)) {
+            els.forEach(function(el) { el.classList.add('visible'); });
+            return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        els.forEach(function(el) { observer.observe(el); });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFadeIn);
+    } else {
+        initFadeIn();
+    }
+})();
+</script>
+{% endblock %}

@@ -1,26 +1,26 @@
 # -*- coding: utf-8 -*-
 
-# This file is part of wger Workout Manager.
+# This file is part of Rep12.
 #
-# wger Workout Manager is free software: you can redistribute it and/or modify
+# Rep12 is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# wger Workout Manager is distributed in the hope that it will be useful,
+# Rep12 is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU Affero General Public License
-# along with Workout Manager.  If not, see <http://www.gnu.org/licenses/>.
+# along with Rep12.  If not, see <http://www.gnu.org/licenses/>.
 
 # Django
 from django.conf.urls import include
 from django.contrib.auth.decorators import login_required
 from django.urls import path
 
-# wger
+# Rep12
 from wger.core.views.react import ReactView
 from wger.nutrition.views import (
     calculator,

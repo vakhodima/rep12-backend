@@ -1,17 +1,17 @@
-# This file is part of wger Workout Manager.
+# This file is part of Rep12.
 #
-# wger Workout Manager is free software: you can redistribute it and/or modify
+# Rep12 is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# wger Workout Manager is distributed in the hope that it will be useful,
+# Rep12 is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU Affero General Public License
-# along with Workout Manager.  If not, see <http://www.gnu.org/licenses/>.
+# along with Rep12.  If not, see <http://www.gnu.org/licenses/>.
 
 # Standard Library
 import logging
@@ -55,7 +55,7 @@ from rest_framework.generics import CreateAPIView
 from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
-# wger
+# Rep12
 from wger.exercises.api.filtersets import ExerciseFilterSet
 from wger.exercises.api.permissions import CanContributeExercises
 from wger.exercises.api.serializers import (
@@ -407,7 +407,7 @@ class DeletionLogViewSet(viewsets.ReadOnlyModelViewSet):
     """
     API endpoint for exercise deletion logs
 
-    This lists objects that where deleted on a wger instance and should be deleted
+    This lists objects that where deleted on the server and should be deleted
     as well when performing a sync (e.g. because many exercises where submitted at
     once or an image was uploaded that hasn't a CC license)
     """
