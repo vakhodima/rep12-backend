@@ -7,7 +7,7 @@ LABEL org.opencontainers.image.title="REP12"
 LABEL org.opencontainers.image.description="REP12 — fitness platform for trainers and clients"
 
 USER root
-COPY deploy/entrypoint-rep12.sh /home/wger/entrypoint.sh
+COPY entrypoint-rep12.sh /home/wger/entrypoint.sh
 RUN chmod +x /home/wger/entrypoint.sh
 
 # Overlay REP12 customizations on top of base wger
