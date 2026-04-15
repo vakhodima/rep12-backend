@@ -473,17 +473,15 @@ select:-webkit-autofill {
     box-shadow: 0 0 0 1000px var(--r12-bg) inset !important;
 }
 /* ---- Scroll fade-in ---- */
-@keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-}
 .fade-in {
     opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.fade-in-d1 { animation-delay: 0.1s; }
-.fade-in-d2 { animation-delay: 0.2s; }
-.fade-in-d3 { animation-delay: 0.3s; }
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
 
 /* ---- Navbar toggler ---- */
 .navbar-toggler {

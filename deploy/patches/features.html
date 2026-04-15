@@ -245,24 +245,29 @@
     </footer>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    var els = document.querySelectorAll('.fade-in');
-    if (!('IntersectionObserver' in window)) {
-        els.forEach(function(el) { el.style.opacity = '1'; });
-        return;
+(function() {
+    function initFadeIn() {
+        var els = document.querySelectorAll('.fade-in');
+        if (!els.length) return;
+        if (!('IntersectionObserver' in window)) {
+            els.forEach(function(el) { el.classList.add('visible'); });
+            return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        els.forEach(function(el) { observer.observe(el); });
     }
-    var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.style.animationPlayState = 'running';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15 });
-    els.forEach(function(el) {
-        el.style.animationPlayState = 'paused';
-        observer.observe(el);
-    });
-});
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFadeIn);
+    } else {
+        initFadeIn();
+    }
+})();
 </script>
 {% endblock %}
