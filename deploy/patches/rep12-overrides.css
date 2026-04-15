@@ -1524,3 +1524,39 @@ a[href*="email:email"] { display: none !important; }
 #react-page-no-shadow-dom [class*="MuiDivider"] {
     border-color: #2a2a2a !important;
 }
+
+/* === REP12: React fixes === */
+
+/* Fix blue MUI filter/action icons -> accent color */
+[class*="MuiIconButton"] svg,
+[class*="MuiButton"] svg,
+button svg[data-testid*="Filter"],
+button svg[data-testid*="filter"] {
+    color: var(--r12-accent) !important;
+}
+
+/* Fix MUI primary color (blue -> accent) */
+[class*="MuiButton-containedPrimary"] {
+    background-color: var(--r12-accent) !important;
+    color: var(--r12-bg) !important;
+}
+[class*="MuiButton-outlinedPrimary"],
+[class*="MuiButton-textPrimary"] {
+    color: var(--r12-accent) !important;
+    border-color: var(--r12-accent) !important;
+}
+[class*="MuiChip-colorPrimary"] {
+    background-color: var(--r12-accent) !important;
+    color: var(--r12-bg) !important;
+}
+
+/* Mobile: force single column for exercise cards */
+@media (max-width: 600px) {
+    [class*="MuiGrid"][class*="container"] {
+        flex-direction: column !important;
+    }
+    [class*="MuiGrid"][class*="item"] {
+        max-width: 100% !important;
+        flex-basis: 100% !important;
+    }
+}
