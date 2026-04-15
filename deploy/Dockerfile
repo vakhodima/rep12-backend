@@ -10,7 +10,11 @@ USER root
 COPY deploy/entrypoint-rep12.sh /home/wger/entrypoint.sh
 RUN chmod +x /home/wger/entrypoint.sh
 
+# Overlay REP12 customizations on top of base wger
+COPY repo/ /home/wger/src/
+RUN chown -R wger:wger /home/wger/src/
+
 USER wger
-RUN pip3 install --break-system-packages --user livekit-api
+RUN pip3 install --break-system-packages --user livekit-api django-ratelimit
 
 CMD ["/home/wger/entrypoint.sh"]

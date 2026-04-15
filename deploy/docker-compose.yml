@@ -1,11 +1,6 @@
-version: '3.8'
-
 services:
   web:
     image: rep12/server:latest
-    build:
-      context: ..
-      dockerfile: deploy/Dockerfile
     restart: always
     env_file: .env
     environment:
@@ -15,58 +10,6 @@ services:
     volumes:
       - static:/home/wger/static
       - media:/home/wger/media
-      - ./patches/rep12-overrides.css:/home/wger/src/wger/core/static/css/rep12-overrides.css:ro
-      - ./patches/landing_page.css:/home/wger/src/wger/software/static/css/landing_page.css:ro
-      - ./patches/logo-font.svg:/home/wger/src/wger/core/static/images/logos/logo-font.svg:ro
-      - ./patches/logo-font-inverse.svg:/home/wger/src/wger/core/static/images/logos/logo-font-inverse.svg:ro
-      - ./patches/template_no_context.html:/home/wger/src/wger/core/templates/template_no_context.html:ro
-      - ./patches/template_features.html:/home/wger/src/wger/core/templates/template_features.html:ro
-      - ./patches/template.html:/home/wger/src/wger/core/templates/template.html:ro
-      - ./patches/features.html:/home/wger/src/wger/software/templates/features.html:ro
-      - ./patches/hero.png:/home/wger/src/wger/core/static/images/hero.png:ro
-      - ./patches/screens-1.png:/home/wger/src/wger/core/static/images/screens-1.png:ro
-      - ./patches/screens-2.png:/home/wger/src/wger/core/static/images/screens-2.png:ro
-      - ./patches/screens-3.png:/home/wger/src/wger/core/static/images/screens-3.png:ro
-      - ./patches/ingredient_view.html:/home/wger/src/wger/nutrition/templates/ingredient/view.html:ro
-      - ./patches/nutrition_forms.py:/home/wger/src/wger/nutrition/forms.py:ro
-      - ./patches/nutrition_urls.py:/home/wger/src/wger/nutrition/urls.py:ro
-      - ./patches/calculator_views.py:/home/wger/src/wger/nutrition/views/calculator.py:ro
-      - ./patches/forms.py:/home/wger/src/wger/core/forms.py:ro
-      - ./patches/misc_views.py:/home/wger/src/wger/core/views/misc.py:ro
-      - ./patches/software_views.py:/home/wger/src/wger/software/views.py:ro
-      - ./patches/call_views.py:/home/wger/src/wger/core/views/call.py:ro
-      - ./patches/call_room.html:/home/wger/src/wger/core/templates/call_room.html:ro
-      - ./patches/assign_views.py:/home/wger/src/wger/core/views/assign.py:ro
-      - ./patches/sw.js:/home/wger/src/wger/core/static/sw.js:ro
-      - ./patches/push_views.py:/home/wger/src/wger/core/views/push.py:ro
-      - ./patches/trophies_overview.html:/home/wger/src/wger/trophies/templates/trophies/overview.html:ro
-      - ./patches/trophies_views_custom.py:/home/wger/src/wger/trophies/views_custom.py:ro
-      - ./patches/trophies_urls.py:/home/wger/src/wger/trophies/urls.py:ro
-      - ./patches/push_subscription.py:/home/wger/src/wger/gym/models/push_subscription.py:ro
-      - ./patches/gym_models_init.py:/home/wger/src/wger/gym/models/__init__.py:ro
-      - ./patches/0009_pushsubscription.py:/home/wger/src/wger/gym/migrations/0009_pushsubscription.py:ro
-      - ./patches/assign_routine.html:/home/wger/src/wger/core/templates/assign_routine.html:ro
-      - ./patches/assign_to_client.html:/home/wger/src/wger/core/templates/assign_to_client.html:ro
-      - ./patches/user_views.py:/home/wger/src/wger/core/views/user.py:ro
-      - ./patches/user_overview.html:/home/wger/src/wger/core/templates/user/overview.html:ro
-      - ./patches/core_urls.py:/home/wger/src/wger/core/urls.py:ro
-      - ./patches/welcome.html:/home/wger/src/wger/core/templates/welcome.html:ro
-      - ./patches/protein_guide.html:/home/wger/src/wger/core/templates/protein_guide.html:ro
-      - ./patches/navigation.html:/home/wger/src/wger/core/templates/navigation.html:ro
-      - ./patches/favicon.png:/home/wger/src/wger/core/static/images/favicon.png:ro
-      - ./patches/icon-192.png:/home/wger/src/wger/core/static/images/icon-192.png:ro
-      - ./patches/icon-512.png:/home/wger/src/wger/core/static/images/icon-512.png:ro
-      - ./patches/logo-social.png:/home/wger/src/wger/core/static/images/logos/logo-social.png:ro
-      - ./patches/main.js:/home/wger/src/node_modules/@wger-project/react-components/build/main.js:ro
-      - ./patches/ru_translation.json:/home/wger/src/node_modules/@wger-project/react-components/build/locales/ru/translation.json:ro
-      - ./patches/django_ru.po:/home/wger/src/wger/locale/ru/LC_MESSAGES/django.po:ro
-      - ./patches/django_ru.mo:/home/wger/src/wger/locale/ru/LC_MESSAGES/django.mo:ro
-      - ./patches/exercises_api_views.py:/home/wger/src/wger/exercises/api/views.py:ro
-      - ./patches/core_api_views.py:/home/wger/src/wger/core/api/views.py:ro
-      - ./patches/urls.py:/home/wger/src/wger/urls.py:ro
-      - ./patches/settings_global.py:/home/wger/src/settings/settings_global.py:ro
-      - ./patches/entrypoint-wrapper.sh:/entrypoint-wrapper.sh:ro
-    command: ["/entrypoint-wrapper.sh"]
     depends_on:
       db:
         condition: service_healthy
@@ -111,13 +54,12 @@ services:
   cache:
     image: redis:7-alpine
     restart: always
+    command: redis-server --requirepass ${REDIS_PASSWORD} --maxmemory 256mb --maxmemory-policy allkeys-lru
     volumes:
       - redis:/data
 
   celery-worker:
-    build:
-      context: ..
-      dockerfile: extras/docker/production/Dockerfile
+    image: rep12/server:latest
     restart: always
     env_file: .env
     command: /start-worker
@@ -126,9 +68,7 @@ services:
       - cache
 
   celery-beat:
-    build:
-      context: ..
-      dockerfile: extras/docker/production/Dockerfile
+    image: rep12/server:latest
     restart: always
     env_file: .env
     command: /start-beat
@@ -140,8 +80,8 @@ services:
     image: livekit/livekit-server:latest
     restart: always
     ports:
-      - "7880:7880"
-      - "7881:7881"
+      - "127.0.0.1:7880:7880"
+      - "127.0.0.1:7881:7881"
       - "50000-50200:50000-50200/udp"
     volumes:
       - ./livekit.yaml:/etc/livekit.yaml:ro

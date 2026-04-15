@@ -1,12 +1,17 @@
 import copy
 import datetime
+import logging
 
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.db import transaction
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, render
+from django_ratelimit.decorators import ratelimit
 
 from wger.manager.models import Routine
+
+logger = logging.getLogger(__name__)
 
 
 CONFIG_RELATIONS = [
@@ -28,13 +33,14 @@ def _check_trainer(request):
 
 
 @login_required
+@ratelimit(key='user', rate='20/m', method='POST')
 def assign_routine(request, routine_pk):
     """Select client -> assign routine to them"""
     gym, err = _check_trainer(request)
     if err:
         return err
 
-    routine = get_object_or_404(Routine, pk=routine_pk)
+    routine = get_object_or_404(Routine, pk=routine_pk, user=request.user)
     clients = User.objects.filter(
         userprofile__gym=gym
     ).exclude(pk=request.user.pk).order_by('username')
@@ -56,7 +62,7 @@ def assign_routine(request, routine_pk):
                 from wger.core.views.push import send_push
                 send_push(client, "Новая программа", f"Тренер назначил программу {routine.name}", "/routine/overview")
             except Exception:
-                pass
+                logger.exception('Failed to send push notification')
 
     return render(request, 'assign_routine.html', {
         'routine': routine,
@@ -68,6 +74,7 @@ def assign_routine(request, routine_pk):
 
 
 @login_required
+@ratelimit(key='user', rate='20/m', method='POST')
 def assign_to_client(request, client_pk):
     """Select routine -> assign to this client"""
     gym, err = _check_trainer(request)
@@ -95,7 +102,7 @@ def assign_to_client(request, client_pk):
                 from wger.core.views.push import send_push
                 send_push(client, "Новая программа", f"Тренер назначил программу {routine.name}", "/routine/overview")
             except Exception:
-                pass
+                logger.exception('Failed to send push notification')
 
     return render(request, 'assign_to_client.html', {
         'client': client,
@@ -105,6 +112,7 @@ def assign_to_client(request, client_pk):
     })
 
 
+@transaction.atomic
 def _copy_routine_to_user(routine, target_user):
     if routine.start and routine.end:
         duration = routine.end - routine.start
@@ -121,7 +129,10 @@ def _copy_routine_to_user(routine, target_user):
     r.end = r.start + duration
     r.save()
 
-    for day in routine.days.all():
+    # Prefetch nested relations to reduce N+1 queries
+    days = routine.days.prefetch_related('slots__entries').all()
+
+    for day in days:
         d = copy.copy(day)
         d.pk = None
         d.routine = r
