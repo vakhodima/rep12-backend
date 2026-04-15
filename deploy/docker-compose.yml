@@ -39,6 +39,9 @@ services:
       - ./patches/assign_views.py:/home/wger/src/wger/core/views/assign.py:ro
       - ./patches/sw.js:/home/wger/src/wger/core/static/sw.js:ro
       - ./patches/push_views.py:/home/wger/src/wger/core/views/push.py:ro
+      - ./patches/trophies_overview.html:/home/wger/src/wger/trophies/templates/trophies/overview.html:ro
+      - ./patches/trophies_views_custom.py:/home/wger/src/wger/trophies/views_custom.py:ro
+      - ./patches/trophies_urls.py:/home/wger/src/wger/trophies/urls.py:ro
       - ./patches/push_subscription.py:/home/wger/src/wger/gym/models/push_subscription.py:ro
       - ./patches/gym_models_init.py:/home/wger/src/wger/gym/models/__init__.py:ro
       - ./patches/0009_pushsubscription.py:/home/wger/src/wger/gym/migrations/0009_pushsubscription.py:ro

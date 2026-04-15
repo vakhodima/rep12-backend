@@ -191,5 +191,42 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
+<script>
+// Make exercise names clickable in routine views
+(function(){
+  if(!(/\/routine\//.test(location.pathname)))return;
+  function linkify(){
+    var el=document.getElementById("react-page-no-shadow-dom");
+    if(!el)return;
+    var items=el.querySelectorAll('[class*="MuiTypography"]');
+    items.forEach(function(item){
+      if(item.dataset.r12linked||!item.textContent.trim())return;
+      if(item.tagName==="A"||item.closest("a"))return;
+      var text=item.textContent.trim();
+      if(text.length<4||/^[0-9.,\s]+$/.test(text))return;
+      var parent=item.closest('[class*="MuiCard"],[class*="MuiAccordion"],[class*="MuiListItem"]');
+      if(!parent)return;
+      item.dataset.r12linked="1";
+      item.style.cursor="pointer";
+      item.style.textDecoration="underline dotted rgba(68,229,163,0.4)";
+      item.style.textUnderlineOffset="3px";
+      item.addEventListener("click",function(){
+        window.location.href="/exercise/overview/?search="+encodeURIComponent(text);
+      });
+    });
+  }
+  var obs=new MutationObserver(function(){linkify();});
+  var target=document.getElementById("react-page-no-shadow-dom");
+  if(target){
+    obs.observe(target,{childList:true,subtree:true});
+    linkify();
+  } else {
+    document.addEventListener("DOMContentLoaded",function(){
+      var t2=document.getElementById("react-page-no-shadow-dom");
+      if(t2){obs.observe(t2,{childList:true,subtree:true});linkify();}
+    });
+  }
+})();
+</script>
 </body>
 </html>

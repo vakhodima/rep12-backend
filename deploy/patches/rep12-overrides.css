@@ -1384,3 +1384,143 @@ a[href*="email:email"] { display: none !important; }
 #react-page-no-shadow-dom [class*="MuiPaper"] > [class*="MuiTypography"]:has(a[href="/exercise/contribute"]) {
     display: none !important;
 }
+/* ===== Trophies page ===== */
+.r12-trophy {
+    background: #191919;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    height: 100%;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.r12-trophy:hover {
+    border-color: #44E5A3;
+    transform: translateY(-2px);
+}
+.r12-trophy--earned {
+    border-color: #44E5A3;
+    box-shadow: 0 0 20px rgba(68, 229, 163, 0.1);
+}
+.r12-trophy--locked {
+    opacity: 0.45;
+    filter: grayscale(1);
+}
+.r12-trophy--locked:hover {
+    opacity: 0.7;
+    filter: grayscale(0.5);
+}
+.r12-trophy__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 0.8rem;
+}
+.r12-trophy__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.r12-trophy__name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #DCDCDC;
+    margin-bottom: 0.3rem;
+}
+.r12-trophy__desc {
+    font-size: 0.8rem;
+    color: #888;
+    line-height: 1.3;
+}
+.r12-trophy__date {
+    font-size: 0.75rem;
+    color: #44E5A3;
+    margin-top: 0.5rem;
+}
+
+/* ===== Calendar: fix unreadable text ===== */
+#react-page-no-shadow-dom [class*="MuiPaper"] {
+    background-color: #191919 !important;
+    color: #DCDCDC !important;
+}
+#react-page-no-shadow-dom table th,
+#react-page-no-shadow-dom table td {
+    color: #DCDCDC !important;
+}
+#react-page-no-shadow-dom [class*="MuiTypography"] {
+    color: #DCDCDC !important;
+}
+#react-page-no-shadow-dom [class*="MuiIconButton"] {
+    color: #44E5A3 !important;
+}
+/* Calendar day cells */
+#react-page-no-shadow-dom [class*="MuiPickersDay"],
+#react-page-no-shadow-dom button[class*="PickersDay"] {
+    color: #DCDCDC !important;
+}
+#react-page-no-shadow-dom [class*="MuiPickersDay"][class*="selected"],
+#react-page-no-shadow-dom [class*="Mui-selected"] {
+    background-color: #44E5A3 !important;
+    color: #0F0F0F !important;
+}
+/* Calendar sidebar items */
+#react-page-no-shadow-dom [class*="MuiAccordion"] {
+    background-color: #191919 !important;
+    color: #DCDCDC !important;
+}
+#react-page-no-shadow-dom [class*="MuiAccordionSummary"] {
+    color: #DCDCDC !important;
+}
+#react-page-no-shadow-dom [class*="MuiAccordionDetails"] {
+    color: #DCDCDC !important;
+}
+/* Fix input fields in React pages */
+#react-page-no-shadow-dom [class*="MuiInputBase"],
+#react-page-no-shadow-dom [class*="MuiOutlinedInput"],
+#react-page-no-shadow-dom input,
+#react-page-no-shadow-dom select {
+    color: #DCDCDC !important;
+}
+#react-page-no-shadow-dom [class*="MuiInputLabel"] {
+    color: #888 !important;
+}
+/* Fix slider/range for BMI */
+#react-page-no-shadow-dom [class*="MuiSlider-thumb"] {
+    color: #44E5A3 !important;
+}
+#react-page-no-shadow-dom [class*="MuiSlider-track"] {
+    color: #44E5A3 !important;
+}
+#react-page-no-shadow-dom [class*="MuiSlider-rail"] {
+    color: #333 !important;
+}
+/* Tabs */
+#react-page-no-shadow-dom [class*="MuiTab"][class*="selected"],
+#react-page-no-shadow-dom [class*="Mui-selected"][role="tab"] {
+    color: #44E5A3 !important;
+}
+#react-page-no-shadow-dom [class*="MuiTabs-indicator"] {
+    background-color: #44E5A3 !important;
+}
+/* Links inside React */
+#react-page-no-shadow-dom a {
+    color: #44E5A3 !important;
+}
+/* Buttons */
+#react-page-no-shadow-dom [class*="MuiButton-contained"] {
+    background-color: #44E5A3 !important;
+    color: #0F0F0F !important;
+}
+#react-page-no-shadow-dom [class*="MuiButton-outlined"] {
+    border-color: #44E5A3 !important;
+    color: #44E5A3 !important;
+}
+/* Fix dark background for all React containers */
+#react-page-no-shadow-dom [class*="MuiContainer"],
+#react-page-no-shadow-dom [class*="MuiBox"] {
+    background-color: transparent !important;
+}
+/* Dividers */
+#react-page-no-shadow-dom [class*="MuiDivider"] {
+    border-color: #2a2a2a !important;
+}
