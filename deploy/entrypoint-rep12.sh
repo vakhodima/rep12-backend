@@ -17,6 +17,24 @@ if [[ "$DJANGO_DEBUG" == "False" && "${DJANGO_COLLECTSTATIC_ON_STARTUP:-True}" =
     python3 manage.py collectstatic --no-input $clear_static
 fi
 
+# Cleanup unused static files to save ~270MB
+echo "[rep12] Cleaning unused static files..."
+STATIC=/home/wger/static
+for d in js-packages metadata svgs js otfs sprites assetTemplates scss less; do
+    rm -rf "$STATIC/fontawesomefree/$d" 2>/dev/null
+done
+for d in "$STATIC/node/bootstrap/scss" "$STATIC/node/bootstrap/js/src" "$STATIC/node/jquery/src" "$STATIC/node/@popperjs/core/lib" "$STATIC/node/@popperjs/core/src"; do
+    rm -rf "$d" 2>/dev/null
+done
+rm -rf "$STATIC/drf_spectacular_sidecar" 2>/dev/null
+# Remove source maps and unneeded bootstrap variants
+find "$STATIC" -name "*.map" -delete 2>/dev/null
+find "$STATIC/node/bootstrap/dist/css" ! -name "bootstrap.min.css" -name "*.css" -delete 2>/dev/null
+find "$STATIC/node/bootstrap/dist/js" ! -name "bootstrap.bundle.min.js" -name "*.js" -delete 2>/dev/null
+rm -rf "$STATIC/node/jquery/dist/jquery.slim*" "$STATIC/node/jquery/external" 2>/dev/null
+rm -rf "$STATIC/node/bootstrap/js" 2>/dev/null
+echo "[rep12] Static cleanup done"
+
 # Copy patched static files (CSS overrides)
 echo "[rep12] Running collectstatic for patched files..."
 if [ -f /home/wger/src/wger/core/static/css/rep12-overrides.css ]; then
