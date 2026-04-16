@@ -527,8 +527,10 @@ select:-webkit-autofill {
     .stats-row { padding: 1rem 0; }
     .bg-bottom-menu h1 { font-size: 1.4rem !important; }
     .trainer-card { padding: 1.5rem 1.25rem; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-bg { padding: 2rem 1.5rem !important; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; }
+    .footer-brand-col { display: none; }
+    .footer-brand-col .footer-tagline { display: none; }
+    .footer-bg { padding: 1.25rem 1.5rem !important; }
     .navbar { padding: 0.75rem 0; }
 }
 
