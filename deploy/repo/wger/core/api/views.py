@@ -379,8 +379,9 @@ class LanguageViewSet(viewsets.ReadOnlyModelViewSet):
     API endpoint for the languages used in the application
     """
 
-    queryset = Language.objects.all()
-    pagination_class = None
+    # Rep12: single-language (Russian only) — restrict queryset so the frontend only sees ru.
+    # Keep pagination ON: React Yme() expects {results: [...]} shape and crashes on a plain array.
+    queryset = Language.objects.filter(short_name='ru')
     serializer_class = LanguageSerializer
     ordering_fields = '__all__'
     filterset_fields = ('full_name', 'short_name')
