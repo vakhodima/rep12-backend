@@ -1560,3 +1560,54 @@ button svg[data-testid*="filter"] {
         flex-basis: 100% !important;
     }
 }
+
+
+/* =============================================
+   Mobile fixes — Weight filter buttons + Call header
+   ============================================= */
+
+/* Weight page: ButtonGroup overflow on mobile */
+@media (max-width: 600px) {
+    .MuiButtonGroup-root.MuiButtonGroup-horizontal {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+    .MuiButtonGroup-root.MuiButtonGroup-horizontal .MuiButton-root {
+        font-size: 0.7rem !important;
+        padding: 4px 8px !important;
+        min-width: 0 !important;
+        border-radius: 8px !important;
+        white-space: nowrap !important;
+    }
+    /* Remove MUI's connected button group border overrides */
+    .MuiButtonGroup-root.MuiButtonGroup-horizontal .MuiButton-root:not(:first-of-type) {
+        margin-left: 0 !important;
+        border-left-width: 1px !important;
+    }
+}
+
+/* Call page: header overlap on mobile */
+@media (max-width: 576px) {
+    .call-header {
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        padding: 12px !important;
+        gap: 8px !important;
+    }
+    .call-timer {
+        font-size: 0.9rem !important;
+        padding: 3px 10px !important;
+    }
+    .call-status {
+        font-size: 0.75rem !important;
+        display: none !important;
+    }
+    .call-share {
+        top: 10px !important;
+        right: 10px !important;
+    }
+    .share-btn {
+        font-size: 0.7rem !important;
+        padding: 5px 10px !important;
+    }
+}
