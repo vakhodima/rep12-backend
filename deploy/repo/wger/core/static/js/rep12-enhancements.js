@@ -4,6 +4,10 @@
  *
  * Current:
  *  - Bottom-sheet with exercise description on the routine builder page.
+ *  - Hide stale "no exercises" warning when slot already has exercises.
+ *  - "Новая программа" heading on /routine/add.
+ *  - Fix "Также поищите имена на английском" label → shorter copy.
+ *  - Visual upgrade for "Округление по умолчанию" text-button.
  *
  * Wger-specific selectors:
  *  - Slot DOM: [data-rfd-draggable-id="<slotId>"]
@@ -15,10 +19,27 @@
 
   const RU_LANG_ID = 5;
   const ROUTINE_EDIT_RE = /\/routine\/(\d+)\/edit(?:\/|$)/;
+  const ROUTINE_ADD_RE  = /\/routine\/add(?:\/|$)/;
 
-  function onRoutineBuilder() {
-    return ROUTINE_EDIT_RE.exec(location.pathname);
-  }
+  function onRoutineBuilder() { return ROUTINE_EDIT_RE.exec(location.pathname); }
+  function onRoutineAdd()     { return ROUTINE_ADD_RE.test(location.pathname); }
+
+  // ---------- Extra inline styles ----------
+  (function injectStyles() {
+    const css = [
+      /* #3 hide stale "no exercises" warning in slots that have exercises */
+      '[data-r12-decorated="1"] [role="alert"]{display:none!important}',
+      /* #5 heading on /routine/add */
+      '.r12-page-heading{font-family:Outfit,sans-serif;font-size:1.5rem;font-weight:700;color:#fff;margin:0 0 20px;padding:0}',
+      /* #7 rounding button — give it a proper outlined look */
+      'button.r12-rounding-btn{border:1px solid rgba(68,229,163,.5)!important;border-radius:6px!important;padding:5px 14px!important;color:#44E5A3!important;text-transform:none!important;font-size:.8125rem!important;letter-spacing:.02em!important}',
+      'button.r12-rounding-btn:hover{border-color:#44E5A3!important;background:rgba(68,229,163,.08)!important}',
+    ].join('\n');
+    const s = document.createElement('style');
+    s.id = 'r12-extra-styles';
+    s.textContent = css;
+    document.head.appendChild(s);
+  })();
 
   // ---------- API helpers ----------
   async function fetchJSON(url) {
@@ -232,37 +253,137 @@
     slotEl.appendChild(wrap);
   }
 
+  // ---------- #5: heading on /routine/add ----------
+  // Insert BEFORE the React root so React's reconciler never touches it.
+  function injectRoutineAddHeading() {
+    if (document.getElementById('r12-add-heading')) return;
+    const reactRoot = document.getElementById('react-page-no-shadow-dom');
+    if (!reactRoot) return;
+    const h = document.createElement('h2');
+    h.id = 'r12-add-heading';
+    h.className = 'r12-page-heading';
+    h.textContent = 'Новая программа';
+    reactRoot.parentElement.insertBefore(h, reactRoot);
+  }
+
+  // ---------- #6: fix search label copy ----------
+  function fixSearchLabel() {
+    document.querySelectorAll('.MuiFormControlLabel-label').forEach(el => {
+      if (el.textContent === 'Также поищите имена на английском') {
+        el.textContent = 'Искать также по-английски';
+      }
+    });
+  }
+
+  // ---------- #7: style rounding button ----------
+  function styleRoundingBtn() {
+    document.querySelectorAll('button.MuiButton-text').forEach(btn => {
+      if (!btn.classList.contains('r12-rounding-btn') &&
+          (btn.textContent || '').toLowerCase().includes('округлен')) {
+        btn.classList.add('r12-rounding-btn');
+      }
+    });
+  }
+
   function scanSlots() {
     document.querySelectorAll('[data-rfd-draggable-id]').forEach(decorateSlot);
+    hideStaleWarnings();
+  }
+
+  function hideStaleWarnings() {
+    document.querySelectorAll('[data-rfd-draggable-id]').forEach(slotEl => {
+      const slotId = parseInt(slotEl.dataset.rfdDraggableId, 10);
+      const hasViaApi = (slotToExerciseIds.get(slotId) || []).length > 0;
+      const hasViaInput = [...slotEl.querySelectorAll('[data-testid="exercise-name-autocomplete"]')]
+        .some(inp => inp.value && inp.value.trim().length > 0);
+      if (!hasViaApi && !hasViaInput) return;
+      slotEl.querySelectorAll('[role="alert"]').forEach(alertEl => {
+        if ((alertEl.textContent || '').includes('нет упражнений')) {
+          alertEl.style.display = 'none';
+        }
+      });
+    });
+  }
+
+  // ---------- #4: gym members page translations ----------
+  function fixGymMembersPage() {
+    if (!/\/gym\/\d+\/members/.test(location.pathname)) return;
+
+    function translateLabels() {
+      document.querySelectorAll('h4').forEach(el => {
+        if (el.textContent.trim() === 'Members') el.textContent = 'Участники';
+      });
+      document.querySelectorAll('label').forEach(el => {
+        if (el.textContent.trim() === 'Search:') el.textContent = 'Поиск:';
+      });
+    }
+
+    translateLabels();
+    setTimeout(translateLabels, 600);
+    setTimeout(translateLabels, 1500);
+    const obs = new MutationObserver(translateLabels);
+    obs.observe(document.body, { childList: true, subtree: true });
   }
 
   // ---------- Boot ----------
   async function boot() {
     const m = onRoutineBuilder();
-    if (!m) return;
-    routineId = m[1];
 
-    await loadStructure();
-
-    scanSlots();
-    const obs = new MutationObserver(muts => {
-      // cheap debounce: only scan if there is at least one added node or attribute change on rfd nodes
-      for (const m of muts) {
-        if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length)) {
-          scanSlots();
-          return;
-        }
-      }
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
-
-    // Re-load structure after slot add/remove — the user may add slots mid-session.
-    // Simple heuristic: reload every 10s if visible.
-    setInterval(async () => {
-      if (document.visibilityState !== 'visible') return;
+    if (m) {
+      routineId = m[1];
       await loadStructure();
       scanSlots();
-    }, 10000);
+
+      const obs = new MutationObserver(muts => {
+        for (const mut of muts) {
+          if (mut.type === 'childList' && (mut.addedNodes.length || mut.removedNodes.length)) {
+            scanSlots();
+            fixSearchLabel();
+            styleRoundingBtn();
+            return;
+          }
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+
+      // Immediately hide warning when user types/selects exercise in autocomplete
+      document.addEventListener('input', ev => {
+        const inp = ev.target;
+        if (!inp || inp.getAttribute('data-testid') !== 'exercise-name-autocomplete') return;
+        if (!inp.value || !inp.value.trim()) return;
+        let cur = inp;
+        while (cur && !cur.dataset.rfdDraggableId) cur = cur.parentElement;
+        if (!cur) return;
+        cur.querySelectorAll('[role="alert"]').forEach(alertEl => {
+          if ((alertEl.textContent || '').includes('нет упражнений')) alertEl.style.display = 'none';
+        });
+      }, true);
+
+      setInterval(async () => {
+        if (document.visibilityState !== 'visible') return;
+        await loadStructure();
+        scanSlots();
+      }, 10000);
+
+      // Run label/button fixes after initial render
+      fixSearchLabel();
+      styleRoundingBtn();
+    }
+
+    if (onRoutineAdd()) {
+      injectRoutineAddHeading();
+      const addObs = new MutationObserver(() => injectRoutineAddHeading());
+      addObs.observe(document.body, { childList: true, subtree: true });
+    }
+
+    // #6: interval re-apply because React re-renders reset textContent
+    let fixLabelTick = 0;
+    const fixLabelTimer = setInterval(() => {
+      fixSearchLabel();
+      if (++fixLabelTick >= 60) clearInterval(fixLabelTimer); // 30s
+    }, 500);
+
+    fixGymMembersPage();
   }
 
   if (document.readyState === 'loading') {
