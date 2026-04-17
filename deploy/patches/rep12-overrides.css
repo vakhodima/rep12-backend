@@ -1323,18 +1323,26 @@ a[href*="email:email"] { display: none !important; }
     background: #1a1a1a !important;
 }
 
-/* Exercise images: dark bg + multiply blend makes white bg disappear */
+/* Exercise images: show as-is (no color inversion) — keep them natural */
 #react-page-no-shadow-dom img[src*="exercise-images"] {
-    background: transparent !important;
-    mix-blend-mode: screen !important;
-    filter: invert(1) !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
 }
-
-/* Exercise detail page: same treatment for gallery images */
 #react-page-no-shadow-dom [class*="MuiBox"] > img[src*="exercise-images"],
 #react-page-no-shadow-dom [class*="MuiDialog"] img[src*="exercise-images"] {
-    mix-blend-mode: screen !important;
-    filter: invert(1) !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+/* Fix MuiAutocomplete dropdown: rounded corners (the popper paper was square) */
+[class*="MuiAutocomplete-popper"] > [class*="MuiPaper"],
+[class*="MuiAutocomplete-popper"] [class*="MuiAutocomplete-listbox"] {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+[class*="MuiAutocomplete-paper"] {
+    border-radius: 12px !important;
+    overflow: hidden !important;
 }
 
 /* Make category/equipment/muscle chips clickable-looking */

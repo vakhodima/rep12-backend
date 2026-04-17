@@ -1323,18 +1323,26 @@ a[href*="email:email"] { display: none !important; }
     background: #1a1a1a !important;
 }
 
-/* Exercise images: dark bg + multiply blend makes white bg disappear */
+/* Exercise images: show as-is (no color inversion) — keep them natural */
 #react-page-no-shadow-dom img[src*="exercise-images"] {
-    background: transparent !important;
-    mix-blend-mode: screen !important;
-    filter: invert(1) !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
 }
-
-/* Exercise detail page: same treatment for gallery images */
 #react-page-no-shadow-dom [class*="MuiBox"] > img[src*="exercise-images"],
 #react-page-no-shadow-dom [class*="MuiDialog"] img[src*="exercise-images"] {
-    mix-blend-mode: screen !important;
-    filter: invert(1) !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+/* Fix MuiAutocomplete dropdown: rounded corners (the popper paper was square) */
+[class*="MuiAutocomplete-popper"] > [class*="MuiPaper"],
+[class*="MuiAutocomplete-popper"] [class*="MuiAutocomplete-listbox"] {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+[class*="MuiAutocomplete-paper"] {
+    border-radius: 12px !important;
+    overflow: hidden !important;
 }
 
 /* Make category/equipment/muscle chips clickable-looking */
@@ -1558,5 +1566,56 @@ button svg[data-testid*="filter"] {
     [class*="MuiGrid"][class*="item"] {
         max-width: 100% !important;
         flex-basis: 100% !important;
+    }
+}
+
+
+/* =============================================
+   Mobile fixes — Weight filter buttons + Call header
+   ============================================= */
+
+/* Weight page: ButtonGroup overflow on mobile */
+@media (max-width: 600px) {
+    .MuiButtonGroup-root.MuiButtonGroup-horizontal {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+    .MuiButtonGroup-root.MuiButtonGroup-horizontal .MuiButton-root {
+        font-size: 0.7rem !important;
+        padding: 4px 8px !important;
+        min-width: 0 !important;
+        border-radius: 8px !important;
+        white-space: nowrap !important;
+    }
+    /* Remove MUI's connected button group border overrides */
+    .MuiButtonGroup-root.MuiButtonGroup-horizontal .MuiButton-root:not(:first-of-type) {
+        margin-left: 0 !important;
+        border-left-width: 1px !important;
+    }
+}
+
+/* Call page: header overlap on mobile */
+@media (max-width: 576px) {
+    .call-header {
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        padding: 12px !important;
+        gap: 8px !important;
+    }
+    .call-timer {
+        font-size: 0.9rem !important;
+        padding: 3px 10px !important;
+    }
+    .call-status {
+        font-size: 0.75rem !important;
+        display: none !important;
+    }
+    .call-share {
+        top: 10px !important;
+        right: 10px !important;
+    }
+    .share-btn {
+        font-size: 0.7rem !important;
+        padding: 5px 10px !important;
     }
 }

@@ -228,5 +228,100 @@ document.addEventListener('click', function(e) {
   }
 })();
 </script>
+<!-- Rep12 Lightbox for exercise images -->
+<style>
+#r12-lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:99998;display:none;align-items:center;justify-content:center;padding:20px;touch-action:pan-y}
+#r12-lightbox.active{display:flex}
+#r12-lightbox .lb-img-wrap{max-width:95%;max-height:90vh;display:flex;align-items:center;justify-content:center;position:relative}
+#r12-lightbox img{max-width:100%;max-height:90vh;object-fit:contain;background:#fff;border-radius:12px;user-select:none;-webkit-user-drag:none}
+#r12-lightbox .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.12);border:none;color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+#r12-lightbox .lb-close:hover{background:rgba(255,255,255,0.22)}
+#r12-lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.12);border:none;color:#fff;font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+#r12-lightbox .lb-nav:hover{background:rgba(255,255,255,0.22)}
+#r12-lightbox .lb-prev{left:16px}
+#r12-lightbox .lb-next{right:16px}
+#r12-lightbox .lb-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(0,0,0,0.5);padding:6px 14px;border-radius:16px;z-index:2}
+@media (max-width:576px){
+  #r12-lightbox .lb-nav{width:44px;height:44px;font-size:22px}
+  #r12-lightbox .lb-prev{left:8px}
+  #r12-lightbox .lb-next{right:8px}
+}
+/* Make exercise detail images look clickable */
+#react-page-no-shadow-dom img[src*="exercise-images"]{cursor:zoom-in;transition:transform 0.15s}
+#react-page-no-shadow-dom img[src*="exercise-images"]:hover{transform:scale(1.02)}
+</style>
+
+<div id="r12-lightbox" role="dialog" aria-label="Просмотр изображения">
+  <button class="lb-nav lb-prev" aria-label="Предыдущее" type="button">‹</button>
+  <div class="lb-img-wrap"><img id="r12-lb-img" src="" alt=""></div>
+  <button class="lb-nav lb-next" aria-label="Следующее" type="button">›</button>
+  <button class="lb-close" aria-label="Закрыть" type="button">✕</button>
+  <div class="lb-counter" id="r12-lb-counter"></div>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('r12-lightbox'),
+      img=document.getElementById('r12-lb-img'),
+      counter=document.getElementById('r12-lb-counter'),
+      prevBtn=box.querySelector('.lb-prev'),
+      nextBtn=box.querySelector('.lb-next'),
+      closeBtn=box.querySelector('.lb-close'),
+      images=[], idx=0;
+
+  function collectImages(clickedSrc){
+    // Collect all visible exercise images on the page
+    var nodes=document.querySelectorAll('#react-page-no-shadow-dom img[src*="exercise-images"]');
+    images=[];
+    var seen={};
+    nodes.forEach(function(n){
+      if(n.src && !seen[n.src]){ seen[n.src]=1; images.push(n.src); }
+    });
+    idx=Math.max(0, images.indexOf(clickedSrc));
+  }
+  function render(){
+    if(!images.length) return;
+    img.src=images[idx];
+    counter.textContent=(idx+1)+' / '+images.length;
+    var multi=images.length>1;
+    prevBtn.style.display=multi?'flex':'none';
+    nextBtn.style.display=multi?'flex':'none';
+    counter.style.display=multi?'block':'none';
+  }
+  function open(src){ collectImages(src); if(!images.length) return; render(); box.classList.add('active'); document.body.style.overflow='hidden'; }
+  function close(){ box.classList.remove('active'); document.body.style.overflow=''; img.src=''; }
+  function prev(){ idx=(idx-1+images.length)%images.length; render(); }
+  function next(){ idx=(idx+1)%images.length; render(); }
+
+  // Delegate click on exercise images
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t && t.tagName==='IMG' && t.src && t.src.indexOf('exercise-images')>-1 && t.closest('#react-page-no-shadow-dom')){
+      e.preventDefault(); e.stopPropagation(); open(t.src);
+    }
+  }, true);
+
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function(e){ if(e.target===box) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!box.classList.contains('active')) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft') prev();
+    else if(e.key==='ArrowRight') next();
+  });
+
+  // Swipe on mobile
+  var tx=0, ty=0;
+  box.addEventListener('touchstart', function(e){ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+  box.addEventListener('touchend', function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ if(dx<0) next(); else prev(); }
+  }, {passive:true});
+})();
+</script>
+<!-- /Rep12 Lightbox -->
+
 </body>
 </html>
