@@ -16,6 +16,15 @@
 # Standard Library
 import logging
 from uuid import UUID
+from rest_framework.pagination import LimitOffsetPagination
+
+
+class ExerciseLimitPagination(LimitOffsetPagination):
+    """Cap exerciseinfo payload: frontend asks limit=900, we enforce max 50."""
+    default_limit = 50
+    max_limit = 50
+
+
 
 # Django
 from django.conf import settings
@@ -338,6 +347,10 @@ class ExerciseInfoViewset(viewsets.ReadOnlyModelViewSet):
     """
 
     serializer_class = ExerciseInfoSerializer
+
+    @method_decorator(cache_page(settings.WGER_SETTINGS['EXERCISE_CACHE_TTL']))
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
     ordering_fields = '__all__'
     filterset_class = ExerciseFilterSet
     filterset_fields = (
@@ -376,6 +389,7 @@ class ExerciseInfoViewset(viewsets.ReadOnlyModelViewSet):
                 queryset=Translation.objects.prefetch_related('alias_set', 'exercisecomment_set'),
             ),
         )
+
 
 
 class ExerciseSubmissionViewSet(CreateAPIView):
