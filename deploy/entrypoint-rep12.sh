@@ -163,4 +163,10 @@ if 'rep12_push_ext' not in s:
     fi
     # CSP bypass / self-host: swap unpkg livekit URL in template (idempotent)
     sed -i 's|https://unpkg.com/livekit-client@2/dist/livekit-client.umd.js|/static/js/livekit-client.umd.js|g' /home/wger/src/wger/core/templates/call_room.html 2>/dev/null || true
+    # --- REP12 assign-routine templates (L1-F4) ---
+    if [ -d "$PATCHES/templates" ]; then
+        for f in "$PATCHES/templates/"*.html; do
+            [ -f "$f" ] && cp "$f" /home/wger/src/wger/core/templates/
+        done
+    fi
 
