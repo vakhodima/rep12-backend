@@ -19,6 +19,15 @@ if [ -d "$PATCHES" ]; then
     if [ -f "$PATCHES/react_main.js" ]; then
         cp "$PATCHES/react_main.js" /home/wger/src/node_modules/@wger-project/react-components/build/main.js 2>/dev/null || true
     fi
+    # REP12 overlay script (bottom-sheet with exercise details, etc.)
+    if [ -f "$PATCHES/rep12-enhancements.js" ]; then
+        mkdir -p /home/wger/src/wger/core/static/js
+        cp "$PATCHES/rep12-enhancements.js" /home/wger/src/wger/core/static/js/rep12-enhancements.js
+    fi
+    # Base page template with rep12-enhancements.js injected
+    if [ -f "$PATCHES/template.html" ]; then
+        cp "$PATCHES/template.html" /home/wger/src/wger/core/templates/template.html
+    fi
     echo "[rep12] Patches applied."
 fi
 
