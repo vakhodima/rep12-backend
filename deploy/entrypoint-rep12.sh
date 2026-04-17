@@ -132,3 +132,25 @@ else
     echo "[rep12] Starting dev server on port $PORT..."
     python3 manage.py runserver 0.0.0.0:$PORT
 fi
+    # --- REP12 push extensions ---
+    if [ -f "$PATCHES/push/rep12_push_ext.py" ]; then
+        cp "$PATCHES/push/rep12_push_ext.py" /home/wger/src/wger/core/views/rep12_push_ext.py
+        # Register the routes by appending once (idempotent)
+        URLS=/home/wger/src/wger/core/urls.py
+        if ! grep -q 'rep12_push_ext' "$URLS"; then
+            python3 -c "
+import re
+p='/home/wger/src/wger/core/urls.py'
+s=open(p).read()
+if 'rep12_push_ext' not in s:
+    s=s.replace('from wger.core.views import push as push_views',
+                'from wger.core.views import push as push_views\nfrom wger.core.views import rep12_push_ext as rep12_push_ext')
+    s=s.replace(
+        "path('api/v2/push/unsubscribe/', push_views.unsubscribe, name='push-unsubscribe'),",
+        "path('api/v2/push/unsubscribe/', push_views.unsubscribe, name='push-unsubscribe'),\n    path('api/v2/push/test/', rep12_push_ext.test_push, name='push-test'),\n    path('api/v2/push/daily-reminder/', rep12_push_ext.daily_reminder, name='push-daily'),"
+    )
+    open(p,'w').write(s)
+"
+        fi
+    fi
+

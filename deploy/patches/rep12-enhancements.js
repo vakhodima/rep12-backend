@@ -387,6 +387,58 @@
     }, 500);
 
     fixGymMembersPage();
+    injectPushCard();
+  }
+
+  // ---------- Push notifications card (dashboard) ----------
+  function injectPushCard() {
+    if (!/\/dashboard(\/|$)/.test(location.pathname)) return;
+    if (document.getElementById('r12-push-card')) return;
+    const host = document.querySelector('main .container, main, .container');
+    if (!host) return;
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+
+    const card = document.createElement('div');
+    card.id = 'r12-push-card';
+    card.className = 'r12-push-card';
+    host.insertBefore(card, host.firstChild);
+
+    async function render() {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = reg ? await reg.pushManager.getSubscription() : null;
+      const perm = typeof Notification !== 'undefined' ? Notification.permission : 'default';
+      if (sub && perm === 'granted') {
+        card.innerHTML = '<span class="r12-push-dot r12-push-on"></span>'
+          + '<span class="r12-push-txt">Уведомления о тренировках включены</span>'
+          + '<button type="button" class="r12-push-btn" id="r12-push-test">Послать тест</button>'
+          + '<button type="button" class="r12-push-btn-ghost" id="r12-push-off">Выключить</button>';
+        card.querySelector('#r12-push-test').addEventListener('click', async () => {
+          const csrf = (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
+          const r = await fetch('/api/v2/push/test/', { method: 'POST', headers: { 'X-CSRFToken': csrf }, credentials: 'include' });
+          if (!r.ok) alert('Ошибка ' + r.status);
+        });
+        card.querySelector('#r12-push-off').addEventListener('click', async () => {
+          await sub.unsubscribe();
+          const csrf = (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
+          await fetch('/api/v2/push/unsubscribe/', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, credentials: 'include', body: JSON.stringify({ endpoint: sub.endpoint }) });
+          render();
+        });
+      } else if (perm === 'denied') {
+        card.innerHTML = '<span class="r12-push-dot r12-push-off"></span>'
+          + '<span class="r12-push-txt">Уведомления заблокированы в настройках браузера</span>';
+      } else {
+        card.innerHTML = '<span class="r12-push-dot r12-push-off"></span>'
+          + '<span class="r12-push-txt">Получать напоминания о тренировках</span>'
+          + '<button type="button" class="r12-push-btn" id="r12-push-on">Включить</button>';
+        card.querySelector('#r12-push-on').addEventListener('click', async () => {
+          if (typeof window.rep12RequestPush === 'function') {
+            window.rep12RequestPush();
+            setTimeout(render, 1500);
+          }
+        });
+      }
+    }
+    render();
   }
 
   if (document.readyState === 'loading') {

@@ -2283,3 +2283,39 @@ button.r12-rounding-btn {
         min-width: 150px;
     }
 }
+
+/* Push notifications card on dashboard */
+.r12-push-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    margin: 0 0 16px 0;
+    background: var(--r12-surface);
+    border: 1px solid var(--r12-border);
+    border-radius: var(--r12-radius);
+    font-family: var(--r12-font);
+    color: var(--r12-text);
+}
+.r12-push-card .r12-push-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto;
+}
+.r12-push-card .r12-push-on { background: #44E5A3; box-shadow: 0 0 8px #44E5A3; }
+.r12-push-card .r12-push-off { background: #555; }
+.r12-push-card .r12-push-txt { flex: 1 1 auto; font-size: 14px; }
+.r12-push-card .r12-push-btn {
+    background: transparent;
+    border: 1px solid rgba(68,229,163,.5);
+    color: #44E5A3;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .15s;
+}
+.r12-push-card .r12-push-btn:hover { background: rgba(68,229,163,.08); border-color: #44E5A3; }
+.r12-push-card .r12-push-btn-ghost {
+    background: transparent; border: 1px solid #333; color: #777;
+    padding: 6px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;
+}
+.r12-push-card .r12-push-btn-ghost:hover { color: #DCDCDC; border-color: #444; }
