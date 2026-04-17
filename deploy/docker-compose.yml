@@ -8,6 +8,8 @@ services:
       - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
       - LIVEKIT_URL=${LIVEKIT_URL}
     volumes:
+      - ./patches:/opt/rep12/patches:ro
+      - ./entrypoint-rep12.sh:/home/wger/entrypoint.sh:ro
       - static:/home/wger/static
       - media:/home/wger/media
     depends_on:

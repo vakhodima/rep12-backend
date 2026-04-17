@@ -1641,3 +1641,53 @@ button svg[data-testid*="filter"] {
 .MuiInputLabel-shrink {
     color: #9a9a9a !important;
 }
+
+/* =============================================
+   Fix: light-background MUI blocks in React app
+   (routine builder day form, dropdown menus, etc.)
+   Emotion-generated class hashes may change after
+   a React-components bundle rebuild — re-inspect if
+   light panels reappear.
+   ============================================= */
+#react-page-no-shadow-dom .css-1513vrh,
+#react-page-no-shadow-dom .css-19tvv69,
+#react-page-no-shadow-dom .css-1s2va7z,
+.css-1513vrh,
+.css-19tvv69,
+.css-1s2va7z {
+    background-color: #191919 !important;
+    color: #DCDCDC !important;
+    border-radius: 8px !important;
+}
+
+/* Soft-beige warning panels — keep subtle tint but dark */
+#react-page-no-shadow-dom .css-2iuhev,
+#react-page-no-shadow-dom .css-u8e7t4,
+.css-2iuhev,
+.css-u8e7t4 {
+    background-color: #1e1c15 !important;
+    color: #DCDCDC !important;
+    border: 1px solid #3a3520 !important;
+}
+
+/* Rich-text editor toolbar */
+.rsw-toolbar {
+    background-color: #222 !important;
+    border-color: #2A2A2A !important;
+    color: #DCDCDC !important;
+}
+
+/* Autocomplete suggestions (legacy wger) */
+.autocomplete-suggestions,
+.autocomplete-selected {
+    background-color: #191919 !important;
+    color: #DCDCDC !important;
+    border-color: #2A2A2A !important;
+}
+
+/* MUI native Select options */
+.css-1wcjd45:not([multiple]) option,
+.css-1wcjd45:not([multiple]) optgroup {
+    background-color: #191919 !important;
+    color: #DCDCDC !important;
+}

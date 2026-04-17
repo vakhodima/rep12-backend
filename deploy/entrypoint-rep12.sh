@@ -3,6 +3,25 @@
 
 echo "[rep12] Starting REP12 platform..."
 
+
+# ---- REP12: apply patches from bind-mount /opt/rep12/patches ----
+PATCHES=/opt/rep12/patches
+if [ -d "$PATCHES" ]; then
+    echo "[rep12] Applying patches from $PATCHES ..."
+    # CSS overrides
+    if [ -f "$PATCHES/rep12-overrides.css" ]; then
+        cp "$PATCHES/rep12-overrides.css" /home/wger/src/wger/core/static/css/rep12-overrides.css
+    fi
+    if [ -f "$PATCHES/landing_page.css" ]; then
+        cp "$PATCHES/landing_page.css" /home/wger/src/wger/core/static/css/landing_page.css
+    fi
+    # React main.js (day form labels, CUSTOM prefix drop, etc.)
+    if [ -f "$PATCHES/react_main.js" ]; then
+        cp "$PATCHES/react_main.js" /home/wger/src/node_modules/@wger-project/react-components/build/main.js 2>/dev/null || true
+    fi
+    echo "[rep12] Patches applied."
+fi
+
 # Bootstrap the application
 wger bootstrap --no-process-static
 
