@@ -1891,3 +1891,260 @@ button svg[data-testid*="filter"] {
     }
     .r12-sheet-grabber { display: none; }
 }
+
+/* =============================================
+   REP12 — Active workout fullscreen view
+   Used by /static/js/rep12-workout.js.
+   ============================================= */
+.r12-wo-start-btn {
+    display: inline-block;
+    background: #44E5A3;
+    color: #0F0F0F;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    margin: 0 10px 10px 0;
+    font-family: Outfit, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+.r12-wo-start-btn:hover { background: #6AEDB8; }
+.r12-wo-start-btn:active { transform: scale(0.97); }
+
+.r12-workout-root { position: fixed; inset: 0; z-index: 2000; pointer-events: none; }
+.r12-workout-root.is-open { pointer-events: auto; }
+
+.r12-wo-overlay {
+    position: absolute;
+    inset: 0;
+    background: #0F0F0F;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+.r12-workout-root.is-open .r12-wo-overlay { opacity: 1; }
+
+.r12-wo-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #0F0F0F;
+    color: #DCDCDC;
+    font-family: Archivo, system-ui, sans-serif;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.28s, transform 0.28s;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.r12-workout-root.is-open .r12-wo-screen {
+    opacity: 1;
+    transform: none;
+}
+
+.r12-wo-head {
+    position: sticky;
+    top: 0;
+    background: #0F0F0F;
+    border-bottom: 1px solid #2A2A2A;
+    padding: 14px 18px 12px 18px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    z-index: 2;
+}
+.r12-wo-abort {
+    grid-column: 2;
+    grid-row: 1;
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 26px;
+    line-height: 1;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.r12-wo-abort:hover { background: #1a1a1a; color: #DCDCDC; }
+.r12-wo-progress {
+    grid-column: 1 / 2;
+    grid-row: 1;
+    height: 6px;
+    background: #1a1a1a;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.r12-wo-progress-fill {
+    height: 100%;
+    background: #44E5A3;
+    width: 0%;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.r12-wo-step {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 12px;
+    color: #777;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.r12-wo-body { flex: 1; padding: 20px 18px 36px 18px; max-width: 640px; width: 100%; margin: 0 auto; }
+.r12-wo-loading { text-align: center; padding: 80px 0; color: #777; }
+
+.r12-wo-card { display: grid; gap: 16px; }
+.r12-wo-name {
+    font-family: Outfit, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.15;
+    margin: 0;
+    color: #DCDCDC;
+}
+.r12-wo-image {
+    background: #0F0F0F;
+    border-radius: 12px;
+    overflow: hidden;
+    max-height: 45vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.r12-wo-image img {
+    max-width: 100%;
+    max-height: 45vh;
+    display: block;
+    background: #0F0F0F !important;
+}
+.r12-wo-image-empty {
+    height: 160px;
+    color: #555;
+    font-size: 13px;
+    border: 1px dashed #2A2A2A;
+}
+.r12-wo-target {
+    font-size: 14px;
+    color: #b5b5b5;
+    padding: 10px 14px;
+    background: #191919;
+    border-radius: 10px;
+    border: 1px solid #2A2A2A;
+}
+.r12-wo-target strong { color: #44E5A3; font-weight: 700; }
+
+.r12-wo-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: end;
+}
+.r12-wo-form .r12-wo-field { grid-column: auto; }
+.r12-wo-form .r12-wo-log {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+}
+
+.r12-wo-field { display: grid; gap: 6px; }
+.r12-wo-field > span {
+    font-size: 11px;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.r12-wo-field input,
+.r12-wo-field select,
+.r12-wo-field textarea {
+    background: #191919;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    color: #DCDCDC;
+    padding: 12px 14px;
+    font-size: 18px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+    box-sizing: border-box;
+}
+.r12-wo-field input:focus,
+.r12-wo-field select:focus,
+.r12-wo-field textarea:focus {
+    border-color: #44E5A3;
+}
+
+.r12-wo-log {
+    background: #44E5A3;
+    color: #0F0F0F;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-family: Outfit, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+.r12-wo-log:hover:not(:disabled) { background: #6AEDB8; }
+.r12-wo-log:active:not(:disabled) { transform: scale(0.98); }
+.r12-wo-log:disabled { opacity: 0.5; cursor: wait; }
+
+.r12-wo-skip {
+    background: transparent;
+    border: 1px solid #2A2A2A;
+    color: #777;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: Archivo, system-ui, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+.r12-wo-skip:hover { color: #DCDCDC; border-color: #444; }
+
+.r12-wo-finish {
+    text-align: center;
+    display: grid;
+    gap: 14px;
+    max-width: 460px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+.r12-wo-finish h2 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    margin: 0;
+    color: #DCDCDC;
+}
+.r12-wo-finish-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(68, 229, 163, 0.15);
+    color: #44E5A3;
+    font-size: 36px;
+    line-height: 72px;
+    margin: 0 auto;
+    font-weight: 700;
+}
+.r12-wo-finish-sub { color: #b5b5b5; margin: 0; }
+.r12-wo-finish .r12-wo-field { text-align: left; }
+.r12-wo-finish .r12-wo-log { margin-top: 8px; }
+
+.r12-wo-lock { overflow: hidden; }
+
+@media (max-width: 520px) {
+    .r12-wo-form { grid-template-columns: 1fr 1fr; }
+    .r12-wo-name { font-size: 22px; }
+    .r12-wo-body { padding: 16px 14px 28px 14px; }
+    .r12-wo-field input, .r12-wo-field select, .r12-wo-field textarea { font-size: 17px; padding: 11px 12px; }
+}

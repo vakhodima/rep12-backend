@@ -24,6 +24,10 @@ if [ -d "$PATCHES" ]; then
         mkdir -p /home/wger/src/wger/core/static/js
         cp "$PATCHES/rep12-enhancements.js" /home/wger/src/wger/core/static/js/rep12-enhancements.js
     fi
+    if [ -f "$PATCHES/rep12-workout.js" ]; then
+        mkdir -p /home/wger/src/wger/core/static/js
+        cp "$PATCHES/rep12-workout.js" /home/wger/src/wger/core/static/js/rep12-workout.js
+    fi
     # Base page template with rep12-enhancements.js injected
     if [ -f "$PATCHES/template.html" ]; then
         cp "$PATCHES/template.html" /home/wger/src/wger/core/templates/template.html
