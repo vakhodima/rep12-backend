@@ -388,6 +388,122 @@
 
     fixGymMembersPage();
     injectPushCard();
+    injectPwaInstall();
+    injectProgressWidget();
+    // Retry — routine card loads after DOMContentLoaded via AJAX/hydration.
+    let tries = 0;
+    const retry = setInterval(() => {
+      injectProgressWidget();
+      injectPushCard();
+      injectPwaInstall();
+      if (document.getElementById('r12-progress-card') || ++tries >= 15) clearInterval(retry);
+    }, 700);
+  }
+
+  // ---------- Progress widget (L2-F2) ----------
+  async function injectProgressWidget() {
+    if (!/\/dashboard(\/|$)/.test(location.pathname)) return;
+    if (document.getElementById('r12-progress-card')) return;
+    const host = document.querySelector('main .container, main, .container');
+    if (!host) return;
+    const detailsLink = [...document.querySelectorAll('a[href*="/routine/"]')].find(a => /посмотреть детали/i.test(a.textContent));
+    const rm = detailsLink && detailsLink.getAttribute('href').match(/\/routine\/(\d+)\/view/);
+    if (!rm) return;
+    const routineId = rm[1];
+
+    const card = document.createElement('div');
+    card.id = 'r12-progress-card';
+    card.className = 'r12-progress-card';
+    card.innerHTML = '<h3>Прогресс</h3><div class="r12-progress-body">Загружаю…</div>';
+    host.insertBefore(card, host.firstChild);
+    const body = card.querySelector('.r12-progress-body');
+
+    try {
+      const [logsRes, weightRes] = await Promise.all([
+        fetch('/api/v2/routine/' + routineId + '/logs/', { credentials: 'include' }).then(r => r.json()).catch(() => []),
+        fetch('/api/v2/weightentry/?limit=10&ordering=-date', { credentials: 'include' }).then(r => r.json()).catch(() => ({ results: [] })),
+      ]);
+
+      const logs = Array.isArray(logsRes) ? logsRes : (logsRes.results || []);
+      const weights = (weightRes && weightRes.results) || [];
+      if (!logs.length && !weights.length) {
+        body.innerHTML = '<p class="r12-progress-empty">Запишите первую тренировку, чтобы увидеть график прогресса.</p>';
+        return;
+      }
+
+      // Calculate: total volume (kg), total sets, avg weight (last vs first)
+      let totalVol = 0, totalSets = logs.length;
+      const byDate = {};
+      for (const l of logs) {
+        const v = (Number(l.weight) || 0) * (Number(l.repetitions) || 0);
+        totalVol += v;
+        const d = (l.date || '').slice(0, 10);
+        if (d) byDate[d] = (byDate[d] || 0) + v;
+      }
+      const days = Object.keys(byDate).sort();
+      const max = days.length ? Math.max(...days.map(d => byDate[d])) : 0;
+      const svgW = 280, svgH = 60, pad = 4;
+      let svg = '';
+      if (days.length >= 2) {
+        const pts = days.map((d, i) => {
+          const x = pad + (svgW - pad * 2) * i / (days.length - 1);
+          const y = svgH - pad - (svgH - pad * 2) * (byDate[d] / max);
+          return x.toFixed(1) + ',' + y.toFixed(1);
+        }).join(' ');
+        svg = '<svg class="r12-progress-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" preserveAspectRatio="none"><polyline points="' + pts + '" fill="none" stroke="#44E5A3" stroke-width="2"/></svg>';
+      }
+
+      const weightLine = weights.length >= 2
+        ? 'Вес: <strong>' + weights[0].weight + ' кг</strong> (' + (weights[0].weight - weights[weights.length - 1].weight).toFixed(1) + ' кг за ' + (weights.length) + ' замеров)'
+        : weights.length === 1 ? 'Вес: <strong>' + weights[0].weight + ' кг</strong>' : '';
+
+      body.innerHTML = [
+        '<div class="r12-progress-row"><div class="r12-progress-metric"><span class="r12-progress-val">' + totalSets + '</span><span class="r12-progress-lbl">подходов</span></div>',
+        '<div class="r12-progress-metric"><span class="r12-progress-val">' + Math.round(totalVol) + '</span><span class="r12-progress-lbl">кг общий объём</span></div></div>',
+        svg,
+        weightLine ? '<div class="r12-progress-weight">' + weightLine + '</div>' : '',
+      ].join('');
+    } catch (e) {
+      body.innerHTML = '<p class="r12-progress-empty">Не удалось загрузить данные.</p>';
+      console.warn('[r12 progress]', e);
+    }
+  }
+
+  // ---------- PWA install prompt (L2-F3) ----------
+  let _pwaEvt = null;
+  window.addEventListener('beforeinstallprompt', ev => {
+    ev.preventDefault();
+    _pwaEvt = ev;
+    injectPwaInstall();
+  });
+  function injectPwaInstall() {
+    if (!/\/dashboard(\/|$)/.test(location.pathname)) return;
+    if (document.getElementById('r12-pwa-card')) return;
+    // Already running as installed PWA — skip.
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+    if (!_pwaEvt) return;
+    const host = document.querySelector('main .container, main, .container');
+    if (!host) return;
+    const card = document.createElement('div');
+    card.id = 'r12-pwa-card';
+    card.className = 'r12-push-card';
+    card.innerHTML = '<span class="r12-push-dot r12-push-on"></span>'
+      + '<span class="r12-push-txt">Установите REP12 как приложение — быстрый запуск с главного экрана</span>'
+      + '<button type="button" class="r12-push-btn">Установить</button>'
+      + '<button type="button" class="r12-push-btn-ghost r12-pwa-dismiss">Позже</button>';
+    host.insertBefore(card, host.firstChild);
+    card.querySelector('.r12-push-btn').addEventListener('click', async () => {
+      if (!_pwaEvt) return;
+      _pwaEvt.prompt();
+      const { outcome } = await _pwaEvt.userChoice;
+      _pwaEvt = null;
+      card.remove();
+      if (outcome !== 'accepted') sessionStorage.setItem('r12-pwa-dismissed', '1');
+    });
+    card.querySelector('.r12-pwa-dismiss').addEventListener('click', () => {
+      card.remove(); sessionStorage.setItem('r12-pwa-dismissed', '1');
+    });
+    if (sessionStorage.getItem('r12-pwa-dismissed') === '1') card.remove();
   }
 
   // ---------- Push notifications card (dashboard) ----------
