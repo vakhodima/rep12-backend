@@ -188,7 +188,10 @@
       '    <label class="r12-wo-field"><span>RIR</span><input name="rir" type="number" inputmode="numeric" min="0" max="10" step="1"></label>',
       '    <button class="r12-wo-log" type="submit">Записать подход</button>',
       '  </form>',
-      '  <button class="r12-wo-skip" type="button">Пропустить</button>',
+      '  <div class="r12-wo-nav">',
+      idx > 0 ? '<button class="r12-wo-back" type="button">← Назад</button>' : '<span></span>',
+      '    <button class="r12-wo-skip" type="button">Пропустить</button>',
+      '  </div>',
       '</div>',
     ].join('');
 
@@ -203,7 +206,12 @@
           weight: f.weight.value ? Number(f.weight.value) : null,
           rir: f.rir.value ? Number(f.rir.value) : null,
         }, step);
-        state.idx += 1; saveState(); render();
+        state.idx += 1; saveState();
+        // Show rest timer if this wasn't the last set and rest is known
+        const nextStep = state.plan[state.idx];
+        const restSec = Number(step.target.rest) || 0;
+        if (nextStep && restSec > 0) renderRestTimer(restSec);
+        else render();
       } catch (e) {
         console.warn('[r12 workout] log failed', e);
         btn.disabled = false; btn.textContent = 'Записать подход';
@@ -212,6 +220,35 @@
     });
     body.querySelector('.r12-wo-skip').addEventListener('click', () => {
       state.idx += 1; saveState(); render();
+    });
+    const backBtn = body.querySelector('.r12-wo-back');
+    if (backBtn) backBtn.addEventListener('click', () => {
+      state.idx = Math.max(0, state.idx - 1);
+      saveState(); render();
+    });
+  }
+
+  function renderRestTimer(seconds) {
+    const body = rootEl.querySelector('.r12-wo-body');
+    let remaining = seconds;
+    body.innerHTML = [
+      '<div class="r12-wo-rest">',
+      '  <div class="r12-wo-rest-label">Отдых</div>',
+      '  <div class="r12-wo-rest-time"></div>',
+      '  <button type="button" class="r12-wo-skip-rest">Пропустить отдых</button>',
+      '</div>',
+    ].join('');
+    const timeEl = body.querySelector('.r12-wo-rest-time');
+    function fmt(s) { const m = Math.floor(s/60); const ss = String(s%60).padStart(2,'0'); return m + ':' + ss; }
+    timeEl.textContent = fmt(remaining);
+    const tick = setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) { clearInterval(tick); render(); return; }
+      timeEl.textContent = fmt(remaining);
+    }, 1000);
+    body.querySelector('.r12-wo-skip-rest').addEventListener('click', () => {
+      clearInterval(tick);
+      render();
     });
   }
 
@@ -307,14 +344,24 @@
       return;
     }
 
-    // Create session
-    const session = await api('POST', '/api/v2/workoutsession/', {
-      routine: routineId,
-      day: entry.day.id,
-      date: entry.date,
-      time_start: new Date().toTimeString().slice(0, 5),
-      impression: '2',
-    });
+    // Reuse today's session if one already exists (uniq constraint on
+    // date+user+routine), otherwise create a new one.
+    let session;
+    try {
+      const existing = await api('GET', '/api/v2/workoutsession/?routine=' + routineId + '&date=' + entry.date);
+      if (existing && existing.results && existing.results.length) {
+        session = existing.results[0];
+      }
+    } catch {}
+    if (!session) {
+      session = await api('POST', '/api/v2/workoutsession/', {
+        routine: routineId,
+        day: entry.day.id,
+        date: entry.date,
+        time_start: new Date().toTimeString().slice(0, 5),
+        impression: '2',
+      });
+    }
 
     state = {
       routineId, sessionId: session.id, iteration: entry.iteration,
@@ -325,6 +372,25 @@
   }
 
   // ---------- Dashboard button ----------
+  // Cache: routineId -> 'ok' | 'rest' | null (not loaded)
+  const todayStatus = new Map();
+
+  async function isTrainingDayToday(routineId) {
+    if (todayStatus.has(routineId)) return todayStatus.get(routineId) === 'ok';
+    try {
+      const seq = await api('GET', '/api/v2/routine/' + routineId + '/date-sequence-display/');
+      const today = todayISO();
+      const todayEntry = seq.find(s => s.date === today);
+      if (!todayEntry) { todayStatus.set(routineId, 'no-day'); return false; }
+      if (todayEntry.day.is_rest) { todayStatus.set(routineId, 'rest'); return false; }
+      const hasSlots = (todayEntry.slots || []).some(sl => (sl.sets || []).length);
+      todayStatus.set(routineId, hasSlots ? 'ok' : 'no-day');
+      return hasSlots;
+    } catch {
+      todayStatus.set(routineId, 'error'); return false;
+    }
+  }
+
   async function injectDashboardButton() {
     if (!/\/dashboard(\/|$)/.test(location.pathname)) return;
     if (document.getElementById('r12-wo-start')) return;
@@ -334,6 +400,19 @@
     const routineMatch = details.getAttribute('href').match(/\/routine\/(\d+)\/view/);
     if (!routineMatch) return;
     const routineId = routineMatch[1];
+
+    const ok = await isTrainingDayToday(routineId);
+    if (!ok) {
+      // Show a dim badge with status instead of the CTA.
+      if (!details.parentElement.querySelector('.r12-wo-rest-note')) {
+        const status = todayStatus.get(routineId);
+        const note = document.createElement('span');
+        note.className = 'r12-wo-rest-note';
+        note.textContent = status === 'rest' ? 'Сегодня день отдыха' : 'Сегодня нет тренировки';
+        details.parentElement.insertBefore(note, details);
+      }
+      return;
+    }
 
     const btn = document.createElement('button');
     btn.id = 'r12-wo-start';

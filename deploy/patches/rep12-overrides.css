@@ -2148,3 +2148,138 @@ button svg[data-testid*="filter"] {
     .r12-wo-body { padding: 16px 14px 28px 14px; }
     .r12-wo-field input, .r12-wo-field select, .r12-wo-field textarea { font-size: 17px; padding: 11px 12px; }
 }
+
+/* =============================================
+   Round-2: mobile polish
+   ============================================= */
+
+/* MUI Tab — Mui-selected was getting a white wash on small screens */
+#react-page-no-shadow-dom [role="tab"],
+#react-page-no-shadow-dom [role="tab"].Mui-selected,
+#react-page-no-shadow-dom [role="tab"][aria-selected="true"] {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* 'Округление по умолчанию' button wraps / pushes off screen on narrow
+   viewports because its MUI Grid cell is fixed-width. Constrain its
+   container to the slot width and let the label stay single-line. */
+#react-page-no-shadow-dom [class*="MuiGrid-root"] > button.r12-rounding-btn,
+button.r12-rounding-btn {
+    max-width: 100%;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+@media (max-width: 520px) {
+    button.r12-rounding-btn {
+        font-size: 0.75rem !important;
+        padding: 5px 10px !important;
+    }
+}
+
+/* Active-workout: nav row (back/skip), rest timer, dashboard rest note */
+.r12-wo-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    margin-top: 4px;
+}
+.r12-wo-back {
+    background: transparent;
+    border: 1px solid #2A2A2A;
+    color: #777;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: Archivo, system-ui, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+.r12-wo-back:hover { color: #DCDCDC; border-color: #444; }
+
+.r12-wo-rest {
+    display: grid;
+    place-items: center;
+    gap: 16px;
+    padding: 60px 0 40px 0;
+    text-align: center;
+}
+.r12-wo-rest-label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #777;
+}
+.r12-wo-rest-time {
+    font-family: Outfit, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 84px;
+    line-height: 1;
+    color: #44E5A3;
+    font-variant-numeric: tabular-nums;
+}
+.r12-wo-skip-rest {
+    background: transparent;
+    border: 1px solid #2A2A2A;
+    color: #b5b5b5;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+.r12-wo-skip-rest:hover { color: #DCDCDC; border-color: #444; }
+
+.r12-wo-rest-note {
+    display: inline-block;
+    padding: 8px 14px;
+    margin: 0 10px 10px 0;
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px dashed #2A2A2A;
+    border-radius: 6px;
+}
+
+/* Slot grid ships with inline background:white + rgb(224,224,224) borders
+   — override so the dark theme survives on mobile. */
+#react-page-no-shadow-dom [class*="MuiGrid-root"][class*="MuiGrid-container"][style*="background-color: white"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    border-color: #2A2A2A !important;
+}
+#react-page-no-shadow-dom [class*="MuiGrid-root"][style*="rgb(224, 224, 224)"] {
+    border-color: #2A2A2A !important;
+}
+
+/* Rounding-button MuiGrid cell must not clip its children on mobile */
+@media (max-width: 520px) {
+    #react-page-no-shadow-dom [class*="MuiGrid-item"]:has(button.r12-rounding-btn) {
+        overflow: visible !important;
+        min-width: 0;
+    }
+    button.r12-rounding-btn {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* MUI Tab renders with inline background:white (active-day indicator).
+   Keep it transparent — the green underline from MuiTabs-indicator already
+   marks the selected tab. */
+#react-page-no-shadow-dom button.MuiTab-root,
+#react-page-no-shadow-dom [class*="MuiTab-root"][style*="background-color: white"] {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Rounding-button: on mobile, the MuiGrid-xs-4 cell is 90px wide but the
+   button+Stack wrapper needs ~140px. Give the cell auto width. */
+@media (max-width: 520px) {
+    #react-page-no-shadow-dom [class*="MuiGrid-grid-xs-4"]:has(button.r12-rounding-btn) {
+        flex-basis: auto !important;
+        max-width: none !important;
+        min-width: 150px;
+    }
+}

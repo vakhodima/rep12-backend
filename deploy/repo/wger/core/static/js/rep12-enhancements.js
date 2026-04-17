@@ -278,9 +278,12 @@
   // ---------- #7: style rounding button ----------
   function styleRoundingBtn() {
     document.querySelectorAll('button.MuiButton-text').forEach(btn => {
-      if (!btn.classList.contains('r12-rounding-btn') &&
-          (btn.textContent || '').toLowerCase().includes('округлен')) {
-        btn.classList.add('r12-rounding-btn');
+      if ((btn.textContent || '').toLowerCase().includes('округлен')) {
+        if (!btn.classList.contains('r12-rounding-btn')) btn.classList.add('r12-rounding-btn');
+        // "Округление по умолчанию" overflows narrow MuiGrid cells — short form.
+        const short = 'Округление';
+        const label = btn.querySelector('.MuiButton-label') || btn;
+        if (label.textContent !== short) label.textContent = short;
       }
     });
   }
