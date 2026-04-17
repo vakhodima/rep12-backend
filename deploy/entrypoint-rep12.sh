@@ -153,4 +153,14 @@ if 'rep12_push_ext' not in s:
 "
         fi
     fi
+    # --- REP12 livekit self-host + call.py patch ---
+    if [ -f "$PATCHES/livekit-client.umd.js" ]; then
+        mkdir -p /home/wger/src/wger/core/static/js
+        cp "$PATCHES/livekit-client.umd.js" /home/wger/src/wger/core/static/js/livekit-client.umd.js
+    fi
+    if [ -f "$PATCHES/call.py" ]; then
+        cp "$PATCHES/call.py" /home/wger/src/wger/core/views/call.py
+    fi
+    # CSP bypass / self-host: swap unpkg livekit URL in template (idempotent)
+    sed -i 's|https://unpkg.com/livekit-client@2/dist/livekit-client.umd.js|/static/js/livekit-client.umd.js|g' /home/wger/src/wger/core/templates/call_room.html 2>/dev/null || true
 
