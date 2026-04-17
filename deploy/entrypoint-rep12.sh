@@ -169,4 +169,31 @@ if 'rep12_push_ext' not in s:
             [ -f "$f" ] && cp "$f" /home/wger/src/wger/core/templates/
         done
     fi
+    # --- REP12 chat on training logs (L2-F1) ---
+    if [ -f "$PATCHES/chat/rep12_chat_ext.py" ]; then
+        cp "$PATCHES/chat/rep12_chat_ext.py" /home/wger/src/wger/core/views/rep12_chat_ext.py
+    fi
+    if [ -f "$PATCHES/chat/rep12_chat_schema.sql" ]; then
+        python3 -c "
+import django, os; os.environ.setdefault('DJANGO_SETTINGS_MODULE','wger.settings'); django.setup()
+from django.db import connection
+sql=open('$PATCHES/chat/rep12_chat_schema.sql').read()
+with connection.cursor() as c:
+    for stmt in [s for s in sql.split(';') if s.strip()]:
+        c.execute(stmt)
+" 2>/dev/null || true
+    fi
+    URLS=/home/wger/src/wger/core/urls.py
+    if ! grep -q 'rep12_chat_ext' "$URLS"; then
+        python3 -c "
+p='/home/wger/src/wger/core/urls.py'
+s=open(p).read()
+if 'rep12_chat_ext' not in s:
+    s=s.replace('from wger.core.views import rep12_push_ext',
+                'from wger.core.views import rep12_push_ext\nfrom wger.core.views import rep12_chat_ext')
+    s=s.replace("path('api/v2/push/daily-reminder/', rep12_push_ext.daily_reminder, name='push-daily'),",
+        "path('api/v2/push/daily-reminder/', rep12_push_ext.daily_reminder, name='push-daily'),\n    path('api/v2/log/<int:log_id>/comments/', rep12_chat_ext.list_comments, name='log-comments'),\n    path('api/v2/log/<int:log_id>/comment/', rep12_chat_ext.post_comment, name='log-comment-post'),\n    path('api/v2/log/recent/', rep12_chat_ext.recent_logs_with_comments, name='log-recent'),")
+    open(p,'w').write(s)
+"
+    fi
 

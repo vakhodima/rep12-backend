@@ -390,14 +390,136 @@
     injectPushCard();
     injectPwaInstall();
     injectProgressWidget();
+    injectLogsCard();
     // Retry — routine card loads after DOMContentLoaded via AJAX/hydration.
     let tries = 0;
     const retry = setInterval(() => {
       injectProgressWidget();
       injectPushCard();
       injectPwaInstall();
-      if (document.getElementById('r12-progress-card') || ++tries >= 15) clearInterval(retry);
+      injectLogsCard();
+      if ((document.getElementById('r12-progress-card') && document.getElementById('r12-logs-card')) || ++tries >= 15) clearInterval(retry);
     }, 700);
+  }
+
+  // ---------- Training-log chat (L2-F1) ----------
+  async function injectLogsCard() {
+    if (!/\/dashboard(\/|$)/.test(location.pathname)) return;
+    if (document.getElementById('r12-logs-card')) return;
+    const host = document.querySelector('main .container, main, .container');
+    if (!host) return;
+
+    const card = document.createElement('div');
+    card.id = 'r12-logs-card';
+    card.className = 'r12-logs-card';
+    card.innerHTML = '<h3>Журнал тренировок</h3><div class="r12-logs-body">Загружаю…</div>';
+    host.insertBefore(card, host.firstChild);
+    const body = card.querySelector('.r12-logs-body');
+
+    let items = [];
+    try {
+      const r = await fetch('/ru/api/v2/log/recent/', { credentials: 'include' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      items = (data.results || []).slice(0, 5);
+    } catch (e) {
+      body.innerHTML = '<p class="r12-logs-empty">Не удалось загрузить.</p>';
+      return;
+    }
+    if (!items.length) {
+      body.innerHTML = '<p class="r12-logs-empty">Пока нет записей. Запишите первый подход через «Начать тренировку».</p>';
+      return;
+    }
+
+    body.innerHTML = items.map((it, i) => {
+      const reps = it.repetitions != null ? it.repetitions : '—';
+      const w = it.weight != null ? it.weight + ' кг' : 'свободно';
+      const date = it.date ? new Date(it.date).toLocaleDateString('ru-RU', { day:'2-digit', month:'short' }) : '';
+      const badge = it.comments ? '<span class="r12-logs-badge">💬 ' + it.comments + '</span>' : '<span class="r12-logs-badge r12-logs-badge-empty">💬</span>';
+      return '<button type="button" class="r12-logs-row" data-log-id="' + it.id + '" data-ex-id="' + (it.exercise || '') + '" data-log-reps="' + reps + '" data-log-w="' + escapeAttr(w) + '" data-log-date="' + escapeAttr(date) + '">'
+        + '<span class="r12-logs-ex r12-logs-ex-' + i + '">#' + (it.exercise || '?') + '</span>'
+        + '<span class="r12-logs-meta">' + date + ' · ' + reps + '×' + w + '</span>'
+        + badge
+        + '</button>';
+    }).join('');
+
+    // Hydrate exercise names async (batch-safe via cache)
+    body.querySelectorAll('[data-ex-id]').forEach(async (row) => {
+      const exId = row.dataset.exId;
+      if (!exId) return;
+      try {
+        const info = await loadExercise(parseInt(exId, 10));
+        const t = pickTranslation(info);
+        const lbl = row.querySelector('[class*="r12-logs-ex-"]');
+        if (lbl) lbl.textContent = t.name || ('#' + exId);
+      } catch {}
+    });
+
+    body.querySelectorAll('.r12-logs-row').forEach(btn => {
+      btn.addEventListener('click', () => openChatSheet(btn));
+    });
+  }
+
+  async function openChatSheet(btn) {
+    const logId = btn.dataset.logId;
+    const exName = btn.querySelector('[class*="r12-logs-ex-"]')?.textContent || 'Запись';
+    const meta = btn.dataset.logDate + ' · ' + btn.dataset.logReps + '×' + btn.dataset.logW;
+
+    const root = document.createElement('div');
+    root.className = 'r12-chat';
+    root.innerHTML = [
+      '<div class="r12-chat-head">',
+      '  <div class="r12-chat-ex">' + escapeHTML(exName) + '</div>',
+      '  <div class="r12-chat-meta">' + escapeHTML(meta) + '</div>',
+      '</div>',
+      '<div class="r12-chat-list">Загружаю…</div>',
+      '<form class="r12-chat-form">',
+      '  <textarea class="r12-chat-input" rows="2" placeholder="Напишите комментарий…" maxlength="2000"></textarea>',
+      '  <button type="submit" class="r12-chat-send">Отправить</button>',
+      '</form>',
+    ].join('');
+    openSheet(root);
+
+    const list = root.querySelector('.r12-chat-list');
+    async function refresh() {
+      try {
+        const r = await fetch('/ru/api/v2/log/' + logId + '/comments/', { credentials: 'include' });
+        const d = await r.json();
+        const items = d.results || [];
+        if (!items.length) { list.innerHTML = '<div class="r12-chat-empty">Пока нет сообщений. Напишите первое.</div>'; return; }
+        list.innerHTML = items.map(c => {
+          const when = c.created ? new Date(c.created).toLocaleString('ru-RU', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : '';
+          return '<div class="r12-chat-msg ' + (c.is_me ? 'r12-chat-msg-me' : 'r12-chat-msg-them') + '">'
+            + '<div class="r12-chat-msg-author">' + escapeHTML(c.name || c.username) + '</div>'
+            + '<div class="r12-chat-msg-text">' + escapeHTML(c.text) + '</div>'
+            + '<div class="r12-chat-msg-time">' + escapeHTML(when) + '</div>'
+          + '</div>';
+        }).join('');
+        list.scrollTop = list.scrollHeight;
+      } catch { list.innerHTML = '<div class="r12-chat-empty">Ошибка загрузки.</div>'; }
+    }
+    refresh();
+
+    root.querySelector('.r12-chat-form').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const ta = root.querySelector('.r12-chat-input');
+      const text = ta.value.trim();
+      if (!text) return;
+      const csrf = (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
+      const send = root.querySelector('.r12-chat-send');
+      send.disabled = true; send.textContent = '…';
+      try {
+        const r = await fetch('/ru/api/v2/log/' + logId + '/comment/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
+          credentials: 'include',
+          body: JSON.stringify({ text }),
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        ta.value = ''; await refresh();
+      } catch (e) { alert('Не удалось отправить: ' + e.message); }
+      finally { send.disabled = false; send.textContent = 'Отправить'; }
+    });
   }
 
   // ---------- Progress widget (L2-F2) ----------
@@ -530,13 +652,13 @@
           + '<button type="button" class="r12-push-btn-ghost" id="r12-push-off">Выключить</button>';
         card.querySelector('#r12-push-test').addEventListener('click', async () => {
           const csrf = (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
-          const r = await fetch('/api/v2/push/test/', { method: 'POST', headers: { 'X-CSRFToken': csrf }, credentials: 'include' });
+          const r = await fetch('/ru/api/v2/push/test/', { method: 'POST', headers: { 'X-CSRFToken': csrf }, credentials: 'include' });
           if (!r.ok) alert('Ошибка ' + r.status);
         });
         card.querySelector('#r12-push-off').addEventListener('click', async () => {
           await sub.unsubscribe();
           const csrf = (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
-          await fetch('/api/v2/push/unsubscribe/', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, credentials: 'include', body: JSON.stringify({ endpoint: sub.endpoint }) });
+          await fetch('/ru/api/v2/push/unsubscribe/', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, credentials: 'include', body: JSON.stringify({ endpoint: sub.endpoint }) });
           render();
         });
       } else if (perm === 'denied') {
