@@ -1,6 +1,6 @@
 services:
   web:
-    image: rep12/server:latest
+    image: rep12/server:v1.7-frozen
     restart: always
     env_file: .env
     environment:
@@ -61,7 +61,7 @@ services:
       - redis:/data
 
   celery-worker:
-    image: rep12/server:latest
+    image: rep12/server:v1.7-frozen
     restart: always
     env_file: .env
     command: /start-worker
@@ -70,7 +70,7 @@ services:
       - cache
 
   celery-beat:
-    image: rep12/server:latest
+    image: rep12/server:v1.7-frozen
     restart: always
     env_file: .env
     command: /start-beat

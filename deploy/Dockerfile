@@ -1,7 +1,7 @@
 #
 # REP12 — Docker image
 #
-FROM wger/server:latest
+FROM wger/server@sha256:0dc2822b50250dbd9263d09bfb2fb81e30118cb49cec191feff71ed228f90ce7
 
 LABEL org.opencontainers.image.title="REP12"
 LABEL org.opencontainers.image.description="REP12 — fitness platform for trainers and clients"
