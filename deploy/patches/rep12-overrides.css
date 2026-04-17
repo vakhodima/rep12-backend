@@ -167,7 +167,7 @@ p, li, span, td, th, label, .form-text { color: var(--r12-text-secondary); }
     background: transparent !important;
     border-color: var(--r12-border) !important;
 }
-[class*="MuiInputLabel"] { color: var(--r12-text-secondary) !important; }
+[class*="MuiInputLabel"] { color: #9a9a9a !important; }
 
 [class*="MuiPagination"] [class*="MuiButtonBase"] { color: var(--r12-text-secondary) !important; }
 [class*="MuiPagination"] [class*="Mui-selected"] { background: var(--r12-accent) !important; color: var(--r12-bg) !important; }
@@ -504,7 +504,7 @@ select:-webkit-autofill {
     border-color: var(--r12-border) !important;
 }
 [class*="MuiInputLabel"] {
-    color: var(--r12-text-muted) !important;
+    color: #9a9a9a !important;
 }
 
 /* MUI Button outlined variant */
@@ -669,7 +669,7 @@ a.rep12-logo:hover .logo-12 {
     border-color: var(--r12-text-secondary) !important;
 }
 #react-page-no-shadow-dom [class*="MuiInputLabel"] {
-    color: var(--r12-text-muted) !important;
+    color: #9a9a9a !important;
     font-family: 'Archivo', sans-serif !important;
 }
 
@@ -1490,7 +1490,7 @@ a[href*="email:email"] { display: none !important; }
     color: #DCDCDC !important;
 }
 #react-page-no-shadow-dom [class*="MuiInputLabel"] {
-    color: #888 !important;
+    color: #9a9a9a !important;
 }
 /* Fix slider/range for BMI */
 #react-page-no-shadow-dom [class*="MuiSlider-thumb"] {
@@ -1618,4 +1618,26 @@ button svg[data-testid*="filter"] {
         font-size: 0.7rem !important;
         padding: 5px 10px !important;
     }
+}
+
+/* =============================================
+   Fix floating labels inside standard TextField
+   — they were hidden behind input background
+   ============================================= */
+#react-page-no-shadow-dom .MuiInputLabel-formControl.MuiInputLabel-standard,
+.MuiInputLabel-formControl.MuiInputLabel-standard {
+    z-index: 2 !important;
+    pointer-events: none !important;
+    color: #b5b5b5 !important;
+    background: transparent !important;
+}
+/* Make standard input background transparent so the label shows through */
+#react-page-no-shadow-dom .MuiInput-root.MuiInput-underline,
+.MuiInput-root.MuiInput-underline {
+    background: transparent !important;
+}
+/* Floating state (shrink) is always readable */
+#react-page-no-shadow-dom .MuiInputLabel-shrink,
+.MuiInputLabel-shrink {
+    color: #9a9a9a !important;
 }
