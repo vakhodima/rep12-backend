@@ -1,78 +1,153 @@
 {% extends "base_wide.html" %}
-{% load static %}
+{% load static i18n %}
 
 {% block opengraph %}
     {{ block.super }}
     <meta property="og:title" content="{{ tr.name }}">
-    {% if main_image %}<meta property="og:image" content="{{ main_image }}">{% endif %}
+    {% if main_image %}<meta property="og:image" content="{{ main_image.image }}">{% endif %}
 {% endblock %}
 
 {% block title %}{{ tr.name }}{% endblock %}
 
 {% block content %}
-<div class="r12-ex-detail">
+<div class="r12-ex">
 
-  <header class="r12-ex-head">
+  <nav class="r12-ex-crumbs">
+    <a href="/">Главная</a><span class="sep">/</span>
+    <a href="{% url 'exercise:exercise:overview' %}">Упражнения</a><span class="sep">/</span>
+    {% if info.category %}<a href="{% url 'exercise:exercise:overview' %}?category={{ info.category.id }}">{{ info.category.name }}</a><span class="sep">/</span>{% endif %}
+    <span class="here">{{ tr.name }}</span>
+  </nav>
+
+  <header class="r12-ex-hero">
+    <div class="r12-ex-eyebrow">EX·{{ info.id|stringformat:"03d" }}{% if info.muscles|length == 1 %}<span class="dot"></span>Изоляция{% elif info.muscles|length > 1 %}<span class="dot"></span>Базовое{% endif %}</div>
     <h1 class="r12-ex-title">{{ tr.name }}</h1>
-    {% if info.category %}<span class="r12-ex-cat">{{ info.category.name }}</span>{% endif %}
+    {% if alt_names %}
+    <div class="r12-ex-alt">
+      <span class="r12-ex-alt-label">Также&nbsp;известно</span>
+      <div class="r12-ex-alt-list">
+        {% for a in alt_names %}
+          <span class="r12-ex-chip {% if a.kind != 'alias' %}lang{% endif %}"{% if a.kind != 'alias' %} data-lang="{{ a.kind }}"{% endif %}>{{ a.text }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </header>
 
-  {% if info.images %}
-    <div class="r12-ex-gallery">
-      {% for img in info.images %}
-        <a href="{{ img.image }}" class="r12-ex-pic" target="_blank" rel="noopener">
-          <img src="{{ img.image }}" alt="{{ tr.name }}" loading="lazy">
-        </a>
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="r12-ex-gallery r12-ex-gallery-empty">
-      <span>Нет изображения</span>
-    </div>
-  {% endif %}
+  <div class="r12-ex-metabar">
+    {% if info.category %}
+    <div class="cell"><div class="k">Категория</div><div class="v accent">{{ info.category.name }}</div></div>
+    {% endif %}
+    <div class="cell"><div class="k">Тип</div><div class="v">{% if info.muscles|length == 1 %}Изоляция{% elif info.muscles|length > 1 %}Базовое{% else %}—{% endif %}</div></div>
+    <div class="cell"><div class="k">Оборудование</div><div class="v">{% if info.equipment %}{{ info.equipment.0.name }}{% if info.equipment|length > 1 %} +{{ info.equipment|length|add:"-1" }}{% endif %}{% else %}Не требуется{% endif %}</div></div>
+    <div class="cell"><div class="k">Альт. названий</div><div class="v">{% if alt_names %}{{ alt_names|length }}{% else %}—{% endif %}</div></div>
+  </div>
 
-  {% if info.muscles or info.muscles_secondary %}
-    <section class="r12-ex-section">
-      <h2 class="r12-ex-h2">Мышцы</h2>
-      <div class="r12-ex-chips">
-        {% for m in info.muscles %}
-          <span class="r12-ex-chip r12-ex-chip-main">{{ m.name }}</span>
-        {% endfor %}
-        {% for m in info.muscles_secondary %}
-          <span class="r12-ex-chip r12-ex-chip-sec">{{ m.name }}</span>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
+  <div class="r12-ex-body">
+    <div class="r12-ex-left">
 
-  {% if info.equipment %}
-    <section class="r12-ex-section">
-      <h2 class="r12-ex-h2">Оборудование</h2>
-      <div class="r12-ex-chips">
-        {% for eq in info.equipment %}
-          <span class="r12-ex-chip">{{ eq.name }}</span>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
-
-  {% if tr.description %}
-    <section class="r12-ex-section">
-      <h2 class="r12-ex-h2">Описание</h2>
+      {% if tr.description %}
+      <div class="r12-ex-label">Описание · техника <span class="num">01</span></div>
       <div class="r12-ex-desc">{{ tr.description|safe }}</div>
-    </section>
-  {% endif %}
+      {% endif %}
 
-  {% if info.videos %}
-    <section class="r12-ex-section">
-      <h2 class="r12-ex-h2">Видео</h2>
-      <div class="r12-ex-videos">
-        {% for v in info.videos %}
-          <video controls preload="metadata" src="{{ v.video }}"></video>
+      {% if info.equipment %}
+      <div class="r12-ex-label">Оборудование <span class="num">02</span></div>
+      <div class="r12-ex-chiprow">
+        {% for eq in info.equipment %}
+          <span class="r12-ex-c equip">{{ eq.name }}</span>
         {% endfor %}
       </div>
-    </section>
+      {% endif %}
+
+      {% if info.muscles or info.muscles_secondary %}
+      <div class="r12-ex-label">Группы мышц <span class="num">03</span></div>
+      <div class="r12-ex-chiprow">
+        {% for m in info.muscles %}<span class="r12-ex-c"><span class="dot"></span>{{ m.name }}</span>{% endfor %}
+        {% for m in info.muscles_secondary %}<span class="r12-ex-c sec"><span class="dot"></span>{{ m.name }}</span>{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if variations %}
+      <div class="r12-ex-label">Варианты <span class="num">04</span></div>
+      <ul class="r12-ex-varlist">
+        {% for v in variations %}
+          <li><a href="{{ v.url }}">{{ v.name }}</a><span class="arrow">→</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+    </div>
+
+    <aside class="r12-ex-photos">
+      {% if main_image %}
+        <a class="r12-ex-photo-main" href="#" data-lightbox data-full="{{ main_image.image }}" data-caption="{{ tr.name }}">
+          <img src="{{ main_image.image }}" alt="{{ tr.name }}">
+          <span class="lens">⤢ Открыть</span>
+        </a>
+      {% else %}
+        <div class="r12-ex-photo-empty">Нет изображения</div>
+      {% endif %}
+      {% if other_images %}
+        <div class="r12-ex-photo-strip">
+          {% for img in other_images %}
+            <a href="#" data-lightbox data-full="{{ img.image }}" data-caption="{{ tr.name }} · фото {{ forloop.counter|add:1 }}"><img src="{{ img.image }}" loading="lazy" alt=""></a>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <div class="r12-ex-photo-meta">CC-BY-SA 4.0 · wger.de</div>
+    </aside>
+  </div>
+
+  {% if has_anatomy %}
+  <section class="r12-ex-muscles">
+    <div class="r12-ex-mhead">
+      <h2>Какие <em>мышцы</em> работают</h2>
+      <div class="r12-ex-legend">
+        <span><span class="swatch main"></span>Основные</span>
+        <span><span class="swatch sec"></span>Вспомогательные</span>
+      </div>
+    </div>
+    <div class="r12-ex-mstage">
+      <div class="r12-ex-mfig">
+        <div class="r12-ex-mlabel">Спереди</div>
+        <div class="r12-ex-mfig-img">
+          <img class="silhouette" src="{% static 'images/muscles/muscular_system_front.svg' %}" alt="">
+          {% for m in front_main %}<img class="muscle" src="{{ m.image_url_main }}" alt="{{ m.name }}">{% endfor %}
+          {% for m in front_sec %}<img class="muscle sec" src="{{ m.image_url_secondary }}" alt="{{ m.name }}">{% endfor %}
+        </div>
+        <ul class="r12-ex-mlist">
+          {% for m in front_main %}<li>{{ m.name }}</li>{% endfor %}
+          {% for m in front_sec %}<li class="sec">{{ m.name }}</li>{% endfor %}
+          {% if not front_main and not front_sec %}<li class="empty">— нет</li>{% endif %}
+        </ul>
+      </div>
+      <div class="r12-ex-mfig">
+        <div class="r12-ex-mlabel">Сзади</div>
+        <div class="r12-ex-mfig-img">
+          <img class="silhouette" src="{% static 'images/muscles/muscular_system_back.svg' %}" alt="">
+          {% for m in back_main %}<img class="muscle" src="{{ m.image_url_main }}" alt="{{ m.name }}">{% endfor %}
+          {% for m in back_sec %}<img class="muscle sec" src="{{ m.image_url_secondary }}" alt="{{ m.name }}">{% endfor %}
+        </div>
+        <ul class="r12-ex-mlist">
+          {% for m in back_main %}<li>{{ m.name }}</li>{% endfor %}
+          {% for m in back_sec %}<li class="sec">{{ m.name }}</li>{% endfor %}
+          {% if not back_main and not back_sec %}<li class="empty">— нет</li>{% endif %}
+        </ul>
+      </div>
+      <div class="r12-ex-minfo">
+        {% for m in info.muscles %}
+          <p><span class="em">{{ m.name }}</span>{% if m.name_en %} <span class="en">({{ m.name_en }})</span>{% endif %} — основная нагрузка.</p>
+        {% endfor %}
+        {% if info.muscles_secondary %}
+          <p class="muted">Вспомогательно: {% for m in info.muscles_secondary %}{{ m.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
   {% endif %}
 
 </div>
+
+<script src="{% static 'js/rep12-lightbox.js' %}" defer></script>
 {% endblock %}

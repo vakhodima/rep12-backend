@@ -28,6 +28,10 @@ if [ -d "$PATCHES" ]; then
         mkdir -p /home/wger/src/wger/core/static/js
         cp "$PATCHES/rep12-workout.js" /home/wger/src/wger/core/static/js/rep12-workout.js
     fi
+    if [ -f "$PATCHES/rep12-lightbox.js" ]; then
+        mkdir -p /home/wger/src/wger/core/static/js
+        cp "$PATCHES/rep12-lightbox.js" /home/wger/src/wger/core/static/js/rep12-lightbox.js
+    fi
     # React i18n RU strings (fixes 'недели' -> 'нед.' and other terms)
     if [ -f "$PATCHES/react_ru_translation.json" ]; then
         mkdir -p /home/wger/src/node_modules/@wger-project/react-components/build/locales/ru
