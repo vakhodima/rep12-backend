@@ -2394,3 +2394,27 @@ button.r12-rounding-btn {
     padding: 0 18px; font-weight: 600; cursor: pointer; font-family: inherit;
 }
 .r12-chat-send:disabled { opacity: .6; cursor: wait; }
+
+/* Exercise detail page (REP12 fallback for upstream-removed view) */
+.r12-ex-detail { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; font-family: var(--r12-font); color: var(--r12-text); }
+.r12-ex-head { margin-bottom: 24px; }
+.r12-ex-title { font-family: var(--r12-font-display); font-size: 32px; font-weight: 800; color: #fff; margin: 0 0 8px 0; line-height: 1.15; }
+.r12-ex-cat { display: inline-block; padding: 4px 10px; background: rgba(68,229,163,.12); color: #44E5A3; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.r12-ex-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.r12-ex-pic { display: block; border-radius: var(--r12-radius); overflow: hidden; background: var(--r12-surface-2); border: 1px solid var(--r12-border); transition: .2s; }
+.r12-ex-pic:hover { border-color: #44E5A3; transform: translateY(-2px); }
+.r12-ex-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.r12-ex-gallery-empty { padding: 60px 0; text-align: center; color: var(--r12-text-secondary); background: var(--r12-surface); border: 1px solid var(--r12-border); border-radius: var(--r12-radius); }
+.r12-ex-section { margin-bottom: 28px; padding: 20px; background: var(--r12-surface); border: 1px solid var(--r12-border); border-radius: var(--r12-radius); }
+.r12-ex-h2 { font-family: var(--r12-font-display); font-size: 18px; font-weight: 700; color: #fff; margin: 0 0 14px 0; }
+.r12-ex-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.r12-ex-chip { padding: 6px 12px; border-radius: 999px; background: var(--r12-surface-2); border: 1px solid var(--r12-border); font-size: 13px; color: var(--r12-text); }
+.r12-ex-chip-main { background: rgba(68,229,163,.14); border-color: rgba(68,229,163,.3); color: #44E5A3; font-weight: 600; }
+.r12-ex-chip-sec { color: var(--r12-text-secondary); }
+.r12-ex-desc { font-size: 15px; line-height: 1.6; color: var(--r12-text); }
+.r12-ex-desc p { margin: 0 0 10px 0; }
+.r12-ex-desc ol, .r12-ex-desc ul { padding-left: 20px; margin: 0 0 10px 0; }
+.r12-ex-desc li { margin-bottom: 4px; }
+.r12-ex-videos { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.r12-ex-videos video { width: 100%; border-radius: var(--r12-radius); background: #000; }
+@media (max-width: 600px) { .r12-ex-title { font-size: 24px; } .r12-ex-gallery { grid-template-columns: 1fr; } }

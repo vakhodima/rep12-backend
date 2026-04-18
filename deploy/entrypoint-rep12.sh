@@ -37,6 +37,34 @@ if [ -d "$PATCHES" ]; then
     if [ -f "$PATCHES/template.html" ]; then
         cp "$PATCHES/template.html" /home/wger/src/wger/core/templates/template.html
     fi
+    # --- REP12 exercise detail page (replaces removed wger view.html) ---
+    if [ -f "$PATCHES/exercise_view/rep12_exercise_detail.py" ]; then
+        cp "$PATCHES/exercise_view/rep12_exercise_detail.py" /home/wger/src/wger/exercises/views/rep12_exercise_detail.py
+    fi
+    if [ -f "$PATCHES/exercise_view/rep12_detail.html" ]; then
+        mkdir -p /home/wger/src/wger/exercises/templates/exercise
+        cp "$PATCHES/exercise_view/rep12_detail.html" /home/wger/src/wger/exercises/templates/exercise/rep12_detail.html
+    fi
+    EX_URLS=/home/wger/src/wger/exercises/urls.py
+    if ! grep -q 'rep12_exercise_detail' "$EX_URLS"; then
+        python3 - <<'PYINNER'
+p = '/home/wger/src/wger/exercises/urls.py'
+s = open(p).read()
+if 'rep12_exercise_detail' not in s:
+    s = s.replace(
+        'from wger.core.views.react import ReactView',
+        'from wger.core.views.react import ReactView\nfrom wger.exercises.views import rep12_exercise_detail',
+    )
+    old_a = "    path(\n        '<int:pk>/view',\n        ReactView.as_view(),\n        name='view',\n    ),"
+    new_a = "    path(\n        '<int:pk>/view',\n        rep12_exercise_detail.exercise_detail_view,\n        name='view',\n    ),"
+    old_b = "    path(\n        '<int:pk>/view/<slug:slug>',\n        ReactView.as_view(),\n        name='view',\n    ),"
+    new_b = "    path(\n        '<int:pk>/view/<slug:slug>',\n        rep12_exercise_detail.exercise_detail_view,\n        name='view',\n    ),"
+    s = s.replace(old_a, new_a, 1).replace(old_b, new_b, 1)
+    open(p, 'w').write(s)
+    print('ex-urls patched')
+PYINNER
+    fi
+
     echo "[rep12] Patches applied."
 fi
 
