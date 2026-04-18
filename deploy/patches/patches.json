@@ -1,0 +1,3381 @@
+{
+ "20": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "46": {
+  "ru_name": "Выпады со штангой стоя"
+ },
+ "48": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "81": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "82": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "95": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "71": {
+  "ru_name": "Разгибание ног",
+  "ru_desc": "<p>Изолирующее упражнение на квадрицепс. Выполняется сидя в специальном тренажёре с валиком, упирающимся в голени над стопами.</p><ol><li>Сядьте в тренажёр, прижав поясницу к спинке. Заведите ноги под валик так, чтобы он лежал чуть выше стоп.</li><li>Возьмитесь за рукоятки по бокам сиденья — это зафиксирует таз.</li><li>На выдохе разогните колени, поднимая валик до полного выпрямления ног.</li><li>В верхней точке задержитесь на 1 секунду, дополнительно напрягая квадрицепс.</li><li>На вдохе медленно вернитесь в исходное положение, не бросая вес.</li></ol><p><b>Ошибки:</b> отрыв таза от сиденья, рывки и инерция, неполное разгибание колена, слишком большой вес в ущерб технике.</p>"
+ },
+ "158": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "154": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "137": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "165": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "172": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "171": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "139": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "167": {
+  "ru_desc": "<p>Исходное положение — лёжа на спине, ноги согнуты в коленях, стопы на полу, руки за головой или скрещены на груди.</p><ol><li>На выдохе оторвите верхнюю часть спины от пола, скручиваясь корпусом к тазу.</li><li>Задержитесь в верхней точке на 1 секунду, напрягая пресс.</li><li>На вдохе медленно вернитесь в исходное положение, не касаясь пола головой.</li></ol><p><b>Ошибки:</b> рывки головой, тяга шеи руками, отрыв поясницы от пола.</p>"
+ },
+ "129": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "161": {
+  "muscles_secondary": [
+   1,
+   2,
+   5,
+   13
+  ]
+ },
+ "177": {
+  "muscles": [
+   10,
+   11
+  ],
+  "muscles_secondary": [
+   7,
+   8,
+   12,
+   13,
+   15
+  ],
+  "ru_name": "Велотренажёр",
+  "ru_desc": "<p>Сядьте на велотренажёр, отрегулируйте высоту сиденья так, чтобы при нижней точке нога была почти прямой.</p><ol><li>Поставьте стопы на педали, при необходимости зафиксируйте ремешками.</li><li>Крутите педали в равномерном темпе, контролируя сопротивление.</li><li>Удерживайте корпус прямым, не «висите» на руле.</li></ol><p><b>Ошибки:</b> сильный наклон корпуса вперёд, проваливание колен внутрь, рывковый темп.</p>"
+ },
+ "152": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "189": {
+  "muscles": [
+   8,
+   11,
+   16
+  ],
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   10,
+   12,
+   15
+  ]
+ },
+ "184": {
+  "muscles": [
+   8,
+   11,
+   16
+  ],
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   10,
+   12
+  ]
+ },
+ "193": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "203": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "185": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "186": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "188": {
+  "ru_name": "Отжимания с поднятыми ногами"
+ },
+ "237": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "238": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "194": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "197": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "256": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "257": {
+  "muscles": [
+   10
+  ]
+ },
+ "173": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2074": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "272": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "282": {
+  "muscles": [
+   2,
+   5
+  ],
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "294": {
+  "muscles_secondary": [
+   11,
+   16
+  ],
+  "ru_name": "Подъём таза со штангой (хип-траст)"
+ },
+ "365": {
+  "muscles_secondary": [
+   7
+  ]
+ },
+ "354": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "355": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "366": {
+  "muscles_secondary": [
+   7
+  ]
+ },
+ "348": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "364": {
+  "muscles_secondary": [
+   7
+  ]
+ },
+ "313": {
+  "ru_name": "Отжимания с упором руками выше"
+ },
+ "308": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "380": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "427": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "418": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "379": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "376": {
+  "muscles_secondary": [
+   10
+  ]
+ },
+ "367": {
+  "muscles_secondary": [
+   7
+  ]
+ },
+ "375": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "371": {
+  "muscles_secondary": [
+   6
+  ]
+ },
+ "465": {
+  "muscles_secondary": []
+ },
+ "487": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "439": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "458": {
+  "ru_desc": "<p>Исходное положение — упор лёжа на предплечьях. Локти под плечами, тело вытянуто в одну прямую линию от макушки до пяток.</p><ol><li>Напрягите пресс, ягодицы и квадрицепсы.</li><li>Удерживайте позицию заданное время, дыша ровно.</li><li>Не допускайте провисания таза или подъёма ягодиц вверх.</li></ol><p><b>Ошибки:</b> прогиб в пояснице, поднятые плечи, опущенная или запрокинутая голова.</p>"
+ },
+ "495": {
+  "muscles_secondary": []
+ },
+ "512": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "493": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "501": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "507": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "500": {
+  "muscles_secondary": [
+   2,
+   14,
+   16
+  ]
+ },
+ "441": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "2075": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "801": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "802": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "827": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "516": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "562": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "604": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "567": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "566": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "584": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "583": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "632": {
+  "muscles_secondary": [
+   6,
+   7,
+   11
+  ]
+ },
+ "630": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "614": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "621": {
+  "muscles_secondary": []
+ },
+ "655": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "660": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "636": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "661": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "675": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "723": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "695": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "683": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "702": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "722": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "687": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "599": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "659": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "923": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "927": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "958": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "975": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "976": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "977": {
+  "muscles_secondary": [
+   6,
+   7,
+   11
+  ]
+ },
+ "984": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "986": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "987": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "988": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "989": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "991": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "924": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "992": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "959": {
+  "muscles_secondary": [
+   9,
+   13,
+   16
+  ]
+ },
+ "996": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "999": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1001": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1002": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1003": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1004": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1006": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1010": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1012": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1017": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1019": {
+  "muscles_secondary": [
+   2,
+   14,
+   16
+  ]
+ },
+ "1021": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "913": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "925": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "914": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "926": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "901": {
+  "muscles_secondary": [
+   11,
+   16
+  ]
+ },
+ "902": {
+  "muscles_secondary": [
+   11,
+   16
+  ]
+ },
+ "916": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "917": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "919": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "906": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "920": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1027": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1011": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "921": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1094": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1082": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1088": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1089": {
+  "muscles_secondary": [
+   16
+  ]
+ },
+ "1090": {
+  "muscles_secondary": [
+   2,
+   8,
+   11
+  ]
+ },
+ "1126": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1098": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1102": {
+  "muscles_secondary": [
+   7,
+   11
+  ]
+ },
+ "1116": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1104": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1188": {
+  "muscles_secondary": [
+   2,
+   14,
+   16
+  ]
+ },
+ "1119": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1127": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1120": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1138": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1203": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1136": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1190": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1137": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1143": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1186": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1192": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1187": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1193": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "1202": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1117": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1085": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1093": {
+  "muscles_secondary": [
+   16
+  ]
+ },
+ "1087": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "981": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "912": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1216": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "283": {
+  "muscles_secondary": [
+   10,
+   14
+  ]
+ },
+ "1217": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1218": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1219": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "310": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "397": {
+  "muscles_secondary": [
+   6,
+   7,
+   11
+  ]
+ },
+ "490": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "549": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1220": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "922": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1079": {
+  "muscles_secondary": [
+   2,
+   16
+  ]
+ },
+ "1223": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1225": {
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   10,
+   12
+  ]
+ },
+ "1226": {
+  "muscles_secondary": [
+   7,
+   11,
+   16
+  ]
+ },
+ "1227": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1228": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1231": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1237": {
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   10,
+   12
+  ]
+ },
+ "1185": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1211": {
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   10,
+   12
+  ]
+ },
+ "1205": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1206": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1207": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1208": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "1248": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "1247": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1249": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1250": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1251": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1253": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1257": {
+  "muscles_secondary": [
+   5
+  ]
+ },
+ "1258": {
+  "muscles_secondary": [
+   5
+  ]
+ },
+ "1262": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "980": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1268": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1273": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1277": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1284": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1290": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1304": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1305": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1306": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1311": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1312": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1314": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1328": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1331": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "1334": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1337": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "1338": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1343": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1344": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1346": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1351": {
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   10,
+   12
+  ]
+ },
+ "1352": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1353": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1354": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "1355": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1359": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1360": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1361": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1363": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1378": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1396": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "1397": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1404": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1407": {
+  "ru_desc": "<p>Исходное положение — штанга на полу перед вами, ноги на ширине плеч, хват чуть шире плеч.</p><ol><li><b>Взятие на грудь:</b> мощным взрывным движением поднимите штангу с пола, проводя её близко к телу. Подсядьте под штангу и зафиксируйте её на передних дельтах.</li><li>Встаньте из подседа в полный рост.</li><li><b>Толчок:</b> выполните полуприсед и взрывным разгибанием ног вытолкните штангу над головой.</li><li>Зафиксируйте штангу на выпрямленных руках, сделайте «ножницы» ногами для устойчивости.</li><li>Опустите штангу на грудь, затем на пол.</li></ol><p><b>Ошибки:</b> подъём силой рук, согнутая спина в стартовом положении, штанга далеко от тела.</p>"
+ },
+ "1416": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1421": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1425": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2081": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1436": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1437": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1438": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1440": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1441": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1442": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1444": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1446": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1447": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1448": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1450": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1458": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1460": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "1461": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1464": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1465": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1466": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1467": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1468": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1469": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1474": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1477": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1478": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1486": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1487": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1488": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1489": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1490": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1491": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1494": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1495": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1498": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1513": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "2082": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1527": {
+  "muscles_secondary": [
+   6,
+   7,
+   8
+  ]
+ },
+ "1528": {
+  "muscles_secondary": [
+   6,
+   7,
+   8
+  ]
+ },
+ "1529": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1539": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1540": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "1541": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1543": {
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   12
+  ]
+ },
+ "1544": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "1545": {
+  "muscles_secondary": [
+   11,
+   16
+  ]
+ },
+ "1550": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1551": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1552": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "1553": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1556": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1557": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1559": {
+  "muscles_secondary": [
+   6,
+   7,
+   11
+  ]
+ },
+ "1560": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "1561": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "1562": {
+  "muscles_secondary": [
+   2,
+   6,
+   9,
+   10,
+   12
+  ]
+ },
+ "1566": {
+  "muscles_secondary": [
+   11,
+   16
+  ]
+ },
+ "1568": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1570": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1571": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1573": {
+  "muscles_secondary": [
+   6,
+   7,
+   11
+  ]
+ },
+ "1574": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "1575": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1578": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1579": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1580": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1587": {
+  "muscles_secondary": [
+   2,
+   14,
+   16
+  ]
+ },
+ "1588": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1589": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1591": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1592": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1593": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1595": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "1596": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2083": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1600": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1618": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "1632": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1638": {
+  "muscles_secondary": [
+   5
+  ]
+ },
+ "1639": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1640": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1641": {
+  "muscles_secondary": [
+   1,
+   2,
+   5,
+   13
+  ]
+ },
+ "1649": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1650": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1651": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1652": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1653": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1655": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1656": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1657": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1658": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1659": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1660": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1661": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1662": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1663": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1664": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1665": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1666": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1667": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1668": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1669": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ],
+  "ru_desc": "<p>Исходное положение — стоя, ноги на ширине плеч, руки на поясе или вдоль тела.</p><ol><li>Сделайте широкий шаг вперёд одной ногой.</li><li>Опуститесь, сгибая обе ноги в коленях, пока заднее колено почти не коснётся пола.</li><li>Оттолкнитесь передней ногой и вернитесь в исходное положение.</li><li>Повторите с другой ноги.</li></ol><p><b>Ошибки:</b> колено передней ноги выходит за носок, наклон корпуса вперёд, неустойчивая постановка стопы.</p>"
+ },
+ "1670": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1671": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1681": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "1682": {
+  "muscles_secondary": [
+   10,
+   14
+  ]
+ },
+ "1703": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1704": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1706": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1707": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1708": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1729": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1737": {
+  "muscles_secondary": [
+   7
+  ]
+ },
+ "1739": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1748": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1761": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1763": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1764": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1765": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1768": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1772": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1774": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1778": {
+  "muscles_secondary": [
+   1,
+   4,
+   5,
+   6,
+   13,
+   16
+  ]
+ },
+ "1794": {
+  "muscles_secondary": [
+   1,
+   6,
+   9,
+   13
+  ]
+ },
+ "1796": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1800": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1807": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1810": {
+  "muscles_secondary": [
+   12,
+   13
+  ]
+ },
+ "1813": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1823": {
+  "muscles_secondary": [
+   1,
+   2,
+   4,
+   5,
+   13
+  ]
+ },
+ "1825": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1827": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "1828": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1832": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1834": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1836": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1841": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11,
+   16
+  ]
+ },
+ "1847": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1848": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1849": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1850": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1851": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1852": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1854": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1856": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1857": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1859": {
+  "muscles_secondary": [
+   14,
+   16
+  ]
+ },
+ "1860": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1865": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1866": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1867": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1868": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1869": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1872": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "1875": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1885": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "1900": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1904": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1905": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1911": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1912": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1913": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1914": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1918": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1924": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1931": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1939": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "1942": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1943": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "1945": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1951": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1956": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1958": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1960": {
+  "muscles_secondary": [
+   10,
+   14
+  ]
+ },
+ "1961": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "1970": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "1973": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1974": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "1975": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1976": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "1980": {
+  "muscles_secondary": [
+   1,
+   2,
+   9,
+   13,
+   16
+  ]
+ },
+ "1981": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "1987": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "1988": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2000": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2002": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2006": {
+  "muscles_secondary": [
+   2,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ "2008": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "2009": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "2011": {
+  "muscles_secondary": [
+   1,
+   2,
+   13,
+   16
+  ]
+ },
+ "2016": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2017": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2022": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2023": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2025": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2047": {
+  "muscles_secondary": [
+   1,
+   2,
+   5,
+   6,
+   9,
+   13
+  ]
+ },
+ "2048": {
+  "muscles_secondary": [
+   10,
+   16
+  ]
+ },
+ "2053": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2054": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2056": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "2057": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2059": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "2063": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2064": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2065": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2066": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2067": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2089": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2090": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2091": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2092": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2093": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2094": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "2096": {
+  "muscles_secondary": [
+   10,
+   11,
+   16
+  ]
+ },
+ "2098": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2100": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2102": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2103": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2104": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "2105": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2106": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2107": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2108": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2111": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2112": {
+  "muscles_secondary": [
+   1,
+   6,
+   13,
+   16
+  ]
+ },
+ "2113": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2114": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "2121": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2122": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2124": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2125": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2126": {
+  "muscles_secondary": [
+   1,
+   2,
+   13,
+   16
+  ]
+ },
+ "2127": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2128": {
+  "muscles_secondary": [
+   14,
+   16
+  ]
+ },
+ "2129": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2135": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "2138": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "2145": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2146": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2147": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2149": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "2150": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2192": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2197": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2200": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11,
+   13,
+   16
+  ]
+ },
+ "2204": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2205": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2206": {
+  "muscles_secondary": [
+   1,
+   2,
+   13
+  ]
+ },
+ "2207": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2208": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2210": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2214": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "2215": {
+  "muscles_secondary": [
+   1,
+   2,
+   9,
+   13
+  ]
+ },
+ "2217": {
+  "muscles_secondary": [
+   1,
+   2,
+   9,
+   13
+  ]
+ },
+ "2218": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2220": {
+  "muscles_secondary": [
+   1,
+   9,
+   13,
+   16
+  ]
+ },
+ "2226": {
+  "muscles_secondary": [
+   12
+  ]
+ },
+ "2229": {
+  "muscles_secondary": [
+   7
+  ]
+ },
+ "2231": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2232": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2233": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2236": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "2238": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2239": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2248": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2250": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2253": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2260": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2262": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2263": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2264": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2266": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2270": {
+  "muscles_secondary": [
+   1,
+   2,
+   9,
+   13
+  ]
+ },
+ "2272": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2273": {
+  "muscles_secondary": [
+   2,
+   5
+  ]
+ },
+ "2278": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2279": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2280": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2285": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "2286": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2289": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2290": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "2294": {
+  "muscles_secondary": [
+   1,
+   2,
+   13,
+   16
+  ]
+ },
+ "2298": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "2302": {
+  "muscles_secondary": [
+   2,
+   6,
+   8,
+   9,
+   10,
+   12,
+   13,
+   16
+  ]
+ },
+ "2305": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2309": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "2313": {
+  "muscles_secondary": [
+   2,
+   5,
+   7,
+   8,
+   9,
+   10,
+   13,
+   16
+  ]
+ },
+ "2316": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11,
+   16
+  ]
+ },
+ "2317": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "2319": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "2321": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2329": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2331": {
+  "muscles_secondary": [
+   8,
+   11
+  ]
+ },
+ "2332": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "2334": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "2336": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2338": {
+  "muscles_secondary": [
+   7
+  ]
+ },
+ "2343": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2344": {
+  "muscles_secondary": [
+   13
+  ]
+ },
+ "2350": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2351": {
+  "muscles_secondary": [
+   15
+  ]
+ },
+ "2353": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2362": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2364": {
+  "muscles_secondary": [
+   7,
+   8,
+   11
+  ]
+ },
+ "2370": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2371": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2372": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ },
+ "2374": {
+  "muscles_secondary": [
+   1,
+   13,
+   16
+  ]
+ },
+ "2377": {
+  "muscles_secondary": [
+   11
+  ]
+ },
+ "2383": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2384": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "2385": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2388": {
+  "muscles_secondary": [
+   1,
+   2,
+   9,
+   13
+  ]
+ },
+ "2390": {
+  "muscles_secondary": [
+   1,
+   13
+  ]
+ },
+ "2395": {
+  "muscles_secondary": [
+   1,
+   2,
+   9,
+   13
+  ]
+ },
+ "2399": {
+  "muscles_secondary": [
+   14,
+   16
+  ]
+ },
+ "2402": {
+  "muscles_secondary": [
+   1,
+   9,
+   13
+  ]
+ },
+ "2404": {
+  "muscles_secondary": [
+   14
+  ]
+ },
+ "2408": {
+  "muscles_secondary": [
+   1,
+   2,
+   9,
+   13,
+   16
+  ]
+ },
+ "2412": {
+  "muscles_secondary": [
+   11,
+   16
+  ]
+ },
+ "2417": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11,
+   16
+  ]
+ },
+ "1683": {
+  "muscles_secondary": [
+   5,
+   9
+  ]
+ },
+ "2420": {
+  "muscles_secondary": [
+   9
+  ]
+ },
+ "805": {
+  "muscles_secondary": [
+   2
+  ]
+ },
+ "1022": {
+  "muscles_secondary": [
+   9,
+   16
+  ]
+ },
+ "43": {
+  "muscles_secondary": [
+   6,
+   7,
+   8,
+   11
+  ]
+ }
+}
