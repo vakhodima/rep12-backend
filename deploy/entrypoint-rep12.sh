@@ -32,6 +32,15 @@ if [ -d "$PATCHES" ]; then
         mkdir -p /home/wger/src/wger/core/static/js
         cp "$PATCHES/rep12-lightbox.js" /home/wger/src/wger/core/static/js/rep12-lightbox.js
     fi
+    # Landing page (features.html) + screens SVGs
+    if [ -f "$PATCHES/features.html" ]; then
+        cp "$PATCHES/features.html" /home/wger/src/wger/software/templates/features.html
+    fi
+    for s in screens-1.svg screens-2.svg screens-3.svg; do
+        if [ -f "$PATCHES/$s" ]; then
+            cp "$PATCHES/$s" /home/wger/src/wger/software/static/images/$s
+        fi
+    done
     # React i18n RU strings (fixes 'недели' -> 'нед.' and other terms)
     if [ -f "$PATCHES/react_ru_translation.json" ]; then
         mkdir -p /home/wger/src/node_modules/@wger-project/react-components/build/locales/ru

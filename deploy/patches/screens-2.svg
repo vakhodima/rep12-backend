@@ -1,77 +1,177 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="430" viewBox="0 0 460 430">
-  <!-- No background -->
 
-  <!-- Phone 1 - Nutrition Plan -->
+  <!-- Phone 1 - Live training sessions list -->
   <g transform="translate(15, 15)">
     <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
     <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
     <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
 
     <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
-    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">План питания</text>
+    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">Онлайн-тренировки</text>
 
-    <rect x="10" y="54" width="170" height="72" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="95" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#EDEDEF">Сегодня</text>
-    <circle cx="42" cy="104" r="16" fill="none" stroke="#44E5A3" stroke-width="2.5"/>
-    <text x="42" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#44E5A3">2150</text>
-    <text x="42" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#606066">ккал</text>
-    <circle cx="95" cy="104" r="16" fill="none" stroke="#6AABE8" stroke-width="2.5"/>
-    <text x="95" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#6AABE8">180</text>
-    <text x="95" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#606066">белки</text>
-    <circle cx="148" cy="104" r="16" fill="none" stroke="#9D9DA3" stroke-width="2.5"/>
-    <text x="148" y="107" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8.5" fill="#9D9DA3">65</text>
-    <text x="148" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#606066">жиры</text>
+    <!-- P2P badge -->
+    <rect x="10" y="52" width="170" height="18" rx="9" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <circle cx="20" cy="61" r="2.5" fill="#44E5A3"/>
+    <text x="28" y="64" font-family="Arial,sans-serif" font-weight="700" font-size="7.5" fill="#44E5A3" letter-spacing="0.5">P2P</text>
+    <text x="46" y="64" font-family="Arial,sans-serif" font-size="7.5" fill="#9D9DA3">прямое соединение, без серверов видео</text>
 
-    <text x="14" y="148" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#6AABE8">Завтрак</text>
-    <rect x="10" y="154" width="170" height="40" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="172" font-family="Arial,sans-serif" font-size="9.5" fill="#EDEDEF">Овсянка с ягодами</text>
-    <text x="18" y="186" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">420 ккал • Б: 15 • Ж: 8 • У: 72</text>
+    <!-- Today header -->
+    <text x="14" y="86" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#44E5A3">Сегодня · 3 тренировки</text>
 
-    <text x="14" y="212" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#6AABE8">Обед</text>
-    <rect x="10" y="218" width="170" height="40" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="236" font-family="Arial,sans-serif" font-size="9.5" fill="#EDEDEF">Куриная грудка + рис</text>
-    <text x="18" y="250" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">680 ккал • Б: 55 • Ж: 12 • У: 85</text>
+    <!-- Live now card -->
+    <rect x="10" y="94" width="170" height="58" rx="8" fill="#0F0F0F" stroke="#44E5A3" stroke-width="1.5"/>
+    <rect x="14" y="98" width="32" height="32" rx="16" fill="#44E5A3" opacity="0.18"/>
+    <text x="30" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#44E5A3">ИП</text>
+    <text x="52" y="111" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#EDEDEF">Иван Петров</text>
+    <text x="52" y="124" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Силовая · ноги</text>
+    <circle cx="56" cy="140" r="2.5" fill="#44E5A3"/>
+    <text x="62" y="143" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#44E5A3">В ЭФИРЕ · 12:43</text>
+    <rect x="125" y="133" width="48" height="14" rx="7" fill="#44E5A3"/>
+    <text x="149" y="143" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#0F0F0F">Войти</text>
 
-    <text x="14" y="276" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#6AABE8">Ужин</text>
-    <rect x="10" y="282" width="170" height="40" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="300" font-family="Arial,sans-serif" font-size="9.5" fill="#EDEDEF">Лосось + овощи</text>
-    <text x="18" y="314" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">520 ккал • Б: 42 • Ж: 28 • У: 18</text>
+    <!-- Upcoming today -->
+    <rect x="10" y="160" width="170" height="46" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <rect x="14" y="167" width="28" height="28" rx="14" fill="#3A3B40"/>
+    <text x="28" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#9D9DA3">МК</text>
+    <text x="48" y="177" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Мария Козлова</text>
+    <text x="48" y="189" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Грудь + трицепс</text>
+    <text x="170" y="177" text-anchor="end" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#44E5A3">19:00</text>
+    <text x="170" y="189" text-anchor="end" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">60 мин</text>
 
-    <rect x="10" y="342" width="170" height="24" rx="7" fill="#1B1C20"/>
-    <text x="60" y="358" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#606066">Тренировки</text>
-    <text x="130" y="358" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#44E5A3">Питание</text>
+    <rect x="10" y="214" width="170" height="46" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <rect x="14" y="221" width="28" height="28" rx="14" fill="#3A3B40"/>
+    <text x="28" y="239" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#9D9DA3">АС</text>
+    <text x="48" y="231" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Алексей Соколов</text>
+    <text x="48" y="243" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Кардио + пресс</text>
+    <text x="170" y="231" text-anchor="end" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#44E5A3">20:30</text>
+    <text x="170" y="243" text-anchor="end" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">45 мин</text>
+
+    <!-- Tomorrow -->
+    <text x="14" y="278" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#9D9DA3">Завтра · 2 тренировки</text>
+
+    <rect x="10" y="286" width="170" height="40" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <rect x="14" y="292" width="26" height="26" rx="13" fill="#3A3B40"/>
+    <text x="27" y="309" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#9D9DA3">ОВ</text>
+    <text x="46" y="302" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Ольга Волкова</text>
+    <text x="46" y="314" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Спина + бицепс</text>
+    <text x="170" y="308" text-anchor="end" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#9D9DA3">11:00</text>
+
+    <rect x="10" y="332" width="170" height="40" rx="8" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
+    <rect x="14" y="338" width="26" height="26" rx="13" fill="#3A3B40"/>
+    <text x="27" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#9D9DA3">ДЛ</text>
+    <text x="46" y="348" font-family="Arial,sans-serif" font-weight="600" font-size="9.5" fill="#EDEDEF">Дмитрий Лебедев</text>
+    <text x="46" y="360" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">Плечи + руки</text>
+    <text x="170" y="354" text-anchor="end" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#9D9DA3">14:30</text>
+
+    <!-- Bottom nav -->
+    <rect x="10" y="378" width="170" height="16" rx="6" fill="#1B1C20"/>
+    <text x="50" y="389" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Клиенты</text>
+    <text x="95" y="389" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#44E5A3">Тренировки</text>
+    <text x="140" y="389" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">Программы</text>
   </g>
 
-  <!-- Phone 2 - Products -->
+  <!-- Phone 2 - Active P2P training session -->
   <g transform="translate(255, 15)">
     <rect width="190" height="400" rx="26" fill="#2E2F35" stroke="#444" stroke-width="1.5"/>
     <rect x="3" y="3" width="184" height="394" rx="23" fill="#0F0F0F"/>
     <rect x="60" y="3" width="70" height="13" rx="6.5" fill="#2E2F35"/>
 
-    <rect x="3" y="18" width="184" height="28" fill="#1B1C20"/>
-    <text x="95" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#EDEDEF">Продукты</text>
+    <!-- Top bar with P2P + REC + timer -->
+    <rect x="3" y="18" width="184" height="22" fill="#0F0F0F"/>
+    <circle cx="14" cy="29" r="3" fill="#cc0000"/>
+    <text x="22" y="32" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#cc0000">REC</text>
+    <rect x="48" y="22" width="38" height="14" rx="7" fill="#1B1C20" stroke="#44E5A3" stroke-width="0.8"/>
+    <text x="67" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.5" fill="#44E5A3" letter-spacing="0.4">P2P</text>
+    <text x="125" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#EDEDEF">12:43</text>
+    <text x="180" y="32" text-anchor="end" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">HD</text>
 
-    <rect x="10" y="54" width="170" height="30" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="24" y="73" font-family="Arial,sans-serif" font-size="9" fill="#606066">Поиск продуктов...</text>
+    <!-- Main video frame: trainee performing exercise -->
+    <rect x="3" y="40" width="184" height="240" fill="#1B1C20"/>
+    <defs>
+      <linearGradient id="vidGrad2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1A2A24"/>
+        <stop offset="100%" stop-color="#0F1714"/>
+      </linearGradient>
+    </defs>
+    <rect x="3" y="40" width="184" height="240" fill="url(#vidGrad2)"/>
 
-    <rect x="10" y="92" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="112" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Куриная грудка</text>
-    <text x="18" y="128" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">165 ккал / 100г • Б: 31 • Ж: 3.6</text>
+    <!-- Gym floor line -->
+    <line x1="3" y1="248" x2="187" y2="248" stroke="#2A3A33" stroke-width="0.8" opacity="0.6"/>
 
-    <rect x="10" y="144" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="164" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Рис белый</text>
-    <text x="18" y="180" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">130 ккал / 100г • Б: 2.7 • У: 28</text>
+    <!-- Trainee in squat position (full body) -->
+    <g transform="translate(95, 130)">
+      <!-- Barbell on shoulders -->
+      <rect x="-50" y="22" width="100" height="3.5" fill="#3A3B40" rx="1"/>
+      <!-- weights -->
+      <rect x="-58" y="14" width="9" height="20" rx="2" fill="#1B1C20" stroke="#3A3B40" stroke-width="1"/>
+      <rect x="-66" y="11" width="8" height="26" rx="2" fill="#1B1C20" stroke="#3A3B40" stroke-width="1"/>
+      <rect x="49" y="14" width="9" height="20" rx="2" fill="#1B1C20" stroke="#3A3B40" stroke-width="1"/>
+      <rect x="58" y="11" width="8" height="26" rx="2" fill="#1B1C20" stroke="#3A3B40" stroke-width="1"/>
+      <!-- head -->
+      <ellipse cx="0" cy="2" rx="9" ry="11" fill="#3A4540"/>
+      <!-- neck -->
+      <rect x="-3" y="11" width="6" height="6" fill="#3A4540"/>
+      <!-- shoulders / upper torso -->
+      <path d="M -22 22 Q -22 18 -16 17 L 16 17 Q 22 18 22 22 L 20 50 Q 0 53 -20 50 Z" fill="#3A4540"/>
+      <!-- arms reaching up to bar -->
+      <path d="M -22 22 L -32 24 L -34 18 L -26 16 Z" fill="#3A4540"/>
+      <path d="M 22 22 L 32 24 L 34 18 L 26 16 Z" fill="#3A4540"/>
+      <!-- thighs (squat - bent) -->
+      <path d="M -20 50 L -24 80 L -10 82 L -6 52 Z" fill="#3A4540"/>
+      <path d="M 20 50 L 24 80 L 10 82 L 6 52 Z" fill="#3A4540"/>
+      <!-- shins folded back -->
+      <path d="M -24 80 L -30 110 L -22 112 L -16 82 Z" fill="#3A4540"/>
+      <path d="M 24 80 L 30 110 L 22 112 L 16 82 Z" fill="#3A4540"/>
+      <!-- form-correction highlight on knees -->
+      <circle cx="-17" cy="92" r="6" fill="none" stroke="#44E5A3" stroke-width="1.2" opacity="0.85"/>
+      <circle cx="17" cy="92" r="6" fill="none" stroke="#44E5A3" stroke-width="1.2" opacity="0.85"/>
+    </g>
 
-    <rect x="10" y="196" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="216" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Лосось</text>
-    <text x="18" y="232" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">208 ккал / 100г • Б: 20 • Ж: 13</text>
+    <!-- Live HR badge -->
+    <rect x="10" y="48" width="56" height="20" rx="10" fill="#0F0F0F" opacity="0.78"/>
+    <path d="M 18 58 c -3 -3 1 -7 4 -4 c 3 -3 7 1 4 4 l -4 4 z" fill="#cc0000"/>
+    <text x="34" y="62" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#EDEDEF">142</text>
+    <text x="52" y="62" font-family="Arial,sans-serif" font-size="7" fill="#9D9DA3">уд/м</text>
 
-    <rect x="10" y="248" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="268" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Овсяные хлопья</text>
-    <text x="18" y="284" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">389 ккал / 100г • Б: 17 • У: 66</text>
+    <!-- Set / reps badge -->
+    <rect x="124" y="48" width="56" height="20" rx="10" fill="#0F0F0F" opacity="0.78"/>
+    <text x="132" y="62" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#44E5A3">3/4</text>
+    <text x="148" y="62" font-family="Arial,sans-serif" font-size="7" fill="#9D9DA3">подход</text>
 
-    <rect x="10" y="300" width="170" height="46" rx="7" fill="#1B1C20" stroke="#2E2F35" stroke-width="1"/>
-    <text x="18" y="320" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Яйцо куриное</text>
-    <text x="18" y="336" font-family="Arial,sans-serif" font-size="7.5" fill="#606066">155 ккал / 100г • Б: 13 • Ж: 11</text>
+    <!-- Trainee name tag -->
+    <rect x="10" y="252" width="100" height="20" rx="10" fill="#0F0F0F" opacity="0.7"/>
+    <circle cx="20" cy="262" r="2.5" fill="#44E5A3"/>
+    <text x="28" y="266" font-family="Arial,sans-serif" font-weight="600" font-size="9" fill="#EDEDEF">Иван Петров · клиент</text>
+
+    <!-- Self-view PiP (trainer watching) -->
+    <rect x="138" y="208" width="44" height="60" rx="6" fill="#1A1A1A" stroke="#2E2F35" stroke-width="1"/>
+    <rect x="139" y="209" width="42" height="58" rx="5" fill="#252830"/>
+    <ellipse cx="160" cy="232" rx="9" ry="11" fill="#44515A"/>
+    <path d="M 145 268 Q 160 252 175 268 Z" fill="#44515A"/>
+    <text x="160" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#9D9DA3">Тренер</text>
+
+    <!-- Workout context overlay -->
+    <rect x="10" y="288" width="170" height="38" rx="7" fill="#1B1C20" stroke="#44E5A3" stroke-width="1" opacity="0.95"/>
+    <text x="18" y="302" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#44E5A3" letter-spacing="0.5">СЕЙЧАС ВЫПОЛНЯЕТ</text>
+    <text x="18" y="318" font-family="Arial,sans-serif" font-weight="600" font-size="10" fill="#EDEDEF">Приседания со штангой</text>
+    <text x="170" y="318" text-anchor="end" font-family="Arial,sans-serif" font-size="8" fill="#9D9DA3">80 кг · 8 повт.</text>
+
+    <!-- Quick chat / coach cue -->
+    <rect x="10" y="334" width="170" height="32" rx="7" fill="#1B1C20"/>
+    <circle cx="20" cy="350" r="6" fill="#44E5A3" opacity="0.25"/>
+    <text x="20" y="353" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6.5" fill="#44E5A3">Т</text>
+    <text x="32" y="347" font-family="Arial,sans-serif" font-size="8" fill="#EDEDEF">Колено внутрь не уводи</text>
+    <text x="32" y="358" font-family="Arial,sans-serif" font-size="7" fill="#606066">Тренер · только что</text>
+
+    <!-- Call control buttons -->
+    <circle cx="42" cy="385" r="11" fill="#1B1C20" stroke="#2E2F35"/>
+    <rect x="38" y="381" width="8" height="8" rx="1.5" fill="#9D9DA3"/>
+    <circle cx="76" cy="385" r="11" fill="#1B1C20" stroke="#2E2F35"/>
+    <path d="M 71 381 L 81 389 M 71 389 L 81 381" stroke="#9D9DA3" stroke-width="1.5"/>
+    <circle cx="114" cy="385" r="13" fill="#cc0000"/>
+    <path d="M 108 389 Q 114 383 120 389" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 109 384 L 119 384" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="148" cy="385" r="11" fill="#1B1C20" stroke="#2E2F35"/>
+    <text x="148" y="389" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#9D9DA3">⋯</text>
   </g>
 </svg>
